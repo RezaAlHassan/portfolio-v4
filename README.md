@@ -1,6 +1,6 @@
 # Reza Portfolio V4
 
-Portfolio of Reza Al Hassan, a product designer and founder working on B2B systems, AI workflows, design systems, POS products, and warehouse operations.
+Portfolio of Reza Al Hasan, a product designer working on B2B systems, AI workflows, design systems, POS products, and warehouse operations.
 
 ## Run locally
 

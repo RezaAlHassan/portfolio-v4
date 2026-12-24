@@ -1,5 +1,5 @@
-import React, { useEffect, useId, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import React, { useId, useRef, useState } from 'react';
+import SlideToolbar from './SlideToolbar';
 import './evidence-slider.css';
 
 // Manual navigation only: wheel and page scroll never change the active slide.
@@ -8,18 +8,8 @@ export default function EvidenceSlider({ children, label, slideLabels = [] }) {
   const [active, setActive] = useState(0);
   const id = useId();
   const gesture = useRef(null);
-  const rail = useRef(null);
   const suppressClick = useRef(false);
   const select = (index) => setActive(Math.max(0, Math.min(slides.length - 1, index)));
-
-  useEffect(() => {
-    const strip = rail.current;
-    const selected = strip?.children[active];
-    if (!selected) return;
-    if (selected.offsetLeft < strip.scrollLeft || selected.offsetLeft + selected.offsetWidth > strip.scrollLeft + strip.clientWidth) {
-      strip.scrollTo({ left: Math.max(0, selected.offsetLeft - (strip.clientWidth - selected.offsetWidth) / 2) });
-    }
-  }, [active]);
 
   function onKeyDown(event) {
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
@@ -30,6 +20,7 @@ export default function EvidenceSlider({ children, label, slideLabels = [] }) {
   }
 
   return <section className="evidence-slider" tabIndex={0} role="region" aria-roledescription="carousel" aria-label={label} onKeyDown={onKeyDown}>
+    <SlideToolbar label="Choose a prototype screen" labels={slides.map((_, index) => slideLabels[index] || `Slide ${index + 1}`)} active={active} onSelect={select} controls={`${id}-slides`}/>
     <div className="evidence-slider-stage" id={`${id}-slides`}
       onPointerDown={(event) => {
         if (!event.isPrimary || event.button !== 0) return;
@@ -70,14 +61,6 @@ export default function EvidenceSlider({ children, label, slideLabels = [] }) {
       {slides.map((slide, index) => <div key={slide.key} aria-hidden={index !== active} inert={index !== active} className="evidence-slider-slide" role="group" aria-roledescription="slide" aria-label={`${index + 1} of ${slides.length}`}>
         {slide}
       </div>)}
-    </div>
-    <div className="evidence-slider-controls">
-      <button type="button" onClick={() => select(active - 1)} disabled={active === 0} aria-label="Previous slide" aria-controls={`${id}-slides`}><ArrowLeft size={20} aria-hidden="true"/></button>
-      <span className="evidence-slider-count" role="status" aria-live="polite" aria-atomic="true">{active + 1} / {slides.length}</span>
-      <button type="button" onClick={() => select(active + 1)} disabled={active === slides.length - 1} aria-label="Next slide" aria-controls={`${id}-slides`}><ArrowRight size={20} aria-hidden="true"/></button>
-    </div>
-    <div className="evidence-slider-pills" ref={rail} role="group" aria-label="Choose a prototype screen">
-      {slides.map((_, index) => <button key={index} type="button" aria-label={`Show ${slideLabels[index] || `slide ${index + 1}`}`} aria-current={active === index ? 'true' : undefined} aria-controls={`${id}-slides`} onClick={() => select(index)}>{slideLabels[index] || `Slide ${index + 1}`}</button>)}
     </div>
   </section>;
 }

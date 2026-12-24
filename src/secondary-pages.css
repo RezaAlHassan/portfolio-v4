@@ -25,7 +25,7 @@
 .new-portfolio.portfolio-secondary :is(.case-section,.sprint-section){display:block;padding:36px 0;border-top:1px solid var(--rule-soft);margin:0}
 .new-portfolio.portfolio-secondary .case-section{padding-block:48px}
 @media(max-width:650px){.new-portfolio.portfolio-secondary .case-section{padding-block:28px}}
-.new-portfolio.portfolio-secondary .case-index{position:static;display:block;padding:0;margin:0 0 16px;color:#868686;font-size:14px;line-height:1.4;text-transform:none;letter-spacing:normal}
+.new-portfolio.portfolio-secondary .case-index{position:static;display:block;padding:0;margin:0 0 16px;color:#595959;font-size:14px;line-height:1.4;text-transform:none;letter-spacing:normal}
 .new-portfolio.portfolio-secondary .case-content{width:100%;min-width:0}
 .new-portfolio.portfolio-secondary .case-content h2{font-size:28px;line-height:1.25;font-weight:400;letter-spacing:normal;margin-bottom:8px}
 .new-portfolio.portfolio-secondary .case-content h3{font-size:20px;line-height:1.3;font-weight:400;letter-spacing:normal;margin-bottom:8px}
@@ -38,15 +38,15 @@
 .new-portfolio.portfolio-secondary .case-outcome-summary h2{font-size:14px;line-height:1.5;color:#6b6b6b;margin:0 0 6px}
 .new-portfolio.portfolio-secondary .case-outcome-summary p{font-size:16px;line-height:1.5;color:#151515;margin:0}
 .new-portfolio.portfolio-secondary .case-tags{justify-content:flex-start;gap:8px 20px}
-.new-portfolio.portfolio-secondary .case-tags span{padding:0;border:0;border-radius:0;color:#868686;font-size:14px;line-height:1.5}
+.new-portfolio.portfolio-secondary .case-tags span{padding:0;border:0;border-radius:0;color:#595959;font-size:14px;line-height:1.5}
 .new-portfolio.portfolio-secondary :is(.case-meta,.zevian-project-meta){display:flex;flex-wrap:wrap;gap:24px 48px;margin:28px 0;padding:0;border:0}
 .new-portfolio.portfolio-secondary :is(.case-meta,.zevian-project-meta)>div{padding:0;border:0;max-width:100%}
-.new-portfolio.portfolio-secondary :is(.case-meta,.zevian-project-meta) dt{font-size:14px;color:#868686;text-transform:none;letter-spacing:normal;margin:0 0 6px}
+.new-portfolio.portfolio-secondary :is(.case-meta,.zevian-project-meta) dt{font-size:14px;color:#595959;text-transform:none;letter-spacing:normal;margin:0 0 6px}
 .new-portfolio.portfolio-secondary :is(.case-meta,.zevian-project-meta) dd{font-size:16px;color:var(--ink);line-height:1.5;margin:0}
 .new-portfolio.portfolio-secondary :is(.overview-grid,.learning-grid){gap:24px 36px;margin-block:24px;max-width:1094px}
 .new-portfolio.portfolio-secondary :is(.case-stage,.hrms-stage,.jayga-stage,.purno-stage){background:var(--surface);border-radius:8px;border-color:var(--line);margin-top:28px}
 .new-portfolio.portfolio-secondary :is(.orderific-image--rtl,.jayga-image--wide){width:100%;max-width:100%;margin-left:0}
-.new-portfolio.portfolio-secondary :is(figcaption,.evidence-note,.stage-note,.hrms-stage-note){font-size:14px;line-height:1.45;color:#868686;letter-spacing:normal;text-transform:none}
+.new-portfolio.portfolio-secondary :is(figcaption,.evidence-note,.stage-note,.hrms-stage-note){font-size:14px;line-height:1.45;color:#595959;letter-spacing:normal;text-transform:none}
 .new-portfolio.portfolio-secondary :is(.case-evidence-grid,.case-comparison-grid,.purno-screen-pair,.jayga-screen-pair){gap:36px;margin-block:28px}
 .new-portfolio.portfolio-secondary :is(.research-note,.system-principle,.projection-note,.hrms-context-note,.zevian-visual-reflection,.final-learning){padding:20px 24px;border:0;border-radius:8px;background:var(--surface);margin-block:28px}
 .new-portfolio.portfolio-secondary :is(.principles,.orderific-decisions,.jayga-decisions) article{background:var(--surface);border:0;border-radius:8px;padding:20px 24px;min-height:0}
@@ -82,19 +82,19 @@
 .new-portfolio.portfolio-secondary .about-background p{font-size:16px;line-height:1.5;margin:0}
 .new-portfolio.portfolio-secondary .about-experience-list{list-style:none;padding:0;margin:0;display:grid;gap:20px}
 .new-portfolio.portfolio-secondary .about-experience-list li{display:grid;grid-template-columns:220px 290px minmax(0,1fr);gap:20px}
-.new-portfolio.portfolio-secondary .about-background .about-role{color:#747474}
-.new-portfolio.portfolio-secondary .about-background .about-duration{font-size:14px;color:#747474;margin-top:4px}
+.new-portfolio.portfolio-secondary .about-background .about-role{color:#595959}
+.new-portfolio.portfolio-secondary .about-background .about-duration{font-size:14px;color:#595959;margin-top:4px}
 .new-portfolio.portfolio-secondary .about-research-copy{max-width:720px;display:grid;gap:12px}
 .new-portfolio.portfolio-secondary .about-research-copy a{display:inline-flex;align-items:center;gap:6px;justify-self:start;font-size:16px}
 .new-portfolio.portfolio-secondary .about-research-copy a svg{width:18px;height:18px}
 .new-portfolio.portfolio-secondary .about-education-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
 @media(max-width:1100px){
  .new-portfolio.portfolio-secondary .about-experience-list li{grid-template-columns:200px minmax(0,1fr);gap:4px 24px}
- .new-portfolio.portfolio-secondary .about-experience-list li>p:last-child{grid-column:2}
+ .new-portfolio.portfolio-secondary .about-experience-list li>:last-child{grid-column:2}
 }
 @media(max-width:650px){
  .new-portfolio.portfolio-secondary .about-experience-list li,.new-portfolio.portfolio-secondary .about-education-grid{grid-template-columns:1fr;gap:4px}
- .new-portfolio.portfolio-secondary .about-experience-list li>p:last-child{grid-column:auto}
+ .new-portfolio.portfolio-secondary .about-experience-list li>:last-child{grid-column:auto}
  .new-portfolio.portfolio-secondary .about-education-grid{gap:24px}
 }
 .new-portfolio.portfolio-secondary .about-hero-heading{grid-template-columns:minmax(0,1fr) 280px;gap:48px;align-items:center}
@@ -126,7 +126,7 @@
 
 /* The service offer retains its scope, price and contact flow. */
 .new-portfolio.portfolio-secondary .sprint-hero-copy h1{margin:16px 0 8px}
-.new-portfolio.portfolio-secondary :is(.sprint-kicker,.sprint-section-head>span,.sprint-proof-copy>span,.sprint-scope span,.sprint-partnership>span,.sprint-close>span){font-size:14px;font-weight:400;letter-spacing:normal;text-transform:none;color:#868686}
+.new-portfolio.portfolio-secondary :is(.sprint-kicker,.sprint-section-head>span,.sprint-proof-copy>span,.sprint-scope span,.sprint-partnership>span,.sprint-close>span){font-size:14px;font-weight:400;letter-spacing:normal;text-transform:none;color:#595959}
 .new-portfolio.portfolio-secondary .sprint-button{background:var(--ink);color:#fff;border:1px solid var(--ink);border-radius:10px;min-height:48px;font-size:16px;font-weight:400;letter-spacing:normal;transition:background-color 180ms ease}
 .new-portfolio.portfolio-secondary .sprint-button:hover{background:#303030;text-decoration:none}
 .new-portfolio.portfolio-secondary .sprint-hero-action{margin-top:24px}
@@ -138,7 +138,7 @@
 .new-portfolio.portfolio-secondary .sprint-proof-copy h3{font-size:24px;margin:8px 0 12px}
 .new-portfolio.portfolio-secondary .sprint-proof-copy strong{font-size:20px;font-weight:400;line-height:1.4}
 .new-portfolio.portfolio-secondary .sprint-proof-images .image-expand-trigger{background:transparent;border-radius:0}
-.new-portfolio.portfolio-secondary .sprint-proof-images figcaption{font-size:14px;color:#868686}
+.new-portfolio.portfolio-secondary .sprint-proof-images figcaption{font-size:14px;color:#595959}
 .new-portfolio.portfolio-secondary .sprint-steps h3{font-size:20px;margin:24px 0 8px}
 .new-portfolio.portfolio-secondary .sprint-scope{background:var(--surface);border-radius:8px;margin-top:24px;padding:24px}
 .new-portfolio.portfolio-secondary .sprint-partnership{padding-top:36px;padding-bottom:36px;border-color:var(--rule-soft)}

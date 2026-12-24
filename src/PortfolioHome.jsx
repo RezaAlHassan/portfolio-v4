@@ -1,15 +1,6 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { PortfolioHeader, PortfolioFooter } from './PortfolioShared';
-import { DraggableMarquee } from './DraggableMarquee';
 import { ExpandableImage } from './LegacyPortfolio';
-
-const orderificCards = [
-  { id: 1, src: '/Or-C1.png', alt: 'Orderific delivery-zone card in English LTR and Arabic RTL', width: 340, height: 403 },
-  { id: 2, src: '/Or-C2.png', alt: 'Orderific form controls for title, time, image upload and dine-in status', width: 340, height: 403 },
-  { id: 3, src: '/Or-C3.png', alt: 'Orderific Arabic controls for name, category, image upload and online status', width: 340, height: 403 },
-  { id: 4, src: '/Or-C4.png', alt: 'Orderific QR template selector, logo scale slider and action buttons', width: 298, height: 402 },
-];
-
 const projectTooltips = {
   Zevian: ['Product Designer', 'Discovery & Prototyping'],
   Jayga: ['Product Lead', 'Workflows & Interface Design'],
@@ -30,10 +21,12 @@ function ProjectTooltip({ name, children }) {
     const pill = tooltip.current;
     if (!pill) return;
     const { width, height } = pill.getBoundingClientRect();
-    const left = Math.min(x + 16, window.innerWidth - width - 12);
+    // Card reveal animations make fixed positioning relative to the card, so offset from the card itself.
+    const card = pill.parentElement.getBoundingClientRect();
+    const left = Math.min(x + 16, Math.min(card.right, window.innerWidth) - width - 12);
     const top = y + 16 + height > window.innerHeight - 12 ? y - height - 16 : y + 16;
-    pill.style.left = `${Math.max(12, left)}px`;
-    pill.style.top = `${Math.max(12, top)}px`;
+    pill.style.left = `${Math.max(12, left) - card.left}px`;
+    pill.style.top = `${Math.max(12, top) - card.top}px`;
   };
   useLayoutEffect(() => {
     const pill = tooltip.current;
@@ -114,33 +107,11 @@ function ProjectTooltip({ name, children }) {
   </div>;
 }
 
-function ZevianCover() {
-  const videoRef = useRef(null);
-  useEffect(() => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const update = () => {
-      if (reduced.matches) videoRef.current?.pause();
-      else videoRef.current?.play().catch(() => {});
-    };
-    update();
-    reduced.addEventListener('change', update);
-    return () => reduced.removeEventListener('change', update);
-  }, []);
-  return <div className="portfolio-cover zevian portfolio-video-cover">
-    <video ref={videoRef} autoPlay muted loop playsInline preload="metadata" poster="/Full-Zevian.png" aria-hidden="true"
-      onPlay={() => {
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) videoRef.current.pause();
-      }}>
-      <source src="/zevian/demo-loop.mp4" type="video/mp4"/>
-    </video>
-  </div>;
-}
-
 const projects = [
-  { name: 'Orderific', description: 'Scaled a global multi-product restaurant management SaaS design system', metric: 'Component detachment cut from 50% to 20%', href: '/orderific' },
-  { name: 'Zevian', description: 'AI experiences that keep people in control of sales performance decisions', metric: '10+ discovery conversations · 2 prototypes', image: '/figma/d8846.png', className: 'zevian', href: '/zevian', alt: 'Zevian review findings and performance evidence' },
-  { name: 'Purno', description: 'Founding designer for a retail POS product ecosystem', metric: 'Funded by Antler + Orange Corners', image: '/figma/bd6d5.png', className: 'purno', href: '/purno', alt: 'Purno point of sale payment screen' },
-  { name: 'Jayga', description: 'Led a founding team to design and build inventory, storage and billing', metric: 'UNDP partner · 3× revenue', image: '/figma/9a696.png', className: 'jayga', href: '/jayga', alt: 'Reza researching storage workflows at the Jayga warehouse' },
+  { name: 'Jayga', description: 'Led product design for warehouse storage, billing and delivery', metric: 'Shipped in 4 months against a 6-month deadline · UNDP first client', image: '/showcase/jayga-cover.webp', className: 'jayga', href: '/jayga', alt: 'Jayga screen for assigning stored items to warehouse grids, on a green background' },
+  { name: 'Orderific', description: 'Scaled a global multi-product restaurant management SaaS design system', metric: 'Six connected apps · Designer onboarding from 4 weeks to 2', image: '/showcase/orderific-cover.webp', className: 'orderific', href: '/orderific', alt: 'Orderific restaurant dashboard on an orange background' },
+  { name: 'Zevian', description: 'AI experiences that keep people in control of sales performance decisions', metric: '10+ discovery conversations · 2 prototypes', image: '/showcase/zevian-final.webp', className: 'zevian', href: '/zevian', alt: 'Zevian finding that explains why replies stopped turning into meetings' },
+  { name: 'Purno', description: 'Founding designer for a retail POS product ecosystem', metric: 'Funded by Antler + Orange Corners', image: '/showcase/purno-cover.webp', className: 'purno', href: '/purno', alt: 'Purno point of sale payment screen' },
 ];
 
 export default function PortfolioHome() {
@@ -148,17 +119,18 @@ export default function PortfolioHome() {
     <PortfolioHeader/>
     <main className="portfolio-width portfolio-home" id="work">
       <div className="portfolio-intro">
-        <h1>Product designer, B2B and AI</h1>
-        <p>I design and ship B2B and AI products end to end. I talk to users, turn research into flows, build and maintain the Figma tokens, and ship to a production Git branch. My work has been funded by Antler and Orange Corners and used by UNDP.</p>
+        <div>
+          <h1>Product designer, B2B and AI</h1>
+          <p>I design and ship B2B and AI products end to end. I talk to users, turn research into flows, build and maintain the Figma tokens, and ship to a production Git branch. My work has been funded by Antler and Orange Corners and used by UNDP.</p>
+        </div>
+        <a className="portfolio-intro-portrait" href="/about" aria-label="About Reza"><img src="/reza-and-cat.jpg" alt="Reza holding his cat" width="168" height="168"/></a>
       </div>
       <section className="portfolio-projects" aria-label="Selected projects">
-        {projects.map(project => <article className="portfolio-project" key={project.name}>
+        {projects.map((project, index) => <article className="portfolio-project" key={project.name}>
           <ProjectTooltip name={project.name}>
-          {project.name === 'Zevian' ? <ZevianCover/> : project.name === 'Orderific' ? <div className="portfolio-cover orderific">
-            <DraggableMarquee items={orderificCards} speed={1} renderItem={(item, { duplicate }) => <ExpandableImage src={item.src} alt={item.alt} tabIndex={duplicate ? -1 : undefined}/>}/>
-          </div> : <div className={`portfolio-cover ${project.className || ''}`}>
-            {project.image && <img src={project.image} alt={project.alt} loading={project.name === 'Zevian' || project.name === 'Jayga' ? 'eager' : 'lazy'}/>}
-          </div>}
+          <div className={`portfolio-cover ${project.className}`}>
+            <img src={project.image} alt={project.alt} loading={index < 2 ? 'eager' : 'lazy'}/>
+          </div>
           <div className="portfolio-project-copy">
             <h2><a className="portfolio-project-link" href={project.href}>{project.name}</a></h2>
             <p>{project.description}</p><p className="project-metric">{project.metric}</p>
@@ -169,9 +141,9 @@ export default function PortfolioHome() {
       <section className="portfolio-more" aria-labelledby="other-work-title">
         <h2 id="other-work-title">Other work</h2>
         <a className="portfolio-work-row" href="/crypto-onboarding">
-          <h3>Crypto.com</h3>
+          <h3>Crypto.com concept</h3>
           <p className="portfolio-work-keywords">Onboarding · Progress · UX research</p>
-          <p className="portfolio-work-proof">11 platforms reviewed · 2 early sessions</p>
+          <p className="portfolio-work-proof">Unsolicited redesign · 11 platforms reviewed</p>
           <img src="/figma/13a84.svg" alt="" width="20" height="20"/>
         </a>
         <a className="portfolio-work-row" href="/zevian-hrms">
@@ -186,6 +158,13 @@ export default function PortfolioHome() {
           <p className="portfolio-work-proof">SQL · Supabase · Automations</p>
           <img src="/figma/13a84.svg" alt="" width="20" height="20"/>
         </a>
+      </section>
+      <section className="portfolio-gallery" aria-labelledby="eve-title">
+        <div className="portfolio-gallery-head"><h2 id="eve-title">Eve</h2><p>Pitch deck for electric scooters in Bangladesh</p><p className="portfolio-gallery-fact">$100K seed from Accelerating Asia</p></div>
+        <div className="portfolio-gallery-images">
+          <ExpandableImage src="/showcase/eve-cover.webp" alt="Eve pitch deck cover with a blue electric scooter and charger" className="showcase-expand"/>
+          <ExpandableImage src="/showcase/eve-range.webp" alt="Eve pitch deck slide showing three scooter models" className="showcase-expand"/>
+        </div>
       </section>
       <a className="portfolio-github" href="https://github.com/RezaAlHassan" target="_blank" rel="noreferrer">
         <span className="portfolio-github-head">

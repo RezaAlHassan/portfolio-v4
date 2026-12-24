@@ -1,0 +1,15 @@
+# Private or raw files Cloudflare must not publish. Keep in step with .gitignore.
+/cv/
+/eve/
+/best example.png
+/03-interview-synthesis.png
+/07-flow-simplified.png
+/BarcodeScanner-Redesign.png
+/Categories-Redesign*.png
+/Component-Iteration-Home.png
+/Transactions-Redesign*.png
+/Frame 1000*.png
+/Frame 7585*.png
+/Slide 4_3*.png
+/IA*.png
+/UF.png

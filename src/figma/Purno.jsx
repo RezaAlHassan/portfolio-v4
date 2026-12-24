@@ -2,15 +2,15 @@
 import React from 'react';
 import CaseOutcome, { CaseReflection } from '../CaseOutcome';
 import { ExpandableImage } from '../LegacyPortfolio';
-import { PortfolioHeader, ResponsiveArtifact, NextProject, CaseStudyLayout } from '../PortfolioShared';
+import { PortfolioHeader, Showcase, ResponsiveArtifact, NextProject, CaseStudyLayout } from '../PortfolioShared';
 import PurnoFlow from './PurnoFlow';
 import PurnoQuantityExample from './PurnoQuantityExample';
 import './purno-flow.css';
 
-function Image({ file, alt, width, height, caption, crop = '', framed = false }) {
+function Image({ file, src = `/figma/${file}`, alt, width, height, caption, crop = '', framed = false }) {
   return <figure className={`purno-figure ${framed ? 'purno-framed' : ''}`} style={{ width }}>
     <ResponsiveArtifact width={width} height={height}>
-      <ExpandableImage src={`/figma/${file}`} alt={alt} caption={caption} className="purno-expand" imageClassName={`purno-image ${crop}`}/>
+      <ExpandableImage src={src} alt={alt} caption={caption} className="purno-expand" imageClassName={`purno-image ${crop}`}/>
     </ResponsiveArtifact>
     {caption && <figcaption>{caption}</figcaption>}
   </figure>;
@@ -37,10 +37,10 @@ export default function Purno() {
       <dl className="purno-details">
         <div><dt>My role</dt><dd>Product Designer</dd></div>
         <div><dt>Owned</dt><dd>Product ecosystem · UX · Interface design</dd></div>
-        <div><dt>Scope</dt><dd>Three months · 2024</dd></div>
+        <div><dt>Scope</dt><dd>Three months in 2024, part of a one-year contract</dd></div>
       </dl>
       <CaseOutcome project="purno"/>
-            <Image file="bd6d5.png" alt="Purno payment screen and brand cover" width={743} height={518} crop="purno-cover-crop"/>
+      <Showcase src="/showcase/purno-cover.webp" alt="Purno payment screen and brand cover"/>
       <div className="purno-pair purno-context">
         <Note level="h2" title="Challenge">Connect daily retail tasks in one clear experience for merchants using business software for the first time.</Note>
         <Note level="h2" title="My contribution">I designed the product ecosystem and complete merchant journey, covering onboarding, inventory, checkout, payments, orders and invoicing.</Note>
@@ -59,13 +59,20 @@ export default function Purno() {
         <ResponsiveArtifact width={595} height={603}><PurnoFlow/></ResponsiveArtifact>
         <aside className="purno-callout">The store app handles the sale, from inventory to receipt. The owner app follows what happened: sales, top sellers and payment methods.</aside>
       </div>
+      <details className="case-source-artifact">
+        <summary>View information architecture and user flows</summary>
+        <Showcase src="/showcase/purno-ia.webp" alt="Purno information architecture across payment, cart, products, inventory, scanner and customer"/>
+        <Showcase src="/showcase/purno-user-flows.webp" alt="Purno user flows for registration and mobile payment"/>
+      </details>
       <div id="purno-product-selection" tabIndex={-1}><Note title="Flatten the category structure">I reduced four nested levels to one visible level, so merchants could browse without moving through each branch.</Note></div>
       <Image file="ab917.png" alt="Purno category structure before and after the redesign" width={1046} height={695.59}/>
       <div className="purno-notes">
         <Note title="Find products during checkout">Merchants need to find an item while serving a customer. I kept search and category filters in the product view.</Note>
         <Note title="Use colour for categories">I replaced emoji chips with text labels and category colours.</Note>
       </div>
-      <Image file="0a867.png" alt="Purno home before and after: emoji category chips replaced by text labels and colour-coded product cards, with design callouts" width={1046} height={683.387}/>
+      <Image src="/corrected/purno-home.png" alt="Purno home before and after: emoji category chips replaced by text labels and colour-coded product cards, with design callouts" width={1046} height={683.387}/>
+      <Note title="Explore the product card">I explored five card directions, each in default and selected states, before choosing the image card with a price tag.</Note>
+      <Showcase src="/showcase/purno-card-iterations.webp" alt="Five product card directions in default and selected states"/>
       <hr className="portfolio-divider"/>
 
       <Heading id="purno-payment" title="Payments">Cash, card and mobile financial services follow the final cart. Split payment sits above the methods because it changes the amount, not the provider.</Heading>
@@ -88,10 +95,8 @@ export default function Purno() {
       <hr className="portfolio-divider"/>
 
       <Heading id="purno-scan" title="Scanning and receipts">Purno connects payments, custom receipts and a barcode scanner directly inside the product.</Heading>
-      <div className="purno-pair purno-scan-pair">
-      <Image file="e8013.png" alt="Purno barcode scanning and product search design" width={875.276} height={558.718} caption="The cart moves behind a basket icon, leaving the camera view clear for the next scan." framed/>
-        <Image file="ba630.png" alt="Purno customised printed receipt" width={237} height={663.6} framed/>
-      </div>
+      <Showcase src="/showcase/purno-scanner.webp" alt="Purno barcode scanner before and after, with design callouts" caption="The cart moves behind a basket icon, leaving the camera view clear for the next scan."/>
+      <Showcase src="/showcase/purno-transactions.webp" alt="Purno transaction details before and after, beside a printed receipt" caption="Transaction details lead with the total and payment method. The refund and checkout buttons were removed."/>
       <Heading id="purno-quantity" title="Quantity">Packaged goods need a pack choice; loose goods need a weight. The two entry patterns keep that distinction visible.</Heading>
       <PurnoQuantityExample/>
       <details className="case-source-artifact">

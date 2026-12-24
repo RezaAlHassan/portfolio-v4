@@ -12,8 +12,8 @@ const cases = {
     next: 'Two leads asked for integration with their existing tools. One said business context is needed to explain performance changes. Both shape my next project.',
   },
   orderific: {
-    outcome: 'A design system across six connected restaurant apps, with component detachment down from 50% to 20%.',
-    metrics: [['50% → 20%', 'component detachment after adding configurable properties'], ['~25%', 'fewer design–engineering review meetings over 8 weeks'], ['4 → 2 weeks', 'designer onboarding (3 designers)']],
+    outcome: 'A design system across six connected restaurant apps, with fewer detached components.',
+    metrics: [['6 apps', 'on one shared design system'], ['~25%', 'fewer design–engineering review meetings over 8 weeks'], ['4 → 2 weeks', 'designer onboarding (3 designers)']],
     decision: 'Expose common variations as component properties, with shared token rules.',
     alternative: 'Let designers keep detaching components for missing states.',
     didntWork: 'Because of time constraints, I built the RTL screens first with detached components. The dark-mode switch already existed, so turning it on switched every component to its dark variant. RTL had no matching variable property.',
@@ -27,7 +27,7 @@ const cases = {
     didntWork: 'I over-emphasised how the design should function. Prototypes moved conversations and gave direction; stepping back from enforcing my exact design produced better results.',
   },
   purno: {
-    outcome: '$10K seed funding from Orange Corners, supported by the design prototype.',
+    outcome: '$10K seed funding from Orange Corners, supported by the design prototype. Purno was also funded by Antler.',
     metrics: [['$10K', 'seed funding'], ['3', 'applications: employees, owners and payments'], ['5', 'POS products audited']],
     decision: 'Flatten four nested category levels into one visible level.',
     alternative: 'Keep the nested structure, which made merchants move through each branch during checkout.',

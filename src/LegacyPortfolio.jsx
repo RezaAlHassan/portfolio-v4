@@ -9,11 +9,11 @@ import './ZevianCase.css';
 import { ContactButton } from './ContactButton';
 import { EvidenceGrid, ComparisonGrid, EvidenceTicker } from './CaseLayouts';
 import EvidenceSlider from './EvidenceSlider';
+import ImageViewer from './ImageViewer';
 import { Particles } from './Particles';
 import { DraggableMarquee } from './DraggableMarquee';
 import { PortfolioHeader, PortfolioFooter } from './PortfolioShared';
 import CaseOutcome from './CaseOutcome';
-import VisitorTracker from './VisitorTracker';
 
 const PortfolioDesignContext = React.createContext(false);
 
@@ -84,32 +84,11 @@ const ImageModalContext = React.createContext(null);
 
 function CaseImageProvider({ children }) {
   const [activeImage, setActiveImage] = useState(null);
-  const closeButtonRef = useRef(null);
-
-  useEffect(() => {
-    if (!activeImage) return undefined;
-    const previousFocus = document.activeElement;
-    const previousOverflow = document.body.style.overflow;
-    const closeOnEscape = (event) => event.key === 'Escape' && setActiveImage(null);
-    document.body.style.overflow = 'hidden';
-    window.addEventListener('keydown', closeOnEscape);
-    requestAnimationFrame(() => closeButtonRef.current?.focus());
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener('keydown', closeOnEscape);
-      previousFocus?.focus?.();
-    };
-  }, [activeImage]);
+  const close = React.useCallback(() => setActiveImage(null), []);
 
   return <ImageModalContext.Provider value={setActiveImage}>
     {children}
-    {activeImage && <div className="image-modal" role="dialog" aria-modal="true" aria-label="Full-resolution image viewer" onMouseDown={(event) => event.target === event.currentTarget && setActiveImage(null)}>
-      <button ref={closeButtonRef} className="modal-close image-modal-close" type="button" onClick={() => setActiveImage(null)} aria-label="Close full-resolution image"><X/></button>
-      <figure className="image-modal-figure">
-        <img src={activeImage.src} alt={activeImage.alt}/>
-        {activeImage.caption && <figcaption>{activeImage.caption}</figcaption>}
-      </figure>
-    </div>}
+    {activeImage && <ImageViewer image={activeImage} onClose={close}/>}
   </ImageModalContext.Provider>;
 }
 
@@ -637,7 +616,7 @@ function ZevianHrmsCase() {
           <p className="lead narrow">Policy setup turned long work rules into reviewable steps. Employee and calendar views kept context close to the task.</p>
           <EvidenceGrid className="hrms-interface-grid">
             <HrmsImage className="hrms-interface-wide" src="/zevian-hrms/interface-policy.png" alt="Zevian work modality policy setup screen" caption="Work modality policy setup." />
-            <HrmsImage src="/zevian-hrms/interface-employee.png" alt="Zevian employee overview panel over attendance timesheets" caption="Employee context stays close to attendance records." />
+            <HrmsImage src="/corrected/hrms-employee.png" alt="Zevian employee overview panel over attendance timesheets" caption="Employee context stays close to attendance records." />
             <HrmsImage src="/zevian-hrms/interface-calendar.png" alt="Zevian calendar with activities and event legend" caption="A shared calendar keeps activities and status visible." />
           </EvidenceGrid>
         </div>
@@ -1019,7 +998,7 @@ function JaygaCase({ portfolio = 'design' }) {
             <div><h3>Split one item across grids.</h3><p>Each split stays on the item record. Because live occupancy was delayed, an “Assigned” tag showed which units had been placed.</p><p className="evidence-note">Next system improvement: replace the temporary tag with a live occupancy count.</p></div>
             <JaygaImage src="/jayga/assign-grids.png" alt="Jayga interface for splitting an item quantity across warehouse grids" caption="Grid assignment with the temporary Assigned marker."/>
           </div>
-          <JaygaImage className="jayga-image--wide" src="/jayga/payment-summary.png" alt="Jayga client payment summary with assigned grids, quantity and advance due" caption="Before payment, every split becomes one checkable summary."/>
+          <JaygaImage className="jayga-image--wide" src="/corrected/jayga-payment.png" alt="Jayga client payment summary with assigned grids, quantity and advance due" caption="Before payment, every split becomes one checkable summary."/>
         </div>
       </section>
 
@@ -1074,8 +1053,8 @@ function JaygaCase({ portfolio = 'design' }) {
 function AboutMe() {
   const modern = React.useContext(PortfolioDesignContext);
   const experience = [
-    { company: 'Zevian', role: 'Product designer · Independent project', duration: 'Feb 2026 – Present', summary: 'Designed AI tools that help managers investigate sales performance.', outcome: 'Sunset after 10+ discovery conversations showed the causes sat outside the system’s data.' },
-    { company: 'AutomatedPros · Orderific', role: 'Product designer', duration: 'Jun 2025 – Aug 2026', summary: 'Built a design system across six connected restaurant apps.', outcome: 'Cut component detachment from 50% to 20% and designer onboarding from 4 weeks to 2.' },
+    { company: 'Zevian', role: 'Product designer · Independent project', duration: 'Feb 2026 – Nov 2026', summary: 'Designed AI tools that help managers investigate sales performance.', outcome: 'Sunset after 10+ discovery conversations showed the causes sat outside the system’s data.' },
+    { company: 'AutomatedPros · Orderific', role: 'Product designer', duration: 'Jun 2025 – Aug 2026', summary: 'Built a design system across six connected restaurant apps.', outcome: 'Reduced component detachment and cut designer onboarding from 4 weeks to 2.' },
     { company: 'Jayga', role: 'Product lead · Design', duration: 'Nov 2023 – Aug 2025', summary: 'Designed storage, billing and delivery workflows with four engineers and the founder.', outcome: 'Delivered the 2024 storage release in 4 months against a 6-month deadline.' },
     { company: 'Purno', role: 'Product designer · Contract', duration: 'May 2024 – May 2025', summary: 'Designed a retail POS connecting checkout, inventory and reporting.', outcome: 'The design prototype supported $10K seed funding from Orange Corners.' },
   ];
@@ -1094,10 +1073,10 @@ function AboutMe() {
           <img className="about-portrait" src="/reza-and-cat.jpg" alt="Reza holding his cat" width="1152" height="2048" decoding="async"/>
         </div>
         <div className="about-intro">
-          <p>I’m a product designer in Dhaka, with a computer science background.</p>
+          <p>I’m a product designer in Dhaka with 4 years of experience and a computer science background.</p>
           <p>I enjoy the space between design and working software: finding the real problem, shaping the system, building enough to test it and improving the result through evidence.</p>
         </div>
-        {modern && <div className="about-hiring-note"><p>Available immediately.</p><ContactButton/></div>}
+        {modern && <div className="about-hiring-note"><p>Available immediately. Remote worldwide (UTC+6), or hybrid and on-site in Dhaka.</p><ContactButton/></div>}
       </header>
 
       {modern && <>
@@ -1107,8 +1086,7 @@ function AboutMe() {
             {experience.map(({ company, role, duration, summary, outcome }) => <li key={company}>
               <div><h3>{company}</h3><p className="about-duration">{duration}</p></div>
               <p className="about-role">{role}</p>
-              <p>{summary}</p>
-              <p className="about-outcome">{outcome}</p>
+              <div><p>{summary}</p><p className="about-outcome">{outcome}</p></div>
             </li>)}
           </ul>
         </section>
@@ -1145,7 +1123,6 @@ function AboutMe() {
           </article>)}
         </div>
       </section>
-      {modern && <VisitorTracker/>}
     </main>
     <About/>
   </>;

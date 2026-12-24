@@ -1,5 +1,5 @@
-import React, { useEffect, useId, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import React, { useId, useRef, useState } from 'react';
+import SlideToolbar from './SlideToolbar';
 import { ExpandableImage } from './LegacyPortfolio';
 import './ink-interface-carousel.css';
 
@@ -9,19 +9,9 @@ export default function InkInterfaceCarousel({ slides, label }) {
   const current = useRef(0);
   const carousel = useRef(null);
   const layers = useRef([]);
-  const rail = useRef(null);
   const gesture = useRef(null);
   const suppressClick = useRef(false);
   const id = useId();
-
-  useEffect(() => {
-    const strip = rail.current;
-    const selected = strip?.children[active];
-    if (!selected) return;
-    if (selected.offsetLeft < strip.scrollLeft || selected.offsetLeft + selected.offsetWidth > strip.scrollLeft + strip.clientWidth) {
-      strip.scrollTo({ left: Math.max(0, selected.offsetLeft - (strip.clientWidth - selected.offsetWidth) / 2) });
-    }
-  }, [active]);
 
   function select(index) {
     const next = Math.max(0, Math.min(slides.length - 1, index));
@@ -40,6 +30,7 @@ export default function InkInterfaceCarousel({ slides, label }) {
   }
 
   return <section className="ink-interface-carousel" ref={carousel} tabIndex={0} role="region" aria-roledescription="carousel" aria-label={label} onKeyDown={onKeyDown}>
+    <SlideToolbar label="Choose an interface" labels={slides.map(slide => slide.title)} active={active} onSelect={select} controls={`${id}-images`}/>
     <div className="ink-interface-stage" id={`${id}-images`}
       onPointerDown={event => {
         if (!event.isPrimary || event.button !== 0) return;
@@ -78,15 +69,5 @@ export default function InkInterfaceCarousel({ slides, label }) {
       </div>)}
     </div>
     <div className="ink-interface-caption"><h3>{slides[active].title}</h3><p>{slides[active].description}</p></div>
-    <div className="ink-interface-controls">
-      <button type="button" aria-label="Previous interface" aria-controls={`${id}-images`} disabled={active === 0} onClick={() => select(current.current - 1)}><ArrowLeft size={18} aria-hidden="true"/></button>
-      <span role="status" aria-live="polite" aria-atomic="true">{active + 1} / {slides.length}</span>
-      <button type="button" aria-label="Next interface" aria-controls={`${id}-images`} disabled={active === slides.length - 1} onClick={() => select(current.current + 1)}><ArrowRight size={18} aria-hidden="true"/></button>
-    </div>
-    <div className="ink-interface-pills" ref={rail} role="group" aria-label="Choose an interface">
-      {slides.map((slide, index) => <button key={slide.src} type="button" aria-label={`Show ${slide.title}`} aria-current={index === active ? 'true' : undefined} aria-controls={`${id}-images`} onClick={() => select(index)}>
-        {slide.title}
-      </button>)}
-    </div>
   </section>;
 }

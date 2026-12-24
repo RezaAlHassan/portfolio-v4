@@ -3,22 +3,14 @@ import React from 'react';
 import CaseOutcome, { CaseReflection } from '../CaseOutcome';
 import InkInterfaceCarousel from '../InkInterfaceCarousel';
 import { ExpandableImage } from '../LegacyPortfolio';
-import { PortfolioHeader, ResponsiveArtifact, NextProject, CaseStudyLayout } from '../PortfolioShared';
+import { PortfolioHeader, Showcase, NextProject, CaseStudyLayout } from '../PortfolioShared';
 
 const interfaces = [
-  { src: '/orderific/table.png', title: 'Reviews', alt: 'Orderific review tables with filters, status labels and row actions', description: 'Filters, review status and actions use shared table rules.' },
-  { src: '/orderific/Loyalty.png', title: 'Loyalty', alt: 'Orderific loyalty setup with reward-type cards and points-system fields', description: 'Choice cards and form fields support loyalty-program setup.' },
-  { src: '/orderific/QRcode.png', title: 'QR designer', alt: 'Orderific QR designer with template, pattern, colour, marker and logo controls', description: 'Template, pattern, colour and logo controls in one screen.' },
-  { src: '/orderific/pricing.png', title: 'Pricing', alt: 'Orderific Starter, Pro and Multi Outlet plan cards with features and actions', description: 'Shared cards compare plans, features and primary actions.' },
+  { src: '/showcase/orderific-reviews.webp', title: 'Reviews', alt: 'Orderific review tables with filters, status labels and row actions', description: 'Filters, review status and actions use shared table rules.' },
+  { src: '/showcase/orderific-loyalty.webp', title: 'Loyalty', alt: 'Orderific loyalty setup with reward-type cards and points-system fields', description: 'Choice cards and form fields support loyalty-program setup.' },
+  { src: '/showcase/orderific-qr.webp', title: 'QR designer', alt: 'Orderific QR designer with template, pattern, colour, marker and logo controls', description: 'Template, pattern, colour and logo controls in one screen.' },
+  { src: '/showcase/orderific-pricing.webp', title: 'Pricing', alt: 'Orderific Starter, Pro and Multi Outlet plan cards with features and actions', description: 'Shared cards compare plans, features and primary actions.' },
 ];
-
-function EvidenceImage({ file, alt, width, height, crop = '', framed = false }) {
-  return <figure className={`orderific-figure ${framed ? 'orderific-framed' : ''}`} style={{ width }}>
-    <ResponsiveArtifact width={width} height={height}>
-      <ExpandableImage src={`/figma/${file}`} alt={alt} className="orderific-expand" imageClassName={`orderific-image ${crop}`}/>
-    </ResponsiveArtifact>
-  </figure>;
-}
 
 function Heading({ title, children, id }) {
   return <div className="orderific-section-heading"><h2 id={id} tabIndex={id ? -1 : undefined}>{title}</h2>{children && <p>{children}</p>}</div>;
@@ -44,26 +36,25 @@ export default function Orderific() {
         <div><dt>Team</dt><dd>Designers · PMs · Engineers</dd></div>
       </dl>
       <CaseOutcome project="orderific"/>
-            <EvidenceImage file="6b1f7.png" alt="Orderific BMS dashboard and connected restaurant management tools" width={743} height={605} crop="orderific-cover-crop" framed/>
+      <Showcase src="/showcase/orderific-cover.webp" alt="Orderific BMS dashboard with setup steps, order totals and customer visits"/>
       <div className="orderific-pair orderific-context">
         <Note level="h2" title="Challenge">Components had drifted across products. Missing states and inconsistent rules made reuse and handoff harder, and many apps had no RTL or tablet layouts.</Note>
         <Note level="h2" title="My contribution">I improved reusable components, added the missing responsive layouts, refined the BMS (brand management system) direction and theme support, and documented rules for the team.</Note>
       </div>
       <hr className="portfolio-divider"/>
 
-      <Heading id="orderific-components" title="Reusing components">Different spacing, corners, shadows and missing states pushed designers to detach components. I added configurable properties and shared token rules, and detachment fell from 50% to 20%.</Heading>
+      <Heading id="orderific-components" title="One component, start to finish">The Standard Input shows how a drifting component became one shared set of properties.</Heading>
+      <div className="orderific-steps">
+        <Note title="1. Problem">Spacing, corners and shadows differed between copies. When a state was missing, designers detached the input and edited it by hand.</Note>
+        <Note title="2. Change">I exposed type, state, content, helper message and colour mode as properties on one input, using shared tokens.</Note>
+        <Note title="3. Result">Designers switch a property and keep the link to the library. Designers detached fewer components after this change.</Note>
+      </div>
       <figure className="case-supporting-evidence">
-        <ExpandableImage src="/orderific/component-playground.png" className="case-evidence-image" alt="Orderific component playground with input type, state, content, helper and variable-mode properties"/>
-        <figcaption>Type, state, content and helper settings are exposed in one panel. The cards below show shared controls across LTR, RTL and QR customisation.</figcaption>
+        <ExpandableImage src="/orderific/component-playground.png" className="case-evidence-image" alt="Standard Input in the component playground, set to phone type with an error helper, beside its property panel"/>
+        <figcaption>One Standard Input, set to phone with an error message. Each option on the right is a property, so a new state no longer needs a detached copy.</figcaption>
       </figure>
-      <div className="orderific-component-strip" role="region" aria-label="Four component cards; scroll horizontally to see all cards" tabIndex={0}>
-        <ExpandableImage src="/orderific/components.png" className="orderific-component-cards" alt="Four Orderific component cards: LTR and RTL delivery zones, English form controls, Arabic form controls and QR customisation"/>
-      </div>
-      <div className="orderific-notes">
-        <Note title="Add missing states">Make common variations available through component properties.</Note>
-        <Note title="Set shared visual rules">Use the same spacing, corners, shadows, and token structure.</Note>
-        <Note title="Make handoff explicit">Help engineers identify the content and states each component needs, along with references.</Note>
-      </div>
+      <Showcase src="/showcase/orderific-form.webp" alt="Orderific welcome message form using shared text and time inputs" caption="In use: the title and time fields share the same height, corners and label position."/>
+      <Showcase src="/showcase/orderific-components.webp" alt="Orderific component cards: LTR and RTL delivery zones, English and Arabic form controls and QR customisation" caption="The same controls across LTR, RTL and QR customisation."/>
       <hr className="portfolio-divider"/>
 
       <Heading id="orderific-interfaces" title="Interfaces">The same component rules carry through the dashboard above, review tables, setup forms and pricing.</Heading>
@@ -71,16 +62,14 @@ export default function Orderific() {
       <hr className="portfolio-divider"/>
 
       <Heading id="orderific-direction" title="RTL">To meet the deadline, I built the BMS RTL screens first, using detached components. Navigation and reading order adapt, while maps and other fixed content keep their orientation.</Heading>
-      <div className="orderific-rtl-run" role="region" aria-label="BMS LTR and RTL layout comparison" tabIndex={0}>
-        <EvidenceImage file="37126.png" alt="Orderific BMS delivery zone layout in English LTR" width={851} height={604} crop="orderific-direction-crop"/>
-        <EvidenceImage file="5c0d5.png" alt="Orderific BMS delivery zone layout in Arabic RTL" width={851} height={604} crop="orderific-direction-crop"/>
-      </div>
+      <Showcase src="/showcase/orderific-ltr.webp" alt="Orderific delivery zones in English, reading left to right" caption="English, left to right"/>
+      <Showcase src="/showcase/orderific-rtl.webp" alt="Orderific delivery zones in Arabic, reading right to left" caption="Arabic, right to left"/>
       <hr className="portfolio-divider"/>
 
       <Heading id="orderific-themes" title="Themes">Figma variable modes let BMS use the same components in light and dark themes. Token values change while layout and interaction states stay consistent.</Heading>
-      <div className="orderific-pair orderific-mode-run">
-        <EvidenceImage file="6fb8a.png" alt="Orderific BMS sidebar in dark mode" width={147} height={553}/>
-        <EvidenceImage file="85823.png" alt="Orderific BMS sidebar in light mode" width={140.689} height={552.507} framed/>
+      <div className="showcase-pair">
+        <Showcase src="/corrected/orderific-reports-light.png" alt="Orderific sales report in the light theme" caption="Light"/>
+        <Showcase src="/corrected/orderific-reports-dark.png" alt="Orderific sales report in the dark theme" caption="Dark"/>
       </div>
       <hr className="portfolio-divider"/>
 

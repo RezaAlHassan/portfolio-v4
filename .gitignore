@@ -7,3 +7,19 @@ dist/
 
 # Local PDF inspection tools and renders
 tmp/
+
+# Private or raw files. Keep in step with public/.assetsignore.
+/public/cv/
+/public/eve/
+/public/best example.png
+/public/03-interview-synthesis.png
+/public/07-flow-simplified.png
+/public/BarcodeScanner-Redesign.png
+/public/Categories-Redesign*.png
+/public/Component-Iteration-Home.png
+/public/Transactions-Redesign*.png
+/public/Frame 1000*.png
+/public/Frame 7585*.png
+/public/Slide 4_3*.png
+/public/IA*.png
+/public/UF.png

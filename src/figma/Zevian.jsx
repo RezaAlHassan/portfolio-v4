@@ -4,13 +4,9 @@ import './zevian-updates.css';
 import CaseOutcome, { CaseReflection } from '../CaseOutcome';
 import EvidenceSlider from '../EvidenceSlider';
 import { ExpandableImage } from '../LegacyPortfolio';
-import { ResponsiveArtifact, PortfolioHeader, NextProject, CaseStudyLayout } from '../PortfolioShared';
+import { ResponsiveArtifact, PortfolioHeader, Showcase, NextProject, CaseStudyLayout } from '../PortfolioShared';
 const assetPathPrefix = "/figma";
-const imgFrame1 = `${assetPathPrefix}/4bf25.png`;
-const imgFrame41 = `${assetPathPrefix}/cc76f.png`;
-const imgDefaultpath1 = `${assetPathPrefix}/a16dd.png`;
-const imgEmployeeContextDecisionMade1 = `${assetPathPrefix}/9599c.png`;
-const imgBothCobtextSummary1 = `${assetPathPrefix}/1cd80.png`;
+const imgFrame41 = "/corrected/zevian-finding.png";
 const imgZevianColors1 = `${assetPathPrefix}/9832f.png`;
 const imgLine1 = `${assetPathPrefix}/0cfcc.svg`;
 const imgArrow1 = `${assetPathPrefix}/d1302.svg`;
@@ -40,7 +36,7 @@ function EarlierDecisions() {
     </header>
     <EvidenceSlider label="Earlier Zevian prototype" slideLabels={['KPI setup', 'Report', 'Dashboard', 'Ask AI']}>
       <figure>
-        <ExpandableImage src="/zevian/archived/kpi-creation.png" alt="Earlier Zevian KPI setup: one long form on the left, followed by a two-step flow with presets and an AI builder" />
+        <ExpandableImage src="/showcase/zevian-kpi.webp" alt="Earlier Zevian KPI setup: one long form on the left, followed by a two-step flow with presets and an AI builder" />
         <figcaption>
           <strong>Ask for one decision at a time</strong>
           <span>Managers had to define a goal and its scoring rules in one form. I split setup into two steps and added presets, so they could start with the goal instead of a blank form.</span>
@@ -73,7 +69,7 @@ function EarlierDecisions() {
       </figure>
     </EvidenceSlider>
     <details className="zevian-ai-method">
-      <summary>Earlier RAG decisions</summary>
+      <summary>How the AI answers worked</summary>
       <div className="zevian-ai-method-body">
         <p>In the earlier scoring product, I designed the retrieval-augmented generation (RAG) assistant around a selected set of reports, people and dates. Answers linked to source reports, and the assistant was set up to decline questions outside the retrieved evidence.</p>
         <h4>Choose where AI judgment belongs</h4>
@@ -82,11 +78,10 @@ function EarlierDecisions() {
         <p>Managers could override a score with a reason while preserving the original score. Employees could see the criteria and score a draft before submitting it.</p>
       </div>
     </details>
-    <a href="https://rezaalhasan.netlify.app/zevian" target="_blank" rel="noreferrer">Explore the earlier case study <span aria-hidden="true">↗</span></a>
   </section>;
 }
 
-export default function Zevian(){return <div className="new-portfolio"><PortfolioHeader/><CaseStudyLayout items={[{ href: '#zevian-direction', label: 'Direction' },{ href: '#zevian-evidence', label: 'Evidence' },{ href: '#zevian-context', label: 'Context' },{ href: '#earlier-decisions-title', label: 'Earlier work' },{ href: '#zevian-foundations', label: 'Foundations' }]}><main className="figma-case"><div data-node-id="9:179" className="fd-1">
+export default function Zevian(){return <div className="new-portfolio"><PortfolioHeader/><CaseStudyLayout items={[{ href: '#zevian-research', label: 'Research' },{ href: '#zevian-direction', label: 'Direction' },{ href: '#zevian-evidence', label: 'Evidence' },{ href: '#zevian-context', label: 'Iterations' },{ href: '#earlier-decisions-title', label: 'Earlier work' },{ href: '#zevian-foundations', label: 'Foundations' }]}><main className="figma-case"><div data-node-id="9:179" className="fd-1">
         <div data-node-id="9:180" className="fd-2">
           <h1 data-node-id="9:181" className="fd-3">
             Helping sales managers understand performance changes
@@ -122,18 +117,7 @@ export default function Zevian(){return <div className="new-portfolio"><Portfoli
           </div>
           <ZevianLinks/>
         </div>
-                <div data-node-id="12:286" className="fd-15">
-          <div data-node-id="9:184" data-flow="row" className="fd-16">
-            <ResponsiveArtifact width={742.716} height={526.559}><div data-node-id="9:186" className="fd-17">
-              <div className="fd-18">
-                <ExpandableImage src={imgFrame1} className="figma-expand" imageClassName="fd-19" alt="Zevian findings, evidence and manager context" />
-              </div>
-            </div></ResponsiveArtifact>
-          </div>
-          <p data-node-id="12:285" className="fd-20 case-caption">
-            Finding, evidence, and manager context
-          </p>
-        </div>
+                <Showcase src="/showcase/zevian-final.webp" alt="Zevian finding: replies held at 200 while meetings fell from 40 to 24" caption="Final design: the finding shows where conversion broke before suggesting what to check."/>
         <CaseOutcome project="zevian"/>
         <div data-node-id="12:295" data-flow="row" className="fd-21">
           <div data-node-id="12:290" className="fd-22">
@@ -151,6 +135,12 @@ export default function Zevian(){return <div className="new-portfolio"><Portfoli
             </p>
           </div>
         </div>
+        <hr className="portfolio-divider" />
+        <div className="orderific-section-heading">
+          <h2 id="zevian-research" tabIndex={-1}>What managers told me</h2>
+          <p>I spoke with 10+ SDR leads, sales managers and founders. Four patterns came back, and each one changed the design.</p>
+        </div>
+        <Showcase src="/showcase/zevian-interviews.webp" alt="Interview synthesis board with four themes: self reports are not trusted, a score hides the numbers, compare reps to themselves, find the cause"/>
         <hr className="portfolio-divider" />
         <div data-node-id="12:307" className="fd-28">
           <h2 id="zevian-direction" tabIndex={-1} data-node-id="12:304" className="fd-29">
@@ -324,38 +314,20 @@ export default function Zevian(){return <div className="new-portfolio"><Portfoli
             </div>
           </div>
         </div>
-        <div data-node-id="24:220" className="fd-101">
-          <h2 id="zevian-context" tabIndex={-1} data-node-id="24:221" className="fd-102">
-            Edge cases
-          </h2>
-          <p data-node-id="24:222" className="fd-103 case-lead">
-            A finding changes when a manager or employee adds context. The record keeps the evidence, context and decision together.
-          </p>
+        <hr className="portfolio-divider" />
+        <div className="orderific-section-heading">
+          <h2 id="zevian-context" tabIndex={-1}>How the finding changed</h2>
+          <p>I redesigned the finding over four rounds. Each round drew a clearer line between what the data shows and what the manager decides.</p>
         </div>
-        <div data-node-id="27:1072" className="fd-104">
-          <ResponsiveArtifact width={642} height={300.551}><div data-node-id="27:1066" data-name="defaultpath 1" className="fd-105">
-            <ExpandableImage src={imgDefaultpath1} className="figma-expand" imageClassName="fd-106" alt="Default finding state" />
-          </div></ResponsiveArtifact>
-          <p data-node-id="27:1070" className="fd-107 case-caption">
-            Default state
-          </p>
-        </div>
-        <div data-node-id="27:1069" data-flow="row" className="fd-108">
-          <div data-node-id="27:1075" className="fd-109">
-            <ResponsiveArtifact width={515} height={257.119}><div data-node-id="27:1065" data-name="employee-context-decision made 1" className="fd-110">
-              <ExpandableImage src={imgEmployeeContextDecisionMade1} className="figma-expand" imageClassName="fd-111" alt="Employee context and recorded decision" />
-            </div></ResponsiveArtifact>
-            <p data-node-id="27:1073" className="fd-112 case-caption">
-              Employee context and decision made
-            </p>
-          </div>
-          <div data-node-id="27:1078" className="fd-113">
-            <ResponsiveArtifact width={515} height={305.185}><div data-node-id="27:1067" data-name="both-cobtext-summary 1" className="fd-114">
-              <ExpandableImage src={imgBothCobtextSummary1} className="figma-expand" imageClassName="fd-115" alt="Both contexts updated and summary generated" />
-            </div></ResponsiveArtifact>
-            <p data-node-id="27:1076" className="fd-116 case-caption">{`Both contexts added and summary updated `}</p>
-          </div>
-        </div>
+        <Showcase tone="blue" caption="Round 1: the change, its signals and a decision in one drawer.">
+          <video className="showcase-video" autoPlay muted loop playsInline preload="metadata" poster="/corrected/zevian-overview.png" aria-label="Round 1 prototype: a manager opens a finding and records a decision"
+            onPlay={event => { if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) event.currentTarget.pause(); }}>
+            <source src="/corrected/zevian-demo-loop.mp4" type="video/mp4"/>
+          </video>
+        </Showcase>
+        <Showcase src="/showcase/zevian-round-2.webp" alt="Round 2: the finding before and after employee and manager context is added" caption="Round 2: employee and manager context sit beside the evidence, and the summary updates when context arrives."/>
+        <Showcase src="/showcase/zevian-round-3.webp" alt="Round 3: a finding with cause, comparison, decision and source records" caption="Round 3: cause, comparison and source records are separate. The screen says when a cause is unconfirmed."/>
+        <Showcase src="/showcase/zevian-setup-flow.webp" alt="Setup flow cut from four manual steps to findings that arrive on their own" caption="Managers would not adopt a tool that needs manual input, so I removed two setup steps from the flow."/>
         <hr className="portfolio-divider" />
         <EarlierDecisions/>
         <hr className="portfolio-divider" />

@@ -2,17 +2,17 @@
 import React from 'react';
 import CaseOutcome, { CaseReflection } from '../CaseOutcome';
 import { ExpandableImage } from '../LegacyPortfolio';
-import { ResponsiveArtifact, PortfolioHeader, NextProject, CaseStudyLayout } from '../PortfolioShared';
+import { ResponsiveArtifact, PortfolioHeader, NextProject, CaseStudyLayout, Showcase } from '../PortfolioShared';
 const assetPathPrefix = "/figma";
-const imgFrame1 = `${assetPathPrefix}/28af7.png`;
-const imgAssignGrids1 = `${assetPathPrefix}/6b58d.png`;
+const imgFrame1 = "/corrected/jayga-payment.png";
+const imgAssignGrids1 = "/corrected/jayga-assign-grids.png";
 const imgWarehouseVisit1 = `${assetPathPrefix}/9a696.png`;
 const imgOpportunityMatrix1 = `${assetPathPrefix}/29889.png`;
 const imgOrderderVerificationflow1 = `${assetPathPrefix}/74148.png`;
 const imgDelivery11 = `${assetPathPrefix}/15466.png`;
-const imgDelivery21 = `${assetPathPrefix}/4ef4a.png`;
+const imgDelivery21 = "/corrected/jayga-grid-update.png";
 const imgMobileVerification3 = `${assetPathPrefix}/78794.png`;
-const imgGenerateInvoice1 = `${assetPathPrefix}/54c83.png`;
+const imgGenerateInvoice1 = "/corrected/jayga-invoice.png";
 const imgArrow1 = `${assetPathPrefix}/d1302.svg`;
 const imgLine1 = `${assetPathPrefix}/0cfcc.svg`;
 const imgFrame = `${assetPathPrefix}/b3146.svg`;
@@ -85,11 +85,7 @@ export default function Jayga(){return <div className="new-portfolio"><Portfolio
         </div>
       <CaseOutcome project="jayga"/>
             <p className="case-scope-note">I worked with Jayga from November 2023 to August 2025. This case covers one four-month storage release in 2024. Client and admin workflows were delivered; the warehouse mobile experience remained a design concept.</p>
-        <ResponsiveArtifact width={950} height={596}><div data-node-id="32:127" className="fd-158">
-          <div className="fd-159">
-            <ExpandableImage src={imgFrame1} className="figma-expand" imageClassName="fd-160" alt="Jayga shared order and storage interface" />
-          </div>
-        </div></ResponsiveArtifact>
+        <Showcase tone="green" src={imgFrame1} alt="Jayga client screen for confirming items, warehouse space and advance payment"/>
         <div data-node-id="32:128" data-flow="row" className="fd-161">
           <div data-node-id="32:129" className="fd-162">
             <h2 data-node-id="32:130" className="fd-163 case-context-heading">
@@ -989,11 +985,7 @@ export default function Jayga(){return <div className="new-portfolio"><Portfolio
         <div data-node-id="43:605" className="fd-623">
           <h2 id="jayga-grid-assignment" tabIndex={-1} className="fd-387">Grid assignment</h2>
           <p className="fd-388 case-lead">Batch assignment did not fit uneven or partly filled spaces. I kept quantity splits on one item card and used individual grid confirmations. The trade-off was more confirmations, with each placement visible before the next.</p>
-          <ResponsiveArtifact width={901} height={708}><div data-node-id="41:602" data-name="Assign grids 1" className="fd-624">
-            <div className="fd-625">
-              <ExpandableImage src={imgAssignGrids1} className="figma-expand" imageClassName="fd-626" alt="Jayga grid assignment interface" />
-            </div>
-          </div></ResponsiveArtifact>
+          <Showcase tone="green" src={imgAssignGrids1} alt="Jayga admin screen for splitting items across warehouse grids, with design callouts"/>
           <p data-node-id="43:603" className="fd-627 case-caption">
             The Assigned tag tracks placed units while the backend occupancy count catches up.
           </p>
@@ -1040,11 +1032,7 @@ export default function Jayga(){return <div className="new-portfolio"><Portfolio
           </p>
         </div>
         <div data-node-id="47:704" className="fd-671">
-          <ResponsiveArtifact width={868} height={690}><div data-node-id="46:689" data-name="Generate invoice 1" className="fd-672">
-            <div className="fd-673">
-              <ExpandableImage src={imgGenerateInvoice1} className="figma-expand" imageClassName="fd-674" alt="Generated invoice review" />
-            </div>
-          </div></ResponsiveArtifact>
+          <Showcase tone="green" src={imgGenerateInvoice1} alt="Jayga invoice form beside a live invoice preview"/>
           <p data-node-id="47:703" className="fd-675 case-caption">
             Admin reviews the generated invoice.
           </p>

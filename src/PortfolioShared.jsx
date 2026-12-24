@@ -1,4 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { ExpandableImage } from './LegacyPortfolio';
 
 export function PortfolioHeader() {
   return <header className="portfolio-header portfolio-width">
@@ -42,6 +43,14 @@ export function CaseStudyLayout({ items, children }) {
     <CaseDecisionNav items={items}/>
     <div className="case-study-content">{children}</div>
   </div>;
+}
+
+// Large case image that keeps its own background colour and opens in the image viewer.
+export function Showcase({ src, alt, caption, tone = '', children }) {
+  return <figure className={`showcase ${tone ? `showcase-${tone}` : ''}`}>
+    {children || <ExpandableImage src={src} alt={alt} className="showcase-expand"/>}
+    {caption && <figcaption>{caption}</figcaption>}
+  </figure>;
 }
 
 export function NextProject({ name, href }) {

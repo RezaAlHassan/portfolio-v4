@@ -8,8 +8,8 @@ const cases = {
     metrics: [['5', 'interviews across versions 1 and 2'], ['3', 'versions: Score, Investigate and Ask'], ['3', 'managers used Zevian Ask']],
     decision: 'Stop building the investigation prototype and answer questions from tools the team already uses.',
     alternative: 'Keep developing the investigation prototype.',
-    didntWork: 'I spent considerable time polishing version 1 without a customer request or feedback. For version 2, I demoed the workflow in Figma first and built it later.',
-    next: 'Zevian Ask runs on sample data. The early access form asks teams which tools they use, so the most requested connections get built first. Then I can check whether answers hold up on a real team’s records.',
+    didntWork: 'I polished version 1 before getting feedback. For version 2, I demoed in Figma first.',
+    next: 'The landing page and early access form are live. Teams choose the tools they use, and I build the most requested connections first. Then the product launches.',
   },
   orderific: {
     outcome: 'A design system across six connected restaurant apps, with fewer detached components.',

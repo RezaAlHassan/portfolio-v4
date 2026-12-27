@@ -41,7 +41,7 @@
 .new-portfolio :is(.zevian-decision,.zevian-design,.zevian-tech) dd{font-size:16px;line-height:1.5;color:#3d3d3d}
 .new-portfolio .zevian-decision-images{display:grid;gap:16px;min-width:0}
 .new-portfolio .zevian-decision-images figcaption{margin-top:6px;font-size:14px;color:#595959}
-/* Data table and priorities table */
+/* Data table */
 .new-portfolio .zevian-data{display:grid;gap:24px;padding:28px;border-radius:16px;background:#fff}
 .new-portfolio .zevian-data>div{display:grid;gap:4px;max-width:720px}
 .new-portfolio .zevian-data>div p:last-child{margin-top:6px;font-size:16px;line-height:1.5;color:#3d3d3d}
@@ -50,19 +50,7 @@
 .new-portfolio .zevian-case thead th{padding-block:0 10px;border:0;font-size:14px;color:#595959}
 .new-portfolio .zevian-case tbody th{color:#000}
 .new-portfolio .zevian-case code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;overflow-wrap:anywhere}
-.new-portfolio .zevian-priorities table{padding:0}
-.new-portfolio .zevian-priorities tbody th{width:18%;font-size:20px;font-weight:500}
-.new-portfolio .zevian-priorities tbody td:nth-last-child(2){width:32%;font-weight:500;color:#000}
-/* Investigate: findings, then screen first */
-.new-portfolio .zevian-findings tbody th{width:15%;font-weight:500}
-.new-portfolio .zevian-findings tbody th small{display:block;font-size:14px;font-weight:400;color:#595959}
-.new-portfolio .zevian-findings tbody td:nth-last-child(3){width:33%;font-weight:500;color:#000}
-.new-portfolio .zevian-findings tbody td:last-child{width:13%;padding-right:0}
-.new-portfolio .zevian-assumptions{margin-bottom:8px}
-.new-portfolio .zevian-assumptions tbody :is(th,td){width:40%}
-.new-portfolio .zevian-assumptions tbody th{width:32%;font-weight:500}
-.new-portfolio .zevian-assumptions tbody td:last-child{width:28%;padding-right:0}
-.new-portfolio .zevian-case .zevian-rounds{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* Investigate: screen first */
 .new-portfolio .zevian-design{display:flex;flex-direction:column;gap:20px;min-width:0;margin-top:40px}
 .new-portfolio .zevian-design header{display:flex;flex-direction:column;gap:4px}
 .new-portfolio .zevian-design dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px}
@@ -122,6 +110,52 @@
 .new-portfolio .zevian-case .case-reflection{max-width:none}
 .new-portfolio .zevian-case .case-reflection h2{font-size:22px;font-weight:500}
 .new-portfolio .zevian-case .case-reflection p{font-size:18px}
+/* Process map: each version, what I learned, and the rail that joins both rounds into Ask */
+.new-portfolio .zevian-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.new-portfolio .zevian-map{--line:#8a93a3;display:grid;gap:40px;padding-right:40px}
+.new-portfolio .zevian-map-start{position:relative;justify-self:start;padding:12px 20px;border:2px dashed #8a93a3;border-radius:12px;font-size:16px;font-weight:500}
+.new-portfolio .zevian-map-start::after,.new-portfolio .zevian-map-round:nth-child(2) .zevian-map-version::before{content:'';position:absolute;left:40px;width:2px;background:var(--line)}
+.new-portfolio .zevian-map-start::after{top:calc(100% + 2px);height:38px}
+.new-portfolio .zevian-map-round{position:relative;display:grid;grid-template-columns:270px minmax(0,1fr);gap:40px;align-items:stretch}
+.new-portfolio .zevian-map-round:not(:nth-child(2)) .zevian-map-version::before{content:'';position:absolute;left:40px;bottom:100%;width:2px;height:40px;background:var(--line)}
+.new-portfolio .zevian-map-version::after{content:'';position:absolute;top:40px;left:100%;width:40px;height:2px;background:var(--line)}
+.new-portfolio .zevian-map-round::after{content:'';position:absolute;top:40px;left:100%;width:28px;height:calc(100% + 40px);border:solid var(--line);border-width:2px 2px 0 0}
+.new-portfolio .zevian-map-round:nth-child(2)::after{border-top-right-radius:12px}
+.new-portfolio .zevian-map-round:nth-child(3)::after{height:calc(100% - 2px)}
+.new-portfolio :is(.zevian-map-version,.zevian-map-learned,.zevian-map-result){position:relative;padding:20px 24px;border-radius:16px;background:#fff}
+.new-portfolio .zevian-map-result{background:#fff;border:2px solid #000}
+.new-portfolio .zevian-map-result::after{content:'';position:absolute;top:-42px;left:calc(100% + 2px);width:28px;height:80px;border:solid var(--line);border-width:0 2px 2px 0;border-bottom-right-radius:12px}
+.new-portfolio .zevian-map-result::before{content:'';position:absolute;top:31px;left:calc(100% + 3px);border:6px solid transparent;border-left:0;border-right:9px solid var(--line)}
+.new-portfolio .figma-case .zevian-map h3{margin:0;font-size:24px;font-weight:500;line-height:1.25}
+.new-portfolio .zevian-map :is(.zevian-map-version,.zevian-map-result)>p{margin-top:4px;font-size:16px;line-height:1.45;color:#3d3d3d}
+.new-portfolio .zevian-map .zevian-map-version>.zevian-map-demo{display:grid;gap:4px;margin-top:18px;padding-top:14px;border-top:1px solid #d6d6d6}
+.new-portfolio .zevian-map-demo strong{font-weight:500;color:#000}
+.new-portfolio .zevian-map-demo span,.new-portfolio .zevian-map-learned>p{font-size:14px;color:#595959}
+.new-portfolio .zevian-map-learned li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding:12px 0;border-top:1px solid #d6d6d6;font-size:16px;line-height:1.4}
+.new-portfolio .zevian-map-learned li:first-child{margin-top:10px}
+.new-portfolio .zevian-map-learned li:last-child{padding-bottom:0}
+.new-portfolio .zevian-signals{display:flex;flex-wrap:wrap;gap:6px}
+.new-portfolio .zevian-signal{display:inline-flex;gap:6px;padding:3px 10px;border:1px solid;border-radius:999px;font-size:14px;font-weight:500;white-space:nowrap}
+.new-portfolio .zevian-signal.is-add{color:#17693f}
+.new-portfolio .zevian-signal.is-cut{color:#b42318}
+.new-portfolio .zevian-signal.is-optional{color:#595959}
+/* Feature lines */
+.new-portfolio .zevian-lines{padding:12px 28px 20px;border-radius:16px;background:#fff}
+.new-portfolio .zevian-line{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));align-items:stretch;min-height:60px;border-top:1px solid #ebebeb;color:#17693f}
+.new-portfolio .zevian-line.is-cut{color:#b42318}
+.new-portfolio .zevian-line.is-head{align-items:center;min-height:52px;border:0;font-size:18px;font-weight:500;text-align:center;color:#000}
+.new-portfolio .zevian-line-name{display:grid;align-content:center;gap:2px;padding-block:8px}
+.new-portfolio .zevian-line-name strong{font-size:16px;font-weight:500;line-height:1.3;color:#000}
+.new-portfolio .zevian-line-name small{font-size:14px;line-height:1.3;color:#595959}
+.new-portfolio .zevian-cell{position:relative}
+.new-portfolio .zevian-cell:is(.is-on,.is-cut,.is-optional){background:radial-gradient(circle at 50% 50%,currentColor 7px,transparent 7.6px)}
+.new-portfolio .zevian-cell.is-optional{color:#595959}
+.new-portfolio .zevian-cell:is(.has-before,.has-after,.is-cut)::before{content:'';position:absolute;top:calc(50% - 1px);right:50%;left:50%;border-top:2px solid}
+.new-portfolio .zevian-cell.has-before::before{left:0}
+.new-portfolio .zevian-cell.has-after::before{right:0}
+.new-portfolio .zevian-cell.is-cut::before{right:14%}
+.new-portfolio .zevian-cell.is-dashed::before{border-top-style:dashed}
+.new-portfolio .zevian-cell.is-cut::after{content:'×';position:absolute;top:50%;right:14%;font-size:30px;line-height:1;transform:translate(50%,-54%)}
 @media(max-width:850px){.new-portfolio .zevian-case .zevian-steps{grid-template-columns:1fr}.new-portfolio .zevian-steps li{padding:14px 16px}}
 @media(max-width:950px){.new-portfolio .zevian-shipped ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 20px}}
 @media(max-width:650px){
@@ -138,14 +172,20 @@
   .new-portfolio .zevian-case table,.new-portfolio .zevian-case :is(tbody,tr,td,tbody th){display:block;width:auto}
   .new-portfolio .zevian-case tr{padding-block:14px;border-top:1px solid #d6d6d6}
   .new-portfolio .zevian-case tbody :is(td,th){padding:0;border:0}
-  .new-portfolio .zevian-case :is(.zevian-findings,.zevian-assumptions) tbody :is(td,th){width:auto}
-  .new-portfolio .zevian-findings tbody th{margin-bottom:10px}
-  .new-portfolio .zevian-findings tbody th small{display:inline;margin-left:8px}
-  .new-portfolio .zevian-case .zevian-rounds{grid-template-columns:minmax(0,1fr)}
-  .new-portfolio :is(.zevian-findings,.zevian-assumptions) tbody td:last-child{margin-top:4px;font-size:14px;color:#595959}
-  .new-portfolio .zevian-priorities tbody th{margin-bottom:8px}
-  .new-portfolio .zevian-priorities tbody td:nth-last-child(2){width:auto}
   .new-portfolio .zevian-case{gap:72px}
+  .new-portfolio .zevian-map{gap:28px;padding-right:22px}
+  .new-portfolio .zevian-map-start::after{height:26px}
+  .new-portfolio .zevian-map-round{grid-template-columns:minmax(0,1fr);gap:20px}
+  .new-portfolio .zevian-map-round:not(:nth-child(2)) .zevian-map-version::before{height:28px}
+  .new-portfolio .zevian-map-version::after{top:100%;left:40px;width:2px;height:20px}
+  .new-portfolio .zevian-map-round::after{width:14px;height:calc(100% + 28px)}
+  .new-portfolio .zevian-map-round:nth-child(3)::after{height:calc(100% - 14px)}
+  .new-portfolio .zevian-map-result::after{top:-30px;width:14px;height:68px}
+  .new-portfolio :is(.zevian-map-version,.zevian-map-learned,.zevian-map-result){padding:18px}
+  .new-portfolio .zevian-lines{padding:8px 16px 16px}
+  .new-portfolio .zevian-line{grid-template-columns:minmax(0,1.7fr) repeat(3,minmax(0,1fr))}
+  .new-portfolio .zevian-line.is-head{font-size:12px}
+  .new-portfolio .zevian-line-name small{font-size:13px}
   .new-portfolio .figma-case .zevian-intro h1{font-size:34px}
   .new-portfolio .zevian-intro>p,.new-portfolio .zevian-heading p{font-size:18px}
   .new-portfolio .zevian-intro dl{grid-template-columns:1fr 1fr}

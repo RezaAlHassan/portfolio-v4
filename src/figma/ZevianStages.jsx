@@ -109,8 +109,29 @@ function ScoreStage() {
   </>;
 }
 
+// Findings and design implications come from the interview board; the last column names where each one is visible.
+const interviewFindings = [
+  ['Compare a rep with their own past results', 'Each finding uses the person’s own four week baseline.', 'Round 1'],
+  ['AI judgments about people are hard to trust', 'The manager and the employee add context. The manager makes the decision.', 'Round 2'],
+  ['Alerts help less than knowing the cause', 'Possible causes sit beside the source records, with a next step.', 'Round 3'],
+  ['A score hides the numbers', 'Raw counts sit next to every rate, such as 40 to 24 meetings.', 'Final'],
+  ['Self reports are biased and take selling time', 'I designed findings to come from CRM records and outreach emails.', 'Setup flow'],
+];
+
 function InvestigateStage() {
   return <>
+    <section className="zevian-data zevian-findings">
+      <div>
+        <p className="zevian-skill">Discovery</p>
+        <h4>What I heard and what I changed</h4>
+        <p>I spoke with 10+ SDR leads, sales managers and founders. These five findings shaped the design rounds below.</p>
+      </div>
+      <table>
+        <thead><tr><th scope="col">What managers told me</th><th scope="col">What I changed</th><th scope="col">Where it shows</th></tr></thead>
+        <tbody>{interviewFindings.map(([finding, change, place]) => <tr key={finding}><th scope="row">{finding}</th><td>{change}</td><td>{place}</td></tr>)}</tbody>
+      </table>
+      <p className="zevian-system-link"><a href="#research">See the interview board</a></p>
+    </section>
     <DesignProblem skill="Evidence design" title="Separate the change from its cause"
       problem="Managers could see that results dropped. They could not see where, or how sure the system was about the reason."
       decision="Each finding shows what changed, where it changed, the possible reasons and the next step, in that order. It took four rounds.">
@@ -212,7 +233,7 @@ export const stages = [
     next: 'I replaced the score with a finding.',
     url: 'https://demo.zevian.co/dashboard' },
   { id: 'investigate', name: 'Investigate', date: 'Sep to Nov 2026', summary: 'Shows what changed and why', Panel: InvestigateStage,
-    focus: 'Designed in Figma first, then built through Figma MCP. The work here is interface design.',
+    focus: 'Designed in Figma first, then built through Figma MCP. The work here is turning interview findings into an interface.',
     idea: 'Show what changed, the evidence and a possible reason. The manager decides.',
     learned: 'Two leads wanted it inside their existing tools. Many causes sat outside its data.',
     next: 'I stopped this version and designed for the tools teams already use.',

@@ -77,7 +77,7 @@ export default function Zevian() {
     </section>
     <ZevianStages/>
     <section aria-labelledby="research">
-      <Heading id="research" title="What managers told me">I spoke with 10+ SDR leads, sales managers and founders. Four patterns came back, and each one changed the design.</Heading>
+      <Heading id="research" title="What managers told me">I spoke with 10+ SDR leads, sales managers and founders. Four patterns came back, and each one changed the design of Investigate.</Heading>
       <Showcase src="/showcase/zevian-interviews.webp" alt="Interview synthesis board with four themes: self reports are not trusted, a score hides the numbers, compare reps to themselves, find the cause" caption="I used Fireflies, Google Drive and ChatGPT to group the interviews, then checked the themes against the transcripts."/>
     </section>
     <section className="zevian-priorities" aria-labelledby="priorities">

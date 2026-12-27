@@ -14,15 +14,18 @@ This repository contains Reza Al Hasan's product-design portfolio. Preserve fact
 - Reza confirmed on 27 December 2026: no paying customers in any version. Three managers used Zevian Ask and all three liked it. One spends 1 to 2 hours a week reviewing or keeping up with a 4 person team, and said Ask is really helpful even with a small team. That time is current effort. Do not present it as time saved.
 - `https://zevian.co/` is Zevian's landing page (supplied by Reza on 27 December 2026), with separate pages for founders and sales teams, a sample company demo and an early access form. No signup numbers are known. Do not claim any.
 - The live site does not link to `rezaalhasan.netlify.app/zevian`, because that page claims two paying customers and a founder role.
-- Reza asked for a stronger structure, more depth and obvious shipped work (27 December 2026). `/zevian` now opens with a summary and four large product cards, then a stage picker (`src/figma/ZevianStages.jsx`) with Score, Investigate and Ask. Ask is open by default. Each stage has its own link: `/zevian#score`, `/zevian#investigate`, `/zevian#ask`. All stages stay in the page HTML. This replaces the 28px regular section titles, the grey text links and the version sliders on this page.
+- Reza asked for a stronger structure, more depth and obvious shipped work (27 December 2026). `/zevian` now opens with a summary and four product links, then a stage picker (`src/figma/ZevianStages.jsx`) with Score, Investigate and Ask. Ask is open by default. Each stage has its own link: `/zevian#score`, `/zevian#investigate`, `/zevian#ask`. All stages stay in the page HTML. This replaces the 28px regular section titles, the grey text links and the version sliders on this page.
 - Each problem in a stage repeats the same labels: Problem, Decision, Trade-off. Leave Trade-off out when no source documents one.
-- The homepage shows Zevian Ask and zevian.co as live products above the project grid. Add a product there only when it has a working public link.
+- The homepage links to Zevian Ask and zevian.co as live products above the project grid. Add a product there only when it has a working public link.
 - Time on the project is 8 months, as stated by Reza on 27 December 2026. Stage dates come from commit history and dated captures. Reza still has to confirm them.
 - Version 1 problems and before and after screens come from Reza's earlier case study. The outreach result (0.3% to 6% across 400 messages in three months) comes from Reza's CV. Leave out that case study's customer count, founder role, usefulness rating and price test.
-- Each `/zevian` stage shows its own visible Process and Tools block (Reza, 27 December 2026). Versions 1 and 3 were vibe coded with API keys, Resend and SQL. Version 2 was design led with Figma and Figma MCP. This replaces the closed accordion rule below for build methods on `/zevian`.
-- The public Zevian Ask demo has no database, API key or email. Keep the note that says so beside its tools.
-- `zevian-ask-editor.webp` is the Zevian image on the homepage and on the main `/zevian` product card. Reza supplied the screenshot and asked for it there (27 December 2026).
-- `public/showcase/zevian-ask-*.webp` are captures of the live demo on the Zevian blue gradient.
+- Refined on Reza's request (27 December 2026). Product links on `/zevian` and the homepage are quiet: small images or text rows with a blue "Open" link, no status pills or black buttons. Blue is only for links and the selected stage. `/zevian` images sit on one flat backdrop (#e1e6ee); the homepage cover keeps its blue gradient.
+- Score and Ask lead with product decisions, because their visuals are weaker. Investigate leads with interface design. Keep Problem, Decision and Trade-off as the labels.
+- Score was vibe coded with SQL on Supabase. API keys connected the application with Resend. Keep this in a closed "Technical setup" accordion. The visible point is that Reza understood the data types and table fields, and this shaped the design. Field names come from `schema.sql` in the public `zevian-ai` repository.
+- Do not list SQL, API keys or Resend under Ask. The public Ask demo has no database, API key or email.
+- Priorities are one table: Built, Cut, Later. Design system figures (39 base colours, 66 roles, nine groups) and images come from the "Design System" page of the Zevian v4 Figma file.
+- `zevian-ask-editor.webp` is the Zevian cover on the homepage. `zevian-ask-editor-crop.webp` and `zevian-ask-editor-full.webp` are the same supplied screenshot on `/zevian`.
+- `public/showcase/zevian-ask-*.webp` are captures of the live demo on the flat backdrop.
 
 ## Visual and audit update (25 December 2026): these override everything below
 

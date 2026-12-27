@@ -115,8 +115,8 @@ const projects = [
 ];
 
 const liveProducts = [
-  { name: 'Zevian Ask', text: 'AI assistant for managers · Live demo', href: 'https://zevian-ask.rezahasan1198.workers.dev/#ask', image: '/showcase/zevian-ask-editor.webp' },
-  { name: 'zevian.co', text: 'Product landing page · Live website', href: 'https://zevian.co/', image: '/showcase/zevian-landing.webp' },
+  { name: 'Zevian Ask', text: 'AI assistant for managers', href: 'https://zevian-ask.rezahasan1198.workers.dev/#ask' },
+  { name: 'zevian.co', text: 'Product landing page', href: 'https://zevian.co/' },
 ];
 
 export default function PortfolioHome() {
@@ -132,8 +132,7 @@ export default function PortfolioHome() {
       </div>
       <section className="portfolio-live" aria-labelledby="live-title">
         <h2 id="live-title">Live products you can open</h2>
-        <div>{liveProducts.map(({ name, text, href, image }) => <a key={name} href={href} target="_blank" rel="noreferrer">
-          <img src={image} alt="" width="132" height="99"/>
+        <div>{liveProducts.map(({ name, text, href }) => <a key={name} href={href} target="_blank" rel="noreferrer">
           <span><strong>{name}</strong><span>{text}</span></span>
           <span className="portfolio-live-cta">Open <span aria-hidden="true">↗</span></span>
         </a>)}</div>

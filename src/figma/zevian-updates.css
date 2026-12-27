@@ -34,7 +34,7 @@
 .new-portfolio .zevian-versions ol{grid-template-columns:repeat(3,minmax(0,1fr))}
 .new-portfolio .zevian-cuts ul{grid-template-columns:repeat(2,minmax(0,1fr))}
 .new-portfolio :is(.zevian-versions,.zevian-cuts) li{display:flex;flex-direction:column;gap:8px;min-width:0}
-.new-portfolio .figma-case .zevian-versions .showcase-expand{aspect-ratio:4/3}
+.new-portfolio .figma-case .zevian-versions .showcase-expand{aspect-ratio:4/3;background:#000}
 .new-portfolio .figma-case .zevian-versions .showcase-expand img{height:100%;object-fit:cover;object-position:left top}
 .new-portfolio .zevian-light-slides .evidence-slider figure .image-expand-trigger{background:transparent}
 .new-portfolio .zevian-versions h3{margin-top:8px}

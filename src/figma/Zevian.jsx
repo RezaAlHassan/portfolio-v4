@@ -85,6 +85,6 @@ export default function Zevian() {
       <Heading id="reflection" title="Reflection"/>
       <CaseReflection project="zevian"/>
     </section>
-    <NextProject name="Purno" href="/purno"/>
+    <NextProject name="Orderific" href="/orderific"/>
   </main></CaseStudyLayout></div>;
 }

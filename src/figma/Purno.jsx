@@ -115,7 +115,7 @@ export default function Purno() {
 
       <CaseReflection project="purno"/>
       <hr className="portfolio-divider"/>
-      <NextProject name="Jayga" href="/jayga"/>
+      <NextProject name="Zevian" href="/zevian"/>
     </main>
     </CaseStudyLayout>
   </div>;

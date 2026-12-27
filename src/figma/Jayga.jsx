@@ -1250,5 +1250,5 @@ export default function Jayga(){return <div className="new-portfolio"><Portfolio
         <hr className="portfolio-divider" />
         <CaseReflection project="jayga"/>
         <hr className="portfolio-divider" />
-        <NextProject name="Orderific" href="/orderific"/>
+        <NextProject name="Purno" href="/purno"/>
       </div></main></CaseStudyLayout></div>;}

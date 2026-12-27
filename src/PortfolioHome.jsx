@@ -108,15 +108,10 @@ function ProjectTooltip({ name, children }) {
 }
 
 const projects = [
-  { name: 'Jayga', description: 'Led product design for warehouse storage, billing and delivery', metric: 'Shipped in 4 months against a 6-month deadline · UNDP first client', image: '/showcase/jayga-cover.webp', className: 'jayga', href: '/jayga', alt: 'Jayga screen for assigning stored items to warehouse grids, on a green background' },
+  { name: 'Zevian', description: 'An AI assistant for managers, with sources', metric: '5 interviews · 3 versions · Live demo', image: '/showcase/zevian-ask-editor.webp', className: 'zevian', href: '/zevian', alt: 'Zevian Ask home screen with a question box and four suggested questions about a team' },
   { name: 'Orderific', description: 'Scaled a global multi-product restaurant management SaaS design system', metric: 'Six connected apps · Designer onboarding from 4 weeks to 2', image: '/showcase/orderific-cover.webp', className: 'orderific', href: '/orderific', alt: 'Orderific restaurant dashboard on an orange background' },
-  { name: 'Zevian', description: 'An AI assistant that answers managers’ questions about their team and shows its sources', metric: '5 interviews · 3 versions · Live demo', image: '/showcase/zevian-ask-editor.webp', className: 'zevian', href: '/zevian', alt: 'Zevian Ask home screen with a question box and four suggested questions about a team' },
+  { name: 'Jayga', description: 'Led product design for warehouse storage, billing and delivery', metric: 'Shipped in 4 months against a 6-month deadline · UNDP first client', image: '/showcase/jayga-invoice-cover.webp', className: 'jayga', href: '/jayga', alt: 'Jayga invoice preview with storage dates, space used and amounts, on a green background' },
   { name: 'Purno', description: 'Founding designer for a retail POS product ecosystem', metric: 'Funded by Antler + Orange Corners', image: '/showcase/purno-cover.webp', className: 'purno', href: '/purno', alt: 'Purno point of sale payment screen' },
-];
-
-const liveProducts = [
-  { name: 'Zevian Ask', text: 'AI assistant for managers', href: 'https://zevian-ask.rezahasan1198.workers.dev/#ask' },
-  { name: 'zevian.co', text: 'Product landing page', href: 'https://zevian.co/' },
 ];
 
 export default function PortfolioHome() {
@@ -130,13 +125,6 @@ export default function PortfolioHome() {
         </div>
         <a className="portfolio-intro-portrait" href="/about" aria-label="About Reza"><img src="/reza-and-cat.jpg" alt="Reza holding his cat" width="168" height="168"/></a>
       </div>
-      <section className="portfolio-live" aria-labelledby="live-title">
-        <h2 id="live-title">Live products you can open</h2>
-        <div>{liveProducts.map(({ name, text, href }) => <a key={name} href={href} target="_blank" rel="noreferrer">
-          <span><strong>{name}</strong><span>{text}</span></span>
-          <span className="portfolio-live-cta">Open <span aria-hidden="true">↗</span></span>
-        </a>)}</div>
-      </section>
       <section className="portfolio-projects" aria-label="Selected projects">
         {projects.map((project, index) => <article className="portfolio-project" key={project.name}>
           <ProjectTooltip name={project.name}>

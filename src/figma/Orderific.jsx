@@ -100,7 +100,7 @@ export default function Orderific() {
       <Heading title="Team development">One of the two junior designers I mentored was promoted.</Heading>
       <hr className="portfolio-divider"/>
       <CaseReflection project="orderific"/>
-      <NextProject name="Zevian" href="/zevian"/>
+      <NextProject name="Jayga" href="/jayga"/>
     </main>
     </CaseStudyLayout>
   </div>;

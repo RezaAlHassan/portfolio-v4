@@ -85,6 +85,18 @@
 .new-portfolio .zevian-problem{display:flex;flex-direction:column;gap:18px;min-width:0}
 .new-portfolio .zevian-problem-wide{grid-column:1 / -1}
 .new-portfolio .zevian-problem header{display:flex;flex-direction:column;gap:4px}
+.new-portfolio .zevian-build{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:32px 48px;padding:28px;border-radius:16px;background:#fff}
+.new-portfolio .figma-case .zevian-build h4{margin:0;font-size:14px;font-weight:400;line-height:1.5;color:#595959}
+.new-portfolio .zevian-build-approach{margin-top:4px;font-size:22px;font-weight:500;line-height:1.25;color:#000}
+.new-portfolio .zevian-build ol{counter-reset:build;display:grid;gap:10px;margin-top:16px}
+.new-portfolio .zevian-build li{counter-increment:build;display:grid;grid-template-columns:20px minmax(0,1fr);font-size:16px;line-height:1.45;color:#3d3d3d}
+.new-portfolio .zevian-build li::before{content:counter(build);font-weight:500;color:#1d4ed8}
+.new-portfolio .zevian-build dl{margin-top:4px}
+.new-portfolio .zevian-build dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;padding-block:10px;border-bottom:1px solid #e2e2e2}
+.new-portfolio .zevian-build dl>div:last-child{border-bottom:0}
+.new-portfolio .zevian-build dt{font-size:16px;font-weight:500;line-height:1.45;color:#000}
+.new-portfolio .zevian-build dd{font-size:16px;line-height:1.45;color:#3d3d3d}
+.new-portfolio .zevian-build-note{grid-column:1 / -1;padding-top:16px;border-top:1px solid #e2e2e2;font-size:15px;line-height:1.45;color:#595959}
 .new-portfolio .zevian-skill{font-size:15px;font-weight:500;color:#1d4ed8}
 .new-portfolio .zevian-problem h4{margin:0;font-size:24px;font-weight:500;line-height:1.25}
 .new-portfolio .zevian-problem dl{display:grid;gap:12px}
@@ -124,7 +136,7 @@
 .new-portfolio .zevian-case .case-reflection{max-width:none}
 .new-portfolio .zevian-case .case-reflection h2{font-size:22px;font-weight:500}
 .new-portfolio .zevian-case .case-reflection p{font-size:18px}
-@media(max-width:850px){.new-portfolio .zevian-case .zevian-steps{grid-template-columns:1fr}.new-portfolio .zevian-steps li{padding:14px 16px}}
+@media(max-width:850px){.new-portfolio .zevian-build{grid-template-columns:minmax(0,1fr);padding:20px}.new-portfolio .zevian-case .zevian-steps{grid-template-columns:1fr}.new-portfolio .zevian-steps li{padding:14px 16px}}
 @media(max-width:650px){
   .new-portfolio .zevian-case{gap:72px}
   .new-portfolio .figma-case .zevian-intro h1{font-size:34px}

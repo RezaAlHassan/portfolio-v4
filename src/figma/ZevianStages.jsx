@@ -65,14 +65,12 @@ function ScoreStage() {
         tradeOff="People write to the criteria, so the proof rules have to hold."/>
     </div>
     <details className="zevian-ai-method">
-      <summary>How version 1 was built</summary>
+      <summary>Data model and the first Ask AI</summary>
       <div className="zevian-ai-method-body">
         <h4>Data model</h4>
         <p>Every employee, project, KPI and report belongs to one organisation. Three access levels decide who sees which data. Each criterion is scored and saved separately, so one skill can be tracked over time.</p>
         <h4>Ask AI</h4>
         <p>A call center manager was pasting team numbers into a general AI chat and getting confident answers that were sometimes wrong. I designed an assistant that reads only the reports, people and dates the manager selects, and links each answer to its reports. This tab became the starting point for version 3.</p>
-        <h4>Build</h4>
-        <p>I set up Next.js, React and Supabase, and directed Claude and Codex through most of the backend work. I tested the output, corrected the logic and redesigned screens as feedback arrived.</p>
       </div>
     </details>
   </>;
@@ -151,19 +149,72 @@ function AskStage() {
   </div>;
 }
 
+// How each version was made. The approach differs, so each stage names its own process and tools.
+function Build({ approach, steps, tools, note }) {
+  return <section className="zevian-build" aria-label="Process and tools">
+    <div>
+      <h4>Process</h4>
+      <p className="zevian-build-approach">{approach}</p>
+      <ol>{steps.map(step => <li key={step}>{step}</li>)}</ol>
+    </div>
+    <div>
+      <h4>Tools</h4>
+      <dl>{tools.map(([name, use]) => <div key={name}><dt>{name}</dt><dd>{use}</dd></div>)}</dl>
+    </div>
+    {note && <p className="zevian-build-note">{note}</p>}
+  </section>;
+}
+
 export const stages = [
   { id: 'score', name: 'Score', date: 'Feb to Aug 2026', summary: 'AI scores weekly reports', Panel: ScoreStage,
     idea: 'AI can score weekly reports against the goals a manager sets.',
     learned: 'One manager did not trust AI scores. Another said finding the cause was the harder job.',
-    next: 'I replaced the score with a finding.', url: 'https://demo.zevian.co/dashboard', cta: 'Open version 1' },
+    next: 'I replaced the score with a finding.',
+    build: {
+      approach: 'Vibe coded',
+      steps: ['Turned managers’ scoring rules into SQL', 'Directed AI agents through the build', 'Tested the output and corrected the logic', 'Redesigned screens as feedback arrived'],
+      tools: [
+        ['Claude Code, Codex', 'Wrote most of the code'],
+        ['Next.js, React', 'App and screens'],
+        ['SQL, Supabase', 'Database, sign in and access rules'],
+        ['Gemini API key', 'Scored the reports'],
+        ['Resend', 'Sent invitation emails'],
+      ],
+    },
+    url: 'https://demo.zevian.co/dashboard', cta: 'Open version 1' },
   { id: 'investigate', name: 'Investigate', date: 'Sep to Nov 2026', summary: 'Shows what changed and why', Panel: InvestigateStage,
     idea: 'Show what changed, the evidence and a possible reason. The manager decides.',
     learned: 'Two leads wanted it inside their existing tools. Many causes sat outside its data.',
-    next: 'I stopped this version and designed for the tools teams already use.', url: 'https://zevian-v3.netlify.app/', cta: 'Open version 2' },
+    next: 'I stopped this version and designed for the tools teams already use.',
+    build: {
+      approach: 'Designed in Figma first',
+      steps: ['Grouped interview notes into themes', 'Ran a three day design sprint', 'Redesigned the finding over four rounds', 'Built a prototype from the Figma file'],
+      tools: [
+        ['Figma', 'Tokens, components and all four rounds'],
+        ['Figma MCP', 'Gave AI agents the designs to build from'],
+        ['ChatGPT', 'Critique, references and state ideas'],
+        ['Claude Code, Codex', 'Built the prototype'],
+      ],
+      note: 'This version is a front end prototype on sample data.',
+    },
+    url: 'https://zevian-v3.netlify.app/', cta: 'Open version 2' },
   { id: 'ask', name: 'Ask', date: 'Dec 2026 · Live', summary: 'Answers questions with sources', Panel: AskStage,
     idea: 'Managers ask in plain language and get an answer linked to its source.',
     learned: 'Three managers used it and all three liked it. One said it is really helpful even for a 4 person team.',
-    next: 'Test the answers on a real team’s records.', url: 'https://zevian-ask.rezahasan1198.workers.dev/#ask', cta: 'Open Zevian Ask' },
+    next: 'Test the answers on a real team’s records.',
+    build: {
+      approach: 'Vibe coded',
+      steps: ['Started from the Ask AI tab in version 1', 'Wrote the rules for when to answer and when to stop', 'Directed AI agents through the build', 'Tested search, refusals and figures'],
+      tools: [
+        ['SQL', 'Database'],
+        ['API keys', 'Connections to outside services'],
+        ['Resend', 'Email setup'],
+        ['React', 'App and screens'],
+        ['Cloudflare Workers AI', 'Writes answers in the public demo'],
+      ],
+      note: 'The public demo is a separate, lighter build. It uses sample data, has no database and sends no email.',
+    },
+    url: 'https://zevian-ask.rezahasan1198.workers.dev/#ask', cta: 'Open Zevian Ask' },
 ];
 
 // Every stage stays in the page HTML so search engines and AI readers get the full story.
@@ -225,6 +276,7 @@ export default function ZevianStages() {
         <div><dt>What I learned</dt><dd>{stage.learned}</dd></div>
         <div><dt>What came next</dt><dd>{stage.next}</dd></div>
       </dl>
+      <Build {...stage.build}/>
       <stage.Panel/>
       <div className="zevian-stage-nav">
         {stages[i - 1] && <button type="button" onClick={() => select(stages[i - 1].id, { scroll: true })}><span aria-hidden="true">←</span> {stages[i - 1].name}</button>}

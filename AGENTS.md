@@ -19,6 +19,7 @@ This repository contains Reza Al Hasan's product-design portfolio. Preserve fact
 - The homepage shows Zevian Ask and zevian.co as live products above the project grid. Add a product there only when it has a working public link.
 - Time on the project is 8 months, as stated by Reza on 27 December 2026. Stage dates come from commit history and dated captures. Reza still has to confirm them.
 - Version 1 problems and before and after screens come from Reza's earlier case study. The outreach result (0.3% to 6% across 400 messages in three months) comes from Reza's CV. Leave out that case study's customer count, founder role, usefulness rating and price test.
+- `zevian-ask-editor.webp` is the Zevian image on the homepage and on the main `/zevian` product card. Reza supplied the screenshot and asked for it there (27 December 2026).
 - `public/showcase/zevian-ask-*.webp` are captures of the live demo on the Zevian blue gradient.
 
 ## Visual and audit update (25 December 2026): these override everything below

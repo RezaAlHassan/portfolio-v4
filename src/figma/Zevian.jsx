@@ -8,7 +8,7 @@ import { PortfolioHeader, Showcase, NextProject, CaseStudyLayout } from '../Port
 const tokensImage = "/figma/9832f.png";
 
 const shipped = [
-  { name: 'Zevian Ask', status: 'Live demo', text: 'Ask about a sample team and open the record behind each answer.', cta: 'Open Zevian Ask', href: 'https://zevian-ask.rezahasan1198.workers.dev/#ask', image: '/showcase/zevian-ask-answer.webp', alt: 'Zevian Ask answering a question with the source call record open below it' },
+  { name: 'Zevian Ask', status: 'Live demo', text: 'Ask about a sample team and open the record behind each answer.', cta: 'Open Zevian Ask', href: 'https://zevian-ask.rezahasan1198.workers.dev/#ask', image: '/showcase/zevian-ask-editor.webp', alt: 'Zevian Ask home screen with a question box and four suggested questions about a team' },
   { name: 'zevian.co', status: 'Live website', text: 'Landing page for founders and sales teams, with an early access form.', cta: 'Open zevian.co', href: 'https://zevian.co/', image: '/showcase/zevian-landing.webp', alt: 'Zevian landing page with a question box for a sample company' },
   { name: 'Zevian Investigate', status: 'Online prototype', text: 'Review a drop in results, its evidence and the next step.', cta: 'Open version 2', href: 'https://zevian-v3.netlify.app/', image: '/showcase/zevian-investigate.webp', alt: 'Zevian finding that shows where meetings dropped' },
   { name: 'Zevian Score', status: 'Online demo', text: 'Weekly reports, scores and a manager dashboard.', cta: 'Open version 1', href: 'https://demo.zevian.co/dashboard', image: '/showcase/zevian-dashboard-after.webp', alt: 'Zevian Score dashboard with one main team score' },

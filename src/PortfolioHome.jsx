@@ -110,12 +110,12 @@ function ProjectTooltip({ name, children }) {
 const projects = [
   { name: 'Jayga', description: 'Led product design for warehouse storage, billing and delivery', metric: 'Shipped in 4 months against a 6-month deadline · UNDP first client', image: '/showcase/jayga-cover.webp', className: 'jayga', href: '/jayga', alt: 'Jayga screen for assigning stored items to warehouse grids, on a green background' },
   { name: 'Orderific', description: 'Scaled a global multi-product restaurant management SaaS design system', metric: 'Six connected apps · Designer onboarding from 4 weeks to 2', image: '/showcase/orderific-cover.webp', className: 'orderific', href: '/orderific', alt: 'Orderific restaurant dashboard on an orange background' },
-  { name: 'Zevian', description: 'An AI assistant that answers managers’ questions about their team and shows its sources', metric: '10+ discovery conversations · 3 versions · Live demo', image: '/showcase/zevian-ask-answer.webp', className: 'zevian', href: '/zevian', alt: 'Zevian Ask answering a question with the source call record open below' },
+  { name: 'Zevian', description: 'An AI assistant that answers managers’ questions about their team and shows its sources', metric: '10+ discovery conversations · 3 versions · Live demo', image: '/showcase/zevian-ask-editor.webp', className: 'zevian', href: '/zevian', alt: 'Zevian Ask home screen with a question box and four suggested questions about a team' },
   { name: 'Purno', description: 'Founding designer for a retail POS product ecosystem', metric: 'Funded by Antler + Orange Corners', image: '/showcase/purno-cover.webp', className: 'purno', href: '/purno', alt: 'Purno point of sale payment screen' },
 ];
 
 const liveProducts = [
-  { name: 'Zevian Ask', text: 'AI assistant for managers · Live demo', href: 'https://zevian-ask.rezahasan1198.workers.dev/#ask', image: '/showcase/zevian-ask-answer.webp' },
+  { name: 'Zevian Ask', text: 'AI assistant for managers · Live demo', href: 'https://zevian-ask.rezahasan1198.workers.dev/#ask', image: '/showcase/zevian-ask-editor.webp' },
   { name: 'zevian.co', text: 'Product landing page · Live website', href: 'https://zevian.co/', image: '/showcase/zevian-landing.webp' },
 ];
 

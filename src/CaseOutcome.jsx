@@ -9,7 +9,7 @@ const cases = {
     decision: 'Stop building the investigation prototype and answer questions from tools the team already uses.',
     alternative: 'Keep developing the investigation prototype.',
     didntWork: 'I spent considerable time polishing version 1 without a customer request or feedback. For version 2, I demoed the workflow in Figma first and built it later.',
-    next: 'Zevian Ask runs on sample data. The next question is whether its answers hold up on a real team’s records.',
+    next: 'Zevian Ask runs on sample data. The early access form asks teams which tools they use, so the most requested connections get built first. Then I can check whether answers hold up on a real team’s records.',
   },
   orderific: {
     outcome: 'A design system across six connected restaurant apps, with fewer detached components.',

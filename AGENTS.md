@@ -12,6 +12,7 @@ This repository contains Reza Al Hasan's product-design portfolio. Preserve fact
 - `/zevian` tells one story in three versions: Score, Investigate and Ask. Older notes that call Zevian sunset, limit it to two stages or two prototypes, or ask for a link to the old Netlify case no longer apply.
 - Zevian Ask is a live demo on sample data at `https://zevian-ask.rezahasan1198.workers.dev/#ask`. Its HubSpot, Gmail and Calendar connections are samples. Never describe them as real integrations.
 - Reza confirmed on 27 December 2026: no paying customers in any version. Three managers used Zevian Ask and all three liked it. One spends 1 to 2 hours a week reviewing or keeping up with a 4 person team, and said Ask is really helpful even with a small team. That time is current effort. Do not present it as time saved.
+- `https://zevian.co/` is Zevian's landing page (supplied by Reza on 27 December 2026), with separate pages for founders and sales teams, a sample company demo and an early access form. No signup numbers are known. Do not claim any.
 - The live site does not link to `rezaalhasan.netlify.app/zevian`, because that page claims two paying customers and a founder role.
 - `public/showcase/zevian-ask-*.webp` are captures of the live demo on the Zevian blue gradient.
 

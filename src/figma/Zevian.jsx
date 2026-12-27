@@ -12,6 +12,7 @@ function ZevianLinks() {
     <p>Links</p>
     <div>
       <a href="https://zevian-ask.rezahasan1198.workers.dev/#ask" target="_blank" rel="noreferrer">Try Zevian Ask <span aria-hidden="true">↗</span></a>
+      <a href="https://zevian.co/" target="_blank" rel="noreferrer">Landing page <span aria-hidden="true">↗</span></a>
       <a href="https://zevian-v3.netlify.app/" target="_blank" rel="noreferrer">Version 2 prototype <span aria-hidden="true">↗</span></a>
       <a href="https://demo.zevian.co/dashboard" target="_blank" rel="noreferrer">Version 1 prototype <span aria-hidden="true">↗</span></a>
     </div>
@@ -179,6 +180,7 @@ export default function Zevian() {
         </figure>
       </EvidenceSlider>
       <p>Three managers used Ask and all three liked it. One spends 1 to 2 hours a week reviewing the work of a 4 person team, and said it is really helpful even at that size.</p>
+      <Showcase src="/showcase/zevian-landing.webp" alt="Zevian landing page for founders with a question box for a sample company and a Get early access button" caption="The landing page speaks to founders and sales teams separately. Visitors can question a sample company before they request early access. The form asks which tools they use, so the most requested connections get built first."/>
     </section>
     <hr className="portfolio-divider"/>
     <section className="zevian-cuts" aria-labelledby="zevian-cuts">

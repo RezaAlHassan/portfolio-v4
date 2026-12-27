@@ -54,8 +54,15 @@
 .new-portfolio .zevian-priorities tbody th{width:18%;font-size:20px;font-weight:500}
 .new-portfolio .zevian-priorities tbody td:nth-last-child(2){width:32%;font-weight:500;color:#000}
 /* Investigate: findings, then screen first */
-.new-portfolio .zevian-findings tbody th{width:36%;font-weight:500}
-.new-portfolio .zevian-findings :is(td,th):last-child{width:16%;padding-right:0}
+.new-portfolio .zevian-findings tbody th{width:15%;font-weight:500}
+.new-portfolio .zevian-findings tbody th small{display:block;font-size:14px;font-weight:400;color:#595959}
+.new-portfolio .zevian-findings tbody td:nth-last-child(3){width:33%;font-weight:500;color:#000}
+.new-portfolio .zevian-findings tbody td:last-child{width:13%;padding-right:0}
+.new-portfolio .zevian-assumptions{margin-bottom:8px}
+.new-portfolio .zevian-assumptions tbody :is(th,td){width:40%}
+.new-portfolio .zevian-assumptions tbody th{width:32%;font-weight:500}
+.new-portfolio .zevian-assumptions tbody td:last-child{width:28%;padding-right:0}
+.new-portfolio .zevian-case .zevian-rounds{grid-template-columns:repeat(2,minmax(0,1fr))}
 .new-portfolio .zevian-design{display:flex;flex-direction:column;gap:20px;min-width:0;margin-top:40px}
 .new-portfolio .zevian-design header{display:flex;flex-direction:column;gap:4px}
 .new-portfolio .zevian-design dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px}
@@ -131,8 +138,11 @@
   .new-portfolio .zevian-case table,.new-portfolio .zevian-case :is(tbody,tr,td,tbody th){display:block;width:auto}
   .new-portfolio .zevian-case tr{padding-block:14px;border-top:1px solid #d6d6d6}
   .new-portfolio .zevian-case tbody :is(td,th){padding:0;border:0}
-  .new-portfolio .zevian-findings tbody :is(td,th),.new-portfolio .zevian-findings tbody td:last-child{width:auto}
-  .new-portfolio .zevian-findings tbody td:last-child{margin-top:4px;font-size:14px;color:#595959}
+  .new-portfolio .zevian-case :is(.zevian-findings,.zevian-assumptions) tbody :is(td,th){width:auto}
+  .new-portfolio .zevian-findings tbody th{margin-bottom:10px}
+  .new-portfolio .zevian-findings tbody th small{display:inline;margin-left:8px}
+  .new-portfolio .zevian-case .zevian-rounds{grid-template-columns:minmax(0,1fr)}
+  .new-portfolio :is(.zevian-findings,.zevian-assumptions) tbody td:last-child{margin-top:4px;font-size:14px;color:#595959}
   .new-portfolio .zevian-priorities tbody th{margin-bottom:8px}
   .new-portfolio .zevian-priorities tbody td:nth-last-child(2){width:auto}
   .new-portfolio .zevian-case{gap:72px}

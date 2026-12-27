@@ -22,7 +22,9 @@ This repository contains Reza Al Hasan's product-design portfolio. Preserve fact
 - Refined on Reza's request (27 December 2026). Product links on `/zevian` and the homepage are quiet: small images or text rows with a blue "Open" link, no status pills or black buttons. Blue is only for links and the selected stage. `/zevian` images sit on one flat backdrop (#e1e6ee); the homepage cover keeps its blue gradient.
 - Score and Ask lead with product decisions, because their visuals are weaker. Investigate leads with interface design. Keep Problem, Decision and Trade-off as the labels.
 - Score was vibe coded with SQL on Supabase. API keys connected the application with Resend. Keep this in a closed "Technical setup" accordion. The visible point is that Reza understood the data types and table fields, and this shaped the design. Field names come from `schema.sql` in the public `zevian-ai` repository.
-- Investigate opens with the interview findings and the design change each one caused (Reza, 27 December 2026). Keep this table and the full interview board in the Research section. Findings come from the board; the round names say where the change is visible on screen.
+- Interviews (Reza, 27 December 2026; this replaces every "10+" note below): five in total. Version 1 started from Reza's assumption, then three interviews tested it: head of sales, outbound agency owner, startup founder. Two interviews were about version 2: growth partnerships manager, sales team lead. Use roles only. Never publish names or companies.
+- Score shows assumptions against what the three people said. Investigate opens with findings from both rounds, the design change and where it shows. Keep both tables and the interview board in the Research section.
+- Do not write that a manager "did not trust AI scores". The notes say self reports are biased and a score hides the raw numbers.
 - Do not list SQL, API keys or Resend under Ask. The public Ask demo has no database, API key or email.
 - Priorities are one table: Built, Cut, Later. Design system figures (39 base colours, 66 roles, nine groups) and images come from the "Design System" page of the Zevian v4 Figma file.
 - `zevian-ask-editor.webp` is the Zevian cover on the homepage. `zevian-ask-editor-crop.webp` and `zevian-ask-editor-full.webp` are the same supplied screenshot on `/zevian`.
@@ -35,7 +37,7 @@ This repository contains Reza Al Hasan's product-design portfolio. Preserve fact
 - `public/corrected/` and `public/showcase/` hold web copies with sample-data fixes (totals, typos, duplicate rows, placeholder contacts). Original exports stay unchanged. Use the corrected copies on live pages; never show real phone numbers or emails in screenshots.
 - Both image viewers share `SlideToolbar.jsx`: named tabs left and arrows right, above the image. Keep the controls out of the space below the caption. The earlier Zevian case is linked once, in the top links.
 - Supporting text is `#595959`, replacing `#868686` and `#747474`, for WCAG AA contrast.
-- Zevian shows the interview synthesis board and four design rounds. Keep "10+" conversations everywhere. Dates: Feb 2026 to Nov 2026 (check with Reza: Zevian Ask may be later).
+- Zevian shows the interview synthesis board and four design rounds. Dates: Feb 2026 to Nov 2026 (check with Reza: Zevian Ask may be later).
 - Orderific's component section follows one Standard Input from problem to result. Reza confirmed on 25 December 2026 that the drop in detachment was not measured. Say it fell, and never restore the 50% to 20% figure.
 - Purno: funded by Orange Corners ($10K) and Antler. The "about 20%" transaction claim is removed from the callout image too.
 - About: 4 years of experience, remote worldwide or hybrid/on-site in Dhaka. The page-view counter is removed. The PDF in `public/cv/` is outdated. Reza does not want a CV on the site: do not link or publish one. `public/.assetsignore` keeps the folder out of Cloudflare uploads.

@@ -19,9 +19,9 @@ const priorities = [
     ['Monday digest', 'Managers wanted updates without another dashboard.'],
   ]],
   ['Cut', [
-    ['AI scores for people', 'One manager did not trust them.'],
-    ['Manual data setup', 'Managers would not adopt a tool that needs it.'],
-    ['The Investigate prototype', 'Two leads wanted it inside their tools, and many causes sat outside its data.'],
+    ['AI scores for people', 'They hid the raw numbers a manager wanted to compare.'],
+    ['Manual data setup', 'A head of sales wanted data to arrive on its own.'],
+    ['The Investigate prototype', 'A sales lead already had the numbers and wanted the cause.'],
   ]],
   ['Later', [
     ['Live tool connections', 'Ask uses sample connections today.'],
@@ -77,7 +77,11 @@ export default function Zevian() {
     </section>
     <ZevianStages/>
     <section aria-labelledby="research">
-      <Heading id="research" title="What managers told me">I spoke with 10+ SDR leads, sales managers and founders. Four patterns came back, and each one changed the design of Investigate.</Heading>
+      <Heading id="research" title="What managers told me">I ran five interviews in two rounds. Four patterns came back.</Heading>
+      <dl className="zevian-system zevian-rounds">
+        <div><dt>Version 1, three interviews</dt><dd>Head of sales, outbound agency owner and startup founder. They tested my scoring assumption.</dd></div>
+        <div><dt>Version 2, two interviews</dt><dd>Growth partnerships manager and sales team lead. They shaped how a finding explains a change.</dd></div>
+      </dl>
       <Showcase src="/showcase/zevian-interviews.webp" alt="Interview synthesis board with four themes: self reports are not trusted, a score hides the numbers, compare reps to themselves, find the cause" caption="I used Fireflies, Google Drive and ChatGPT to group the interviews, then checked the themes against the transcripts."/>
     </section>
     <section className="zevian-priorities" aria-labelledby="priorities">

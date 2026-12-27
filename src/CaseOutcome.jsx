@@ -5,7 +5,7 @@ import React from 'react';
 const cases = {
   zevian: {
     outcome: 'Zevian Ask is a live demo on sample data. Three managers used it and all three liked it. There are no paying customers.',
-    metrics: [['10+', 'discovery conversations'], ['3', 'versions: Score, Investigate and Ask'], ['3', 'managers used Zevian Ask']],
+    metrics: [['5', 'interviews across versions 1 and 2'], ['3', 'versions: Score, Investigate and Ask'], ['3', 'managers used Zevian Ask']],
     decision: 'Stop building the investigation prototype and answer questions from tools the team already uses.',
     alternative: 'Keep developing the investigation prototype.',
     didntWork: 'I spent considerable time polishing version 1 without a customer request or feedback. For version 2, I demoed the workflow in Figma first and built it later.',

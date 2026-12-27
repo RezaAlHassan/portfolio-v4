@@ -70,6 +70,17 @@ function ScoreStage() {
         decision="Managers can change any score. A reason is required and both scores stay on record."
         tradeOff="Each change takes extra effort."/>
     </ol>
+    <section className="zevian-data zevian-assumptions">
+      <div>
+        <p className="zevian-skill">Discovery</p>
+        <h4>What I assumed and what I heard</h4>
+        <p>I built version 1 on my own assumptions, then showed it to three people. Their answers led to version 2.</p>
+      </div>
+      <table>
+        <thead><tr><th scope="col">What I assumed</th><th scope="col">What I heard</th><th scope="col">Who said it</th></tr></thead>
+        <tbody>{assumptions.map(([assumed, heard, who]) => <tr key={assumed}><th scope="row">{assumed}</th><td>{heard}</td><td>{who}</td></tr>)}</tbody>
+      </table>
+    </section>
     <More summary="Show 5 more decisions">
       <ol className="zevian-decisions">
         <Decision skill="Interaction design" title="Ask for one choice at a time"
@@ -109,13 +120,22 @@ function ScoreStage() {
   </>;
 }
 
-// Findings and design implications come from the interview board; the last column names where each one is visible.
+// Every row comes from the interview notes Reza supplied: three about version 1, two about version 2.
+const assumptions = [
+  ['Weekly reports show how someone is doing', 'Self reports are biased and miss real activity. Time off the dialler also costs money.', 'Head of sales, outbound agency owner'],
+  ['A score makes performance easy to compare', 'A 1 to 10 score hides the raw numbers a manager wants to compare.', 'Outbound agency owner'],
+  ['The score shows who is doing well', 'One great lead can matter more than any metric in a report.', 'Startup founder'],
+];
 const interviewFindings = [
-  ['Compare a rep with their own past results', 'Each finding uses the person’s own four week baseline.', 'Round 1'],
-  ['AI judgments about people are hard to trust', 'The manager and the employee add context. The manager makes the decision.', 'Round 2'],
-  ['Alerts help less than knowing the cause', 'Possible causes sit beside the source records, with a next step.', 'Round 3'],
-  ['A score hides the numbers', 'Raw counts sit next to every rate, such as 40 to 24 meetings.', 'Final'],
-  ['Self reports are biased and take selling time', 'I designed findings to come from CRM records and outreach emails.', 'Setup flow'],
+  ['Version 1', '3 interviews', [
+    ['Self reports are biased', 'Employees no longer write reports. Findings come from CRM and outreach records.', 'Setup flow'],
+    ['A score hides the raw numbers', 'I removed the score. Each finding shows the numbers behind it.', 'Round 1'],
+  ]],
+  ['Version 2', '2 interviews', [
+    ['The first signal is a change from someone’s normal pattern', 'Each finding compares a person with their own four week baseline.', 'Round 1'],
+    ['After a drop, the next step is to listen to calls or talk to the rep', 'The manager can ask the employee for context and add their own.', 'Round 2'],
+    ['“Flagging and giving alert is fine but not really helpful”', 'The finding shows where conversion broke. One specific suggestion replaces a list of options.', 'Final'],
+  ]],
 ];
 
 function InvestigateStage() {
@@ -124,11 +144,13 @@ function InvestigateStage() {
       <div>
         <p className="zevian-skill">Discovery</p>
         <h4>What I heard and what I changed</h4>
-        <p>I spoke with 10+ SDR leads, sales managers and founders. These five findings shaped the design rounds below.</p>
+        <p>Three interviews about version 1 set the direction. Two more shaped the design rounds.</p>
       </div>
       <table>
-        <thead><tr><th scope="col">What managers told me</th><th scope="col">What I changed</th><th scope="col">Where it shows</th></tr></thead>
-        <tbody>{interviewFindings.map(([finding, change, place]) => <tr key={finding}><th scope="row">{finding}</th><td>{change}</td><td>{place}</td></tr>)}</tbody>
+        <thead><tr><th scope="col">Interviews about</th><th scope="col">What I heard</th><th scope="col">What I changed</th><th scope="col">Where it shows</th></tr></thead>
+        {interviewFindings.map(([version, count, rows]) => <tbody key={version}>{rows.map(([finding, change, place], index) => <tr key={finding}>
+          {index === 0 && <th scope="rowgroup" rowSpan={rows.length}>{version}<small>{count}</small></th>}<td>{finding}</td><td>{change}</td><td>{place}</td>
+        </tr>)}</tbody>)}
       </table>
       <p className="zevian-system-link"><a href="#research">See the interview board</a></p>
     </section>
@@ -160,7 +182,7 @@ function InvestigateStage() {
       decision="One drawer covers every case. Details open only when needed, missing records say so, a sent request cannot be sent twice and an unsaved note survives closing the drawer."/>
     <DesignProblem skill="Flow design" title="Cut the setup work"
       image="/showcase/zevian-setup-flow.webp" alt="Setup flow cut from four manual steps to findings that arrive on their own"
-      problem="Managers would not adopt a tool that needs manual input."
+      problem="A head of sales wanted data to arrive on its own, without manual input."
       decision="I removed two setup steps, so findings arrive on their own."/>
     <DesignProblem skill="Edge cases" title="Ask only about unclear matches"
       image="/showcase/zevian-match.webp" alt="Zevian asks which person J Rahman should be linked to, with two possible matches and a skip option"
@@ -228,15 +250,15 @@ function AskStage() {
 export const stages = [
   { id: 'score', name: 'Score', date: 'Feb to Aug 2026', summary: 'AI scores weekly reports', Panel: ScoreStage,
     focus: 'Vibe coded prototype. The work here is deciding what AI should judge and what stays with the manager.',
-    idea: 'AI can score weekly reports against the goals a manager sets.',
-    learned: 'One manager did not trust AI scores. Another said finding the cause was the harder job.',
-    next: 'I replaced the score with a finding.',
+    idea: 'I assumed AI could score weekly reports against a manager’s goals and show who needs help.',
+    learned: 'Self reports are biased, and a score hides the numbers managers compare.',
+    next: 'I replaced the score with a finding built on work records.',
     url: 'https://demo.zevian.co/dashboard' },
   { id: 'investigate', name: 'Investigate', date: 'Sep to Nov 2026', summary: 'Shows what changed and why', Panel: InvestigateStage,
     focus: 'Designed in Figma first, then built through Figma MCP. The work here is turning interview findings into an interface.',
     idea: 'Show what changed, the evidence and a possible reason. The manager decides.',
-    learned: 'Two leads wanted it inside their existing tools. Many causes sat outside its data.',
-    next: 'I stopped this version and designed for the tools teams already use.',
+    learned: 'A sales lead already had the numbers. They wanted the cause and a useful next step.',
+    next: 'I stopped this version and let managers ask questions across the tools they use.',
     url: 'https://zevian-v3.netlify.app/' },
   { id: 'ask', name: 'Ask', date: 'Dec 2026 · Live', summary: 'Answers questions with sources', Panel: AskStage,
     focus: 'Vibe coded product. The work here is deciding when AI should answer and when it should stop.',
@@ -285,7 +307,7 @@ export default function ZevianStages() {
   return <section className="zevian-stages" ref={section} aria-labelledby="stages">
     <div className="zevian-heading">
       <h2 id="stages" tabIndex={-1}>Choose a product stage</h2>
-      <p>Three versions, each built on what managers said about the last one.</p>
+      <p>Version 1 tested my assumption. Each later version came from what people told me.</p>
     </div>
     <div className="zevian-timeline" role="tablist" aria-label="Product stages" onKeyDown={onKeyDown}>
       {stages.map((stage, i) => <button key={stage.id} ref={node => { tabs.current[i] = node; }} type="button" role="tab" id={`tab-${stage.id}`}

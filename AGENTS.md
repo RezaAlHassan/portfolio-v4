@@ -7,6 +7,14 @@ This repository contains Reza Al Hasan's product-design portfolio. Preserve fact
 - Zevian: the current independent project for evidence-backed AI performance signals.
 - Zevian HRMS: an earlier, broader HR management concept and interface-system project.
 
+## Zevian story update (27 December 2026): this overrides every Zevian note below
+
+- `/zevian` tells one story in three versions: Score, Investigate and Ask. Older notes that call Zevian sunset, limit it to two stages or two prototypes, or ask for a link to the old Netlify case no longer apply.
+- Zevian Ask is a live demo on sample data at `https://zevian-ask.rezahasan1198.workers.dev/#ask`. Its HubSpot, Gmail and Calendar connections are samples. Never describe them as real integrations.
+- Reza confirmed on 27 December 2026: no paying customers in any version. Three managers used Zevian Ask and all three liked it. One spends 1 to 2 hours a week reviewing or keeping up with a 4 person team, and said Ask is really helpful even with a small team. That time is current effort. Do not present it as time saved.
+- The live site does not link to `rezaalhasan.netlify.app/zevian`, because that page claims two paying customers and a founder role.
+- `public/showcase/zevian-ask-*.webp` are captures of the live demo on the Zevian blue gradient.
+
 ## Visual and audit update (25 December 2026): these override everything below
 
 - Homepage order: Jayga, Orderific, Zevian, Purno. Covers are 4:3 stills: coloured-background slides in `public/showcase/` for all four projects. The real warehouse photo stays inside the Jayga case study (the user wants it for character). No marquee or video on the homepage. Reza's photo sits beside the intro.
@@ -14,7 +22,7 @@ This repository contains Reza Al Hasan's product-design portfolio. Preserve fact
 - `public/corrected/` and `public/showcase/` hold web copies with sample-data fixes (totals, typos, duplicate rows, placeholder contacts). Original exports stay unchanged. Use the corrected copies on live pages; never show real phone numbers or emails in screenshots.
 - Both image viewers share `SlideToolbar.jsx`: named tabs left and arrows right, above the image. Keep the controls out of the space below the caption. The earlier Zevian case is linked once, in the top links.
 - Supporting text is `#595959`, replacing `#868686` and `#747474`, for WCAG AA contrast.
-- Zevian shows the interview synthesis board and four design rounds. Keep "10+" conversations everywhere. Dates: Feb 2026 to Nov 2026.
+- Zevian shows the interview synthesis board and four design rounds. Keep "10+" conversations everywhere. Dates: Feb 2026 to Nov 2026 (check with Reza: Zevian Ask may be later).
 - Orderific's component section follows one Standard Input from problem to result. Reza confirmed on 25 December 2026 that the drop in detachment was not measured. Say it fell, and never restore the 50% to 20% figure.
 - Purno: funded by Orange Corners ($10K) and Antler. The "about 20%" transaction claim is removed from the callout image too.
 - About: 4 years of experience, remote worldwide or hybrid/on-site in Dhaka. The page-view counter is removed. The PDF in `public/cv/` is outdated. Reza does not want a CV on the site: do not link or publish one. `public/.assetsignore` keeps the folder out of Cloudflare uploads.

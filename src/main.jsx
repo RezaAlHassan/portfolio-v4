@@ -20,7 +20,7 @@ export const pageMetadata = {
   ...legacyMetadata,
   '/crypto-onboarding': ['Crypto.com — Clearer onboarding case study', 'An onboarding redesign informed by a review of 11 platforms and two early guided sessions. Clearer progress, earlier nationality collection and two fewer screens overall.'],
   '/': homeMetadata, '/design': homeMetadata, '/product': homeMetadata,
-  '/zevian': ['Zevian — Performance investigation case study', 'From AI scoring to evidence-led investigation, with findings, supporting signals and manager control.'],
+  '/zevian': ['Zevian — AI assistant case study', 'Three versions of an AI product for managers, from employee scoring to answers that link to their source.'],
   '/jayga': ['Jayga — Storage, billing and delivery', 'Product workflows, research and grid rules connecting client, admin and warehouse experiences.'],
   '/purno': ['Purno — Retail POS and owner experience', 'Research, category explorations, checkout, payment flows and owner screens for a connected retail system.'],
   '/orderific': ['Orderific — A shared system for connected apps', 'Components, RTL, themes, collaboration and handoff across a restaurant management platform with six connected apps.'],

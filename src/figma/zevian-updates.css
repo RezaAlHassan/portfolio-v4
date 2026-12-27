@@ -28,3 +28,16 @@
 .new-portfolio .zevian-decisions .zevian-ai-method summary{min-height:60px;padding:8px 0;font-size:18px;color:#000}
 .new-portfolio .zevian-decisions .zevian-ai-method summary:hover{text-decoration:none;color:#595959}
 .new-portfolio .zevian-decisions .zevian-ai-method-body{max-width:760px;padding:4px 0 24px}
+/* Three versions and the priorities list. */
+.new-portfolio :is(.zevian-versions,.zevian-cuts){display:flex;flex-direction:column;gap:32px;width:100%;max-width:1019px;min-width:0}
+.new-portfolio :is(.zevian-versions ol,.zevian-cuts ul){display:grid;gap:32px 24px;width:100%;margin:0;padding:0;list-style:none}
+.new-portfolio .zevian-versions ol{grid-template-columns:repeat(3,minmax(0,1fr))}
+.new-portfolio .zevian-cuts ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+.new-portfolio :is(.zevian-versions,.zevian-cuts) li{display:flex;flex-direction:column;gap:8px;min-width:0}
+.new-portfolio .figma-case .zevian-versions .showcase-expand{aspect-ratio:4/3}
+.new-portfolio .figma-case .zevian-versions .showcase-expand img{height:100%;object-fit:cover;object-position:left top}
+.new-portfolio .zevian-light-slides .evidence-slider figure .image-expand-trigger{background:transparent}
+.new-portfolio .zevian-versions h3{margin-top:8px}
+.new-portfolio .zevian-versions h3 a{color:#000;text-decoration:underline;text-underline-offset:4px}
+.new-portfolio .zevian-decisions>p{max-width:720px}
+@media(max-width:650px){.new-portfolio :is(.zevian-versions ol,.zevian-cuts ul){grid-template-columns:1fr}}

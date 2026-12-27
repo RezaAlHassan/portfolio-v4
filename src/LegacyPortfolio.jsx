@@ -432,7 +432,7 @@ function ZevianCase({ portfolio = 'design' }) {
 
       {portfolio === 'product' && <section className="case-section case-wrap product-outcome case-story-section" id="outcome">
         <div className="case-index">Outcome / current stage</div>
-        <div className="case-content"><h2>A new direction, then a stop.</h2><p className="lead narrow">Discovery moved Zevian away from employee scoring toward manager-led investigation. After 10+ conversations showed that performance causes sat outside the system’s data, I stopped building. Zevian has no paying customers.</p></div>
+        <div className="case-content"><h2>A new direction, then a stop.</h2><p className="lead narrow">Discovery moved Zevian away from employee scoring toward manager-led investigation. After 10+ conversations showed that performance causes sat outside the system’s data, I stopped building this version. {modern && 'The next version, Zevian Ask, answers questions from tools the team already uses. '}Zevian has no paying customers.</p></div>
       </section>}
 
       <section className="case-section case-wrap overview case-story-section" id="overview">
@@ -507,7 +507,7 @@ function ZevianCase({ portfolio = 'design' }) {
             <article className="model-current"><span>Current: investigation and diagnosis</span><h3>Prepare the evidence. Review the exceptions.</h3><p>Upload &rarr; auto-match &rarr; finding and possible reasons &rarr; context &rarr; decision &rarr; history</p><small>The system prepares the review; the manager judges the evidence and decides.</small></article>
           </ComparisonGrid>
           <div className="zevian-archive-intro"><h3>Earlier prototype: employee scoring</h3><p>The first prototype scored employees and detected patterns based on KPIs set by the manager. Discovery shifted the focus to investigating changes and their possible causes.</p></div>
-          <div className="zevian-prototype-actions" aria-label="Earlier prototype links"><a href="https://demo.zevian.co/dashboard" target="_blank" rel="noreferrer">Open earlier prototype <ArrowUpRight/></a><a href="https://rezaalhasan.netlify.app/zevian" target="_blank" rel="noreferrer">Read earlier case study <ArrowUpRight/></a></div>
+          <div className="zevian-prototype-actions" aria-label="Earlier prototype links"><a href="https://demo.zevian.co/dashboard" target="_blank" rel="noreferrer">Open earlier prototype <ArrowUpRight/></a>{modern ? <a href="/zevian">Read all three versions <ArrowUpRight/></a> : <a href="https://rezaalhasan.netlify.app/zevian" target="_blank" rel="noreferrer">Read earlier case study <ArrowUpRight/></a>}</div>
           <PrototypeGallery className="zevian-archive-gallery" label="Earlier prototype: employee scoring" slideLabels={['KPI setup', 'Report', 'Dashboard', 'Ask AI']}>
             <figure><ExpandableImage src="/zevian/archived/kpi-creation.png" alt="Archived Zevian KPI setup, showing a long scoring form beside a later two-step version" caption="KPI setup in the earlier evaluation prototype."/><figcaption><strong>Set scoring rules</strong><span>The manager defined what success meant before reports could be evaluated.</span></figcaption></figure>
             <figure><ExpandableImage src="/zevian/archived/report-detail.png" alt="Archived Zevian report detail with an employee score, numeric criteria, report evidence and coaching notes" caption="Scored report in the earlier evaluation prototype."/><figcaption><strong>Review a scored report</strong><span>The report tied a score to targets, written evidence and coaching notes.</span></figcaption></figure>
@@ -1053,7 +1053,7 @@ function JaygaCase({ portfolio = 'design' }) {
 function AboutMe() {
   const modern = React.useContext(PortfolioDesignContext);
   const experience = [
-    { company: 'Zevian', role: 'Product designer · Independent project', duration: 'Feb 2026 – Nov 2026', summary: 'Designed AI tools that help managers investigate sales performance.', outcome: 'Sunset after 10+ discovery conversations showed the causes sat outside the system’s data.' },
+    { company: 'Zevian', role: 'Product designer · Independent project', duration: 'Feb 2026 – Nov 2026', summary: 'Designed three versions of an AI tool that helps managers understand their team.', outcome: 'Three managers used the latest version, Zevian Ask, and all three liked it.' },
     { company: 'AutomatedPros · Orderific', role: 'Product designer', duration: 'Jun 2025 – Aug 2026', summary: 'Built a design system across six connected restaurant apps.', outcome: 'Reduced component detachment and cut designer onboarding from 4 weeks to 2.' },
     { company: 'Jayga', role: 'Product lead · Design', duration: 'Nov 2023 – Aug 2025', summary: 'Designed storage, billing and delivery workflows with four engineers and the founder.', outcome: 'Delivered the 2024 storage release in 4 months against a 6-month deadline.' },
     { company: 'Purno', role: 'Product designer · Contract', duration: 'May 2024 – May 2025', summary: 'Designed a retail POS connecting checkout, inventory and reporting.', outcome: 'The design prototype supported $10K seed funding from Orange Corners.' },

@@ -229,3 +229,16 @@
 }
 @media(max-width:650px){.new-portfolio .portfolio-gallery-head .portfolio-gallery-fact{width:100%;margin-left:0}.new-portfolio :is(.showcase-pair,.portfolio-gallery-images,.orderific-steps){grid-template-columns:1fr}}
 .new-portfolio .figma-case .fd-623>.showcase{margin-top:24px}
+
+/* Live products sit above the case studies so they are seen before any case is opened. */
+.new-portfolio .portfolio-live{margin-bottom:56px}
+.new-portfolio .portfolio-live h2{font-size:16px;font-weight:500;margin-bottom:16px;color:#595959}
+.new-portfolio .portfolio-live>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 39px}
+.new-portfolio .portfolio-live a{display:flex;align-items:center;gap:20px;min-width:0;padding:12px;padding-right:20px;border-radius:12px;background:#fff;transition:background-color .18s ease}
+.new-portfolio .portfolio-live a:hover{text-decoration:none;background:#eaf1ff}
+.new-portfolio .portfolio-live img{flex:none;width:132px;height:99px;border-radius:8px;object-fit:cover}
+.new-portfolio .portfolio-live a>span:nth-child(2){display:flex;flex-direction:column;gap:4px;flex:1;min-width:0;font-size:16px;line-height:1.35;color:#595959}
+.new-portfolio .portfolio-live strong{font-size:20px;font-weight:500;color:#000}
+.new-portfolio .portfolio-live-cta{flex:none;padding:10px 16px;border-radius:999px;background:#151515;color:#fff;font-size:15px;font-weight:500}
+@media(max-width:1000px){.new-portfolio .portfolio-live>div{grid-template-columns:1fr}}
+@media(max-width:650px){.new-portfolio .portfolio-live{margin-bottom:40px}.new-portfolio .portfolio-live a{gap:14px;padding-right:12px}.new-portfolio .portfolio-live img{width:84px;height:72px}.new-portfolio .portfolio-live a>span:nth-child(2){font-size:14px}.new-portfolio .portfolio-live strong{font-size:18px}.new-portfolio .portfolio-live-cta{padding:9px 13px;font-size:14px}}

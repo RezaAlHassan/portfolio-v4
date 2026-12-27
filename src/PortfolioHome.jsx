@@ -114,6 +114,11 @@ const projects = [
   { name: 'Purno', description: 'Founding designer for a retail POS product ecosystem', metric: 'Funded by Antler + Orange Corners', image: '/showcase/purno-cover.webp', className: 'purno', href: '/purno', alt: 'Purno point of sale payment screen' },
 ];
 
+const liveProducts = [
+  { name: 'Zevian Ask', text: 'AI assistant for managers · Live demo', href: 'https://zevian-ask.rezahasan1198.workers.dev/#ask', image: '/showcase/zevian-ask-answer.webp' },
+  { name: 'zevian.co', text: 'Product landing page · Live website', href: 'https://zevian.co/', image: '/showcase/zevian-landing.webp' },
+];
+
 export default function PortfolioHome() {
   return <div className="new-portfolio">
     <PortfolioHeader/>
@@ -125,6 +130,14 @@ export default function PortfolioHome() {
         </div>
         <a className="portfolio-intro-portrait" href="/about" aria-label="About Reza"><img src="/reza-and-cat.jpg" alt="Reza holding his cat" width="168" height="168"/></a>
       </div>
+      <section className="portfolio-live" aria-labelledby="live-title">
+        <h2 id="live-title">Live products you can open</h2>
+        <div>{liveProducts.map(({ name, text, href, image }) => <a key={name} href={href} target="_blank" rel="noreferrer">
+          <img src={image} alt="" width="132" height="99"/>
+          <span><strong>{name}</strong><span>{text}</span></span>
+          <span className="portfolio-live-cta">Open <span aria-hidden="true">↗</span></span>
+        </a>)}</div>
+      </section>
       <section className="portfolio-projects" aria-label="Selected projects">
         {projects.map((project, index) => <article className="portfolio-project" key={project.name}>
           <ProjectTooltip name={project.name}>

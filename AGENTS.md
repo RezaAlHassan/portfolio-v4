@@ -14,6 +14,11 @@ This repository contains Reza Al Hasan's product-design portfolio. Preserve fact
 - Reza confirmed on 27 December 2026: no paying customers in any version. Three managers used Zevian Ask and all three liked it. One spends 1 to 2 hours a week reviewing or keeping up with a 4 person team, and said Ask is really helpful even with a small team. That time is current effort. Do not present it as time saved.
 - `https://zevian.co/` is Zevian's landing page (supplied by Reza on 27 December 2026), with separate pages for founders and sales teams, a sample company demo and an early access form. No signup numbers are known. Do not claim any.
 - The live site does not link to `rezaalhasan.netlify.app/zevian`, because that page claims two paying customers and a founder role.
+- Reza asked for a stronger structure, more depth and obvious shipped work (27 December 2026). `/zevian` now opens with a summary and four large product cards, then a stage picker (`src/figma/ZevianStages.jsx`) with Score, Investigate and Ask. Ask is open by default. Each stage has its own link: `/zevian#score`, `/zevian#investigate`, `/zevian#ask`. All stages stay in the page HTML. This replaces the 28px regular section titles, the grey text links and the version sliders on this page.
+- Each problem in a stage repeats the same labels: Problem, Decision, Trade-off. Leave Trade-off out when no source documents one.
+- The homepage shows Zevian Ask and zevian.co as live products above the project grid. Add a product there only when it has a working public link.
+- Time on the project is 8 months, as stated by Reza on 27 December 2026. Stage dates come from commit history and dated captures. Reza still has to confirm them.
+- Version 1 problems and before and after screens come from Reza's earlier case study. The outreach result (0.3% to 6% across 400 messages in three months) comes from Reza's CV. Leave out that case study's customer count, founder role, usefulness rating and price test.
 - `public/showcase/zevian-ask-*.webp` are captures of the live demo on the Zevian blue gradient.
 
 ## Visual and audit update (25 December 2026): these override everything below

@@ -4,7 +4,7 @@ import React from 'react';
 // what didn't work and what's next near the end (CaseReflection).
 const cases = {
   zevian: {
-    outcome: 'Three managers used the third version, Zevian Ask, and all three liked it. It is a live demo on sample data with no paying customers.',
+    outcome: 'Zevian Ask is a live demo on sample data. Three managers used it and all three liked it. There are no paying customers.',
     metrics: [['10+', 'discovery conversations'], ['3', 'versions: Score, Investigate and Ask'], ['3', 'managers used Zevian Ask']],
     decision: 'Stop building the investigation prototype and answer questions from tools the team already uses.',
     alternative: 'Keep developing the investigation prototype.',

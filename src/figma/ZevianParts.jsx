@@ -76,9 +76,9 @@ export function Annotated({ src, alt, ratio, notes }) {
   </div>;
 }
 
-// A decision with its reasons beside the title, so the screens below can take any layout.
-export function Choice({ skill, title, problem, decision, tradeOff, side, children }) {
-  return <article className={`zevian-choice${side ? ' is-side' : ''}`}>
+// A decision in one column: title, reasons, then one visual.
+export function Choice({ skill, title, problem, decision, tradeOff, children }) {
+  return <article className="zevian-choice">
     <header><p className="zevian-skill">{skill}</p><h3>{title}</h3></header>
     <dl>{[['Problem', problem], ['Decision', decision], ['Trade-off', tradeOff]].map(([term, text]) => <div key={term}><dt>{term}</dt><dd>{text}</dd></div>)}</dl>
     <div className="zevian-choice-media">{children}</div>

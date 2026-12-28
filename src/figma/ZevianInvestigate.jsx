@@ -86,12 +86,12 @@ export default function ZevianInvestigate() {
     </Section>
     <Section id="rounds" title="Four rounds separated the change from its cause" lead="Each round answered something I heard in an interview. The outline marks what is new.">
       <ol className="zevian-rounds">{rounds.map(({ name, src, ratio, mark, title, alt, heard, changed }) => <li key={name}>
-        <Frame src={image(src)} ratio={ratio} alt={alt} mark={mark}/>
         <div>
           <p className="zevian-skill">{name}</p>
           <h3>{title}</h3>
           <dl><div><dt>Heard</dt><dd>{heard}</dd></div><div><dt>Changed</dt><dd>{changed}</dd></div></dl>
         </div>
+        <Frame src={image(src)} ratio={ratio} alt={alt} mark={mark}/>
       </li>)}</ol>
     </Section>
     <Section id="decisions" title="Six decisions shaped the interface">
@@ -124,7 +124,7 @@ export default function ZevianInvestigate() {
           <ol>{steps.map(([step, cut]) => <li key={step}>{cut ? <del>{step}</del> : step}</li>)}</ol>
         </div>)}</div>
       </Choice>
-      <Choice skill="Edge cases" title="Managers confirm only unclear matches" side problem="Two people can share a name in uploaded data."
+      <Choice skill="Edge cases" title="Managers confirm only unclear matches" problem="Two people can share a name in uploaded data."
         decision="Clear matches are automatic. The manager confirms the rest or skips them." tradeOff="Skipped rows stay out of the findings.">
         <Frame src={image('match')} ratio="1434/576" alt="Zevian asks which person J Rahman should be linked to, with two possible matches and a skip option"/>
       </Choice>

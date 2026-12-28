@@ -18,7 +18,7 @@ export default function ZevianAsk() {
     <VersionNav current="ask"/>
     <Intro title="Ask: answer managers’ questions with sources" version="ask"
       media={<Shot src="/showcase/zevian-ask-editor-crop.webp" alt="Zevian Ask editor with a question box and four suggested questions about a team"/>}
-      facts={[['Focus', 'Discovery to product'], ['Time', 'Dec 2026'], ['Build', 'Vibe coded in React'], ['Status', 'Live demo, sample data']]}>
+      facts={[['Focus', 'Discovery to product'], ['Time', 'Dec 2026 to present'], ['Build', 'Vibe coded in React'], ['Status', 'Live demo, sample data']]}>
       Version 3 lets a manager ask about the team in plain language.
     </Intro>
     <Section id="discovery" title="Five interviews turned my assumptions into Ask" lead="My method was iterative concept testing.">

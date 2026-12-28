@@ -16,7 +16,7 @@ export const versions = [
     learned: 'Interviews showed that it needs more business context.',
     demo: 'Investigate prototype', url: 'https://zevian-v3.netlify.app/',
     image: '/showcase/zevian-investigate-cover.webp', alt: 'Zevian finding that shows where meetings dropped, on a blue background' },
-  { id: 'ask', number: 3, name: 'Ask', label: 'Discovery to product', tag: 'Vibe coded', date: 'Dec 2026',
+  { id: 'ask', number: 3, name: 'Ask', label: 'Discovery to product', tag: 'Vibe coded', date: 'Dec 2026 to present',
     text: 'Answers questions about a team and links to the source.',
     learned: 'I designed it last, from what the first two taught me.',
     demo: 'Ask demo', url: 'https://zevian-ask.rezahasan1198.workers.dev/#ask',

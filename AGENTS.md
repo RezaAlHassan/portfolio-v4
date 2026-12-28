@@ -36,7 +36,7 @@ This repository contains Reza Al Hasan's product-design portfolio. Preserve fact
 - Keep copy short: one sentence per problem, decision and trade-off. Method line: "iterative concept testing". Do not call it usability testing.
 - Do not list SQL, API keys or Resend under Ask. The public Ask demo has no database, API key or email.
 - Design system figures (39 base colours, 66 roles) and images come from the "Design System" page of the Zevian v4 Figma file.
-- `zevian-ask-editor.webp` is the Zevian cover on the homepage. `zevian-ask-editor-crop.webp` is the same supplied screenshot and opens `/zevian`. The positioning section shows the landing page.
+- `zevian-investigate-cover.webp` is the Zevian cover on the homepage: the Investigate finding, cropped, on the blue background (Reza, 28 December 2026). `zevian-ask-editor-crop.webp` is the supplied Ask screenshot, used for Ask on the Zevian pages. The positioning section shows the landing page.
 - `public/showcase/zevian-ask-*.webp` are captures of the live demo on the flat backdrop.
 
 ## Visual and audit update (25 December 2026): these override everything below

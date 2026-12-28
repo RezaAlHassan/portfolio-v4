@@ -20,7 +20,7 @@ const story = [
 
 const results = [
   ['5', 'interviews across Score and Investigate'],
-  ['3', 'versions designed and built'],
+  ['3', 'versions designed: two working demos and a prototype'],
   ['3 of 3', 'managers who used Ask liked it'],
   ['0.3% to 6%', 'outreach reply rate over 400 messages'],
 ];
@@ -34,7 +34,7 @@ export default function Zevian() {
   return <Page nav={nav}>
     <Intro title="Helping managers understand their team without another dashboard"
       facts={[['Role', 'Product Designer'], ['Time', '8 months, across 2026'], ['Scope', 'Research, design, AI workflow, prototypes'], ['Project', 'Independent project']]}>
-      I designed and built three versions of Zevian. Interviews decided what I cut and what I kept.
+      I designed three versions of Zevian. Interviews decided what I cut and what I kept.
     </Intro>
     <Section id="problem" title="Managers find out too late why results changed"
       lead="CRMs show deals moving. HR tools run reviews twice a year. Managers judged the weeks in between from memory, and employees got vague feedback."/>

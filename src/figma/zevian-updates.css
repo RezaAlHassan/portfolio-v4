@@ -36,9 +36,6 @@
 .new-portfolio .zevian-decision dl:not(.zevian-tech){display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px 32px}
 .new-portfolio .zevian-decision dl:not(.zevian-tech) dd{margin-top:4px}
 .new-portfolio :is(.zevian-decision,.zevian-tech) dd{font-size:18px;line-height:1.5;color:#3d3d3d}
-.new-portfolio .zevian-rounds-slider .evidence-slider figure .image-expand-trigger{background:transparent}
-.new-portfolio .zevian-rounds-slider .evidence-slider figcaption strong{font-size:22px;font-weight:500}
-.new-portfolio .zevian-rounds-slider .evidence-slider figcaption span{font-size:18px;color:#3d3d3d}
 /* Data table */
 .new-portfolio .zevian-data{display:grid;gap:24px;padding:28px;border-radius:16px;background:#fff}
 .new-portfolio .zevian-case table{width:100%;border-collapse:collapse;text-align:left;font-size:18px;line-height:1.45}
@@ -186,6 +183,67 @@
 .new-portfolio .zevian-sitemap li>p{margin-top:2px;font-size:16px;color:#595959}
 .new-portfolio .zevian-sitemap li ul{margin-top:12px}
 .new-portfolio .zevian-sitemap li li{padding-block:8px;border-top:1px solid #d6d6d6;font-size:16px;line-height:1.35;color:#3d3d3d}
+/* Investigate: warm tint, close crops and varied layouts */
+.ambient-case-layout:has(.zevian-case.is-investigate){--tint:#e9e6de;background:linear-gradient(#efede7,#f6f5f2 1100px)}
+.ambient-case-layout:has(.zevian-case.is-investigate)>.ambient-background{display:none}
+.new-portfolio .zevian-case.is-investigate{gap:120px}
+.new-portfolio .zevian-case.is-investigate .image-expand-trigger{background:transparent}
+.new-portfolio .is-investigate .zevian-versions{margin-bottom:-72px}
+.new-portfolio .is-investigate .zevian-versions ul{background:#e2dfd7}
+.new-portfolio .zevian-clip{position:relative;margin-block:20px 8px;padding:20px;border-radius:20px;background:var(--tint)}
+.new-portfolio .zevian-clip video{display:block;width:100%;height:auto;aspect-ratio:1600/1086;border-radius:10px;background:#f7f7f4}
+.new-portfolio .zevian-clip button{position:absolute;left:36px;bottom:36px;min-height:40px;padding:0 16px;border:1px solid #d6d6d6;border-radius:10px;background:rgba(255,255,255,.92);color:#000;font:500 16px/1 inherit;font-family:inherit;cursor:pointer}
+.new-portfolio .zevian-clip button:hover{border-color:#8a8a8a}
+.new-portfolio .zevian-clip button:focus-visible{outline:2px solid #2563eb;outline-offset:3px}
+.new-portfolio .zevian-frame{min-width:0;margin:0}
+.new-portfolio .zevian-frame>div{position:relative}
+.new-portfolio .zevian-case .zevian-frame .image-expand-trigger{display:block;width:100%;padding:0}
+.new-portfolio .zevian-case .zevian-frame .image-expand-trigger img{display:block;width:100%;height:auto;max-height:none;aspect-ratio:auto var(--ratio);border-radius:12px}
+.new-portfolio .zevian-frame figcaption{margin-top:12px;font-size:16px;line-height:1.5;color:#595959}
+.new-portfolio .zevian-mark{position:absolute;border:1.5px solid #252b28;border-radius:8px;pointer-events:none}
+.new-portfolio .figma-case :is(.zevian-annotated,.zevian-rounds) h3{margin:0;font-size:22px;font-weight:500;line-height:1.3;color:#000}
+.new-portfolio .zevian-annotated{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:24px 0;margin-top:24px;padding:32px;border-radius:20px;background:var(--tint)}
+.new-portfolio .zevian-annotated h3{grid-column:1/-1}
+.new-portfolio .zevian-case .zevian-annotated ol{position:relative;counter-reset:note}
+.new-portfolio .zevian-annotated li{position:absolute;top:var(--top);left:72px;right:0;counter-increment:note;font-size:18px;line-height:1.4;color:#3d3d3d;transform:translateY(-14px)}
+.new-portfolio .zevian-annotated li::before{content:counter(note);position:absolute;top:0;left:-38px;display:grid;place-items:center;width:26px;height:26px;border:1px solid #8b887f;border-radius:50%;font-size:16px;line-height:1;color:#000}
+.new-portfolio .zevian-annotated li::after{content:'';position:absolute;top:13px;left:-88px;width:50px;border-top:1px solid #8b887f}
+.new-portfolio .zevian-annotated strong{display:block;font-weight:500;color:#000}
+.new-portfolio .zevian-annotated span{display:block}
+.new-portfolio .zevian-case .zevian-rounds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 24px}
+.new-portfolio .zevian-rounds .zevian-frame{margin-bottom:16px;padding:16px;border-radius:16px;background:var(--tint)}
+.new-portfolio .zevian-rounds dl{display:grid;gap:4px;margin-top:8px}
+.new-portfolio .zevian-rounds dl div{display:grid;grid-template-columns:84px minmax(0,1fr);align-items:baseline}
+.new-portfolio .zevian-rounds dd{font-size:18px;line-height:1.45;color:#3d3d3d}
+.new-portfolio .zevian-choice{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:28px 48px;padding-top:32px;border-top:1px solid #d9d6ce}
+.new-portfolio .zevian-choice+.zevian-choice{margin-top:40px}
+.new-portfolio .figma-case .zevian-choice h3{margin:4px 0 0;font-size:28px;font-weight:500;line-height:1.25;color:#000}
+.new-portfolio .zevian-choice dl{display:grid;gap:8px;align-content:start}
+.new-portfolio .zevian-choice dl div{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:baseline}
+.new-portfolio .zevian-choice dd{font-size:18px;line-height:1.45;color:#3d3d3d}
+.new-portfolio .zevian-choice-media{display:grid;grid-column:1/-1;gap:24px;min-width:0}
+.new-portfolio .zevian-choice-media>.zevian-frame>div,.new-portfolio .zevian-choice-media>.zevian-pair .zevian-frame>div{padding:0}
+.new-portfolio .zevian-choice.is-side{grid-template-rows:auto 1fr;align-items:start}
+.new-portfolio .is-side .zevian-choice-media{grid-column:2;grid-row:1/3}
+.new-portfolio .is-side .zevian-choice-media .zevian-frame>div{padding:20px;border-radius:20px;background:var(--tint)}
+.new-portfolio .is-side dl{grid-column:1}
+.new-portfolio .is-side dl div{grid-template-columns:minmax(0,1fr)}
+.new-portfolio .zevian-case .zevian-wording{display:grid;gap:12px}
+.new-portfolio .zevian-wording li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 40px;padding:28px 32px;border-radius:16px;background:var(--tint)}
+.new-portfolio .zevian-wording p{font-size:22px;line-height:1.4;color:#000}
+.new-portfolio .zevian-wording p:first-child{color:#595959}
+.new-portfolio .zevian-wording span{display:block;margin-bottom:6px;font-size:16px;color:#595959}
+.new-portfolio .zevian-states{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:24px;padding:32px;border-radius:20px;background:var(--tint)}
+.new-portfolio .zevian-setup{display:grid;gap:24px;padding:32px;border-radius:20px;background:var(--tint)}
+.new-portfolio .zevian-setup>div{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center}
+.new-portfolio .zevian-setup p{font-size:16px;color:#595959}
+.new-portfolio .zevian-setup ol{display:flex;flex-wrap:wrap;gap:12px 32px}
+.new-portfolio .zevian-setup li{position:relative;padding:12px 16px;border-radius:10px;background:#fff;font-size:18px;line-height:1.3;color:#000}
+.new-portfolio .zevian-setup li:has(del){background:transparent;box-shadow:inset 0 0 0 1px #bdb9ae;color:#595959}
+.new-portfolio .zevian-setup li:not(:last-child)::after{content:'→';position:absolute;top:50%;left:calc(100% + 8px);transform:translateY(-50%);color:#595959}
+.new-portfolio .zevian-rules{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:48px;align-items:center}
+.new-portfolio .zevian-rules .zevian-frame>div{padding:20px;border-radius:20px;background:var(--tint)}
+.new-portfolio .zevian-case .zevian-rules .zevian-notes{gap:0 28px}
 @media(max-width:850px){.new-portfolio .zevian-case .zevian-steps{grid-template-columns:1fr}.new-portfolio .zevian-steps li{padding:14px 16px}}
 @media(max-width:900px){
   .new-portfolio .zevian-lane{grid-template-columns:minmax(0,1fr)}
@@ -198,7 +256,37 @@
   .new-portfolio .zevian-case .zevian-results{grid-template-columns:repeat(2,minmax(0,1fr))}
   .new-portfolio .zevian-case .zevian-story{grid-template-columns:minmax(0,1fr)}
 }
+@media(min-width:1001px){
+  .new-portfolio .is-investigate .zevian-heading:has(p){display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:48px;max-width:none}
+  .new-portfolio .is-investigate .zevian-heading p{padding-top:8px}
+}
+@media(max-width:1000px){
+  .ambient-case-layout:has(.zevian-case.is-investigate) .case-decision-nav{background:#efede7}
+  .new-portfolio .zevian-annotated{grid-template-columns:minmax(0,1fr)}
+  .new-portfolio .zevian-case .zevian-annotated ol{display:grid;gap:14px}
+  .new-portfolio .zevian-annotated li{position:relative;top:auto;left:auto;padding-left:38px;transform:none}
+  .new-portfolio .zevian-annotated li::before{left:0}
+  .new-portfolio .zevian-annotated li::after{content:none}
+  .new-portfolio .zevian-rules{grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:28px}
+  .new-portfolio .zevian-case .zevian-rules .zevian-notes{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:760px){
+  .new-portfolio :is(.zevian-choice,.zevian-choice.is-side){grid-template-columns:minmax(0,1fr);gap:20px}
+  .new-portfolio .is-side :is(.zevian-choice-media,dl){grid-column:1;grid-row:auto}
+}
 @media(max-width:650px){
+  .new-portfolio .zevian-case.is-investigate{gap:80px}
+  .new-portfolio .is-investigate .zevian-versions{margin-bottom:-40px}
+  .new-portfolio .zevian-clip{padding:8px;border-radius:14px}
+  .new-portfolio .zevian-clip button{position:static;margin-top:8px}
+  .new-portfolio :is(.zevian-annotated,.zevian-states,.zevian-setup){padding:16px;border-radius:16px}
+  .new-portfolio .zevian-case .zevian-rounds,.new-portfolio :is(.zevian-states,.zevian-rules,.zevian-wording li){grid-template-columns:minmax(0,1fr)}
+  .new-portfolio .zevian-rounds .zevian-frame{padding:10px}
+  .new-portfolio .zevian-wording li{padding:20px}
+  .new-portfolio .zevian-setup>div{grid-template-columns:minmax(0,1fr);gap:10px}
+  .new-portfolio .zevian-setup ol{flex-direction:column;align-items:flex-start;gap:28px}
+  .new-portfolio .zevian-setup li:not(:last-child)::after{content:'↓';top:calc(100% + 14px);left:20px}
+  .new-portfolio .zevian-rules .zevian-frame{max-width:280px}
   .new-portfolio .zevian-versions{margin-bottom:-32px}
   .new-portfolio .zevian-case>.zevian-shot{margin-top:-32px}
   .new-portfolio .figma-case .zevian-decision h3{font-size:24px}

@@ -1,5 +1,5 @@
 // Shared layout for the Zevian overview and its three version pages.
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import './zevian-updates.css';
 import { ExpandableImage } from '../LegacyPortfolio';
 import { PortfolioHeader, CaseStudyLayout } from '../PortfolioShared';
@@ -19,8 +19,9 @@ export const versions = [
     image: '/showcase/zevian-dashboard-after.webp', alt: 'Zevian Score dashboard with one main team score' },
 ];
 
-export function Page({ nav, children }) {
-  return <div className="new-portfolio"><PortfolioHeader/><CaseStudyLayout items={nav}><main className="figma-case zevian-case">{children}</main></CaseStudyLayout></div>;
+// `tone` gives a version its own quiet tint.
+export function Page({ nav, tone, children }) {
+  return <div className="new-portfolio"><PortfolioHeader/><CaseStudyLayout items={nav}><main className={`figma-case zevian-case${tone ? ` is-${tone}` : ''}`}>{children}</main></CaseStudyLayout></div>;
 }
 
 export function VersionNav({ current }) {
@@ -30,10 +31,11 @@ export function VersionNav({ current }) {
   </nav>;
 }
 
-export function Intro({ title, children, facts, url, name }) {
+export function Intro({ title, children, facts, url, name, media }) {
   return <header className="zevian-intro">
     <h1>{title}</h1>
     <p>{children}</p>
+    {media}
     <dl>{facts.map(([term, value]) => <div key={term}><dt>{term}</dt><dd>{value}</dd></div>)}</dl>
     {url && <a className="zevian-open" href={url} target="_blank" rel="noreferrer">Open {name} <span aria-hidden="true">↗</span></a>}
   </header>;
@@ -52,6 +54,60 @@ export function Shot({ src, alt, caption }) {
 
 export function Pair({ images }) {
   return <div className="zevian-pair">{images.map(([src, alt, caption]) => <Shot key={src} src={src} alt={alt} caption={caption}/>)}</div>;
+}
+
+// A close crop on the version's tint. `mark` outlines one area: left, top, width and height in percent.
+export function Frame({ src, alt, ratio, mark, caption }) {
+  return <figure className="zevian-frame" style={{ '--ratio': ratio }}>
+    <div>
+      <ExpandableImage src={src} alt={alt}/>
+      {mark && <span className="zevian-mark" aria-hidden="true" style={{ left: `${mark[0]}%`, top: `${mark[1]}%`, width: `${mark[2]}%`, height: `${mark[3]}%` }}/>}
+    </div>
+    {caption && <figcaption>{caption}</figcaption>}
+  </figure>;
+}
+
+// Notes line up with the image. The first value of each note is its height on the image in percent.
+export function Annotated({ src, alt, ratio, title, notes }) {
+  return <div className="zevian-annotated">
+    <h3>{title}</h3>
+    <Frame src={src} alt={alt} ratio={ratio}/>
+    <ol>{notes.map(([top, name, text]) => <li key={name} style={{ '--top': `${top}%` }}><strong>{name}</strong><span>{text}</span></li>)}</ol>
+  </div>;
+}
+
+// A decision with its reasons beside the title, so the screens below can take any layout.
+export function Choice({ skill, title, problem, decision, tradeOff, side, children }) {
+  return <article className={`zevian-choice${side ? ' is-side' : ''}`}>
+    <header><p className="zevian-skill">{skill}</p><h3>{title}</h3></header>
+    <dl>{[['Problem', problem], ['Decision', decision], ['Trade-off', tradeOff]].map(([term, text]) => <div key={term}><dt>{term}</dt><dd>{text}</dd></div>)}</dl>
+    <div className="zevian-choice-media">{children}</div>
+  </article>;
+}
+
+// Silent product clip. It plays only while visible and stays paused for reduced motion.
+export function Clip({ src, poster, label }) {
+  const video = useRef(null);
+  const stopped = useRef(false);
+  const [playing, setPlaying] = useState(false);
+  useEffect(() => {
+    const element = video.current;
+    stopped.current = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) element.pause();
+      else if (!stopped.current) element.play().catch(() => {});
+    }, { threshold: .25 });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+  const toggle = () => {
+    stopped.current = playing;
+    if (playing) video.current.pause(); else video.current.play().catch(() => {});
+  };
+  return <div className="zevian-clip">
+    <video ref={video} src={src} poster={poster} width="1600" height="1086" aria-label={label} muted loop playsInline preload="metadata" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}/>
+    <button type="button" onClick={toggle}>{playing ? 'Pause' : 'Play'}</button>
+  </div>;
 }
 
 // Takeaway, screen, then the reasons. Pass children to replace the single screen.

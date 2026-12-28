@@ -10,17 +10,17 @@ export const versions = [
     text: 'AI scores weekly reports against a manager’s goals.',
     learned: 'Interviews showed that a score hides the real data.',
     demo: 'Score demo', url: 'https://demo.zevian.co/dashboard',
-    image: '/showcase/zevian-dashboard-after.webp', alt: 'Zevian Score dashboard with one main team score' },
+    image: '/showcase/zevian-score-cover.webp', alt: 'Zevian Score dashboard with one main team score, on a blue background' },
   { id: 'investigate', number: 2, name: 'Investigate', label: 'Craft and design decisions', date: 'Sep to Nov 2026', start: true,
     text: 'Shows managers what changed in their team, where and why.',
     learned: 'Interviews showed that it needs more business context.',
     demo: 'Investigate prototype', url: 'https://zevian-v3.netlify.app/',
-    image: '/showcase/zevian-investigate.webp', alt: 'Zevian finding that shows where meetings dropped' },
+    image: '/showcase/zevian-investigate-cover.webp', alt: 'Zevian finding that shows where meetings dropped, on a blue background' },
   { id: 'ask', number: 3, name: 'Ask', label: 'Discovery to product', tag: 'Vibe coded', date: 'Dec 2026',
     text: 'Answers questions about a team and links to the source.',
     learned: 'I designed it last, from what the first two taught me.',
     demo: 'Ask demo', url: 'https://zevian-ask.rezahasan1198.workers.dev/#ask',
-    image: '/showcase/zevian-ask-editor-crop.webp', alt: 'Zevian Ask editor with a question box and four suggested questions about a team' },
+    image: '/showcase/zevian-ask-editor.webp', wide: '/showcase/zevian-ask-wide-cover.webp', alt: 'Zevian Ask editor with a question box and four suggested questions about a team' },
 ];
 
 export function Page({ nav, children }) {

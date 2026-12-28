@@ -31,13 +31,15 @@ export default function Zevian() {
     <Section id="problem" title="Managers find out too late why results changed"
       lead="CRMs show deals moving. HR tools run reviews twice a year. Managers judged the weeks in between from memory, and employees got vague feedback."/>
     <Section id="versions" title="What do you want to see?">
-      <ul className="zevian-choices">{versions.map(({ id, name, number, label, tag, start, date, text, learned, demo, url, image, alt }) => <li key={id}>
-        <img src={image} alt={alt} width="1600" height="1000"/>
+      <ul className="zevian-choices">{versions.map(({ id, name, number, label, tag, start, date, text, learned, demo, url, image, wide, alt }) => <li key={id}>
+        <picture className="zevian-choice-cover">
+          {wide && <source media="(min-width:901px)" srcSet={wide}/>}
+          <img src={image} alt={alt}/>
+        </picture>
         <div className="zevian-choice-copy">
-          <p className="zevian-choice-label">{[label, date, tag, start && 'Start here'].filter(Boolean).join(' · ')}</p>
           <h3>{number}. {name}</h3>
-          <p>{text}</p>
-          <p>{learned}</p>
+          <p>{text} {learned}</p>
+          <p className="zevian-choice-label">{[label, date, tag, start && 'Start here'].filter(Boolean).join(' · ')}</p>
           <p className="zevian-links">
             <a className="zevian-open zevian-choice-page" href={`/zevian/${id}`}>See {name} <span aria-hidden="true">→</span></a>
             <a className="zevian-open" href={url} target="_blank" rel="noreferrer">{demo} <span aria-hidden="true">↗</span></a>

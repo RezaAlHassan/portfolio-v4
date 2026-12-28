@@ -38,7 +38,7 @@ const setup = [
 ];
 
 export default function ZevianInvestigate() {
-  return <Page nav={nav} tone="investigate">
+  return <Page nav={nav}>
     <VersionNav current="investigate"/>
     <Intro title="Investigate: show managers what changed and why" name="Investigate" url="https://zevian-v3.netlify.app/"
       media={<Clip src="/zevian/investigate/demo.mp4" poster={image('demo-poster')} label="A manager opens a finding, checks the evidence and marks it reviewed"/>}

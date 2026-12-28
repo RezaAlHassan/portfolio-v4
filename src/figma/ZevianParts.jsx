@@ -20,9 +20,8 @@ export const versions = [
     image: '/showcase/zevian-ask-editor-crop.webp', alt: 'Zevian Ask editor with a question box and four suggested questions about a team' },
 ];
 
-// `tone` gives a version its own quiet tint.
-export function Page({ nav, tone, children }) {
-  return <div className="new-portfolio"><PortfolioHeader/><CaseStudyLayout items={nav}><main className={`figma-case zevian-case${tone ? ` is-${tone}` : ''}`}>{children}</main></CaseStudyLayout></div>;
+export function Page({ nav, children }) {
+  return <div className="new-portfolio"><PortfolioHeader/><CaseStudyLayout items={nav}><main className="figma-case zevian-case">{children}</main></CaseStudyLayout></div>;
 }
 
 export function VersionNav({ current }) {
@@ -57,7 +56,7 @@ export function Pair({ images }) {
   return <div className="zevian-pair">{images.map(([src, alt, caption]) => <Shot key={src} src={src} alt={alt} caption={caption}/>)}</div>;
 }
 
-// A close crop on the version's tint. `mark` outlines one area: left, top, width and height in percent.
+// A close crop on a quiet tint. `mark` outlines one area: left, top, width and height in percent.
 export function Frame({ src, alt, ratio, mark, caption }) {
   return <figure className="zevian-frame" style={{ '--ratio': ratio }}>
     <div>
@@ -76,12 +75,13 @@ export function Annotated({ src, alt, ratio, notes }) {
   </div>;
 }
 
-// A decision in one column: title, reasons, then one visual.
-export function Choice({ skill, title, problem, decision, tradeOff, children }) {
+// A decision in one column: title, reasons, then one visual. Pass children to replace the single screen.
+export function Choice({ skill, title, image, alt, problem, decision, why, tradeOff, children }) {
+  const reasons = [['Problem', problem], ['Decision', decision], ['Why', why], ['Trade-off', tradeOff]].filter(([, text]) => text);
   return <article className="zevian-choice">
     <header><p className="zevian-skill">{skill}</p><h3>{title}</h3></header>
-    <dl>{[['Problem', problem], ['Decision', decision], ['Trade-off', tradeOff]].map(([term, text]) => <div key={term}><dt>{term}</dt><dd>{text}</dd></div>)}</dl>
-    <div className="zevian-choice-media">{children}</div>
+    <dl>{reasons.map(([term, text]) => <div key={term}><dt>{term}</dt><dd>{text}</dd></div>)}</dl>
+    <div className="zevian-choice-media">{children || <Shot src={image} alt={alt}/>}</div>
   </article>;
 }
 
@@ -108,16 +108,6 @@ export function Clip({ src, poster, label }) {
     <video ref={video} src={src} poster={poster} width="1600" height="1086" aria-label={label} muted loop playsInline preload="metadata" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}/>
     <button type="button" onClick={toggle}>{playing ? 'Pause' : 'Play'}</button>
   </div>;
-}
-
-// Takeaway, screen, then the reasons. Pass children to replace the single screen.
-export function Decision({ skill, title, image, alt, children, problem, decision, why, tradeOff }) {
-  const reasons = [['Problem', problem], ['Decision', decision], ['Why', why], ['Trade-off', tradeOff]].filter(([, text]) => text);
-  return <article className="zevian-decision">
-    <header><p className="zevian-skill">{skill}</p><h3>{title}</h3></header>
-    {children || (image && <Shot src={image} alt={alt}/>)}
-    <dl>{reasons.map(([term, text]) => <div key={term}><dt>{term}</dt><dd>{text}</dd></div>)}</dl>
-  </article>;
 }
 
 export function Notes({ items }) {

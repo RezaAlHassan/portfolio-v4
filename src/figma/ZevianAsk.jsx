@@ -1,6 +1,6 @@
 import React from 'react';
 import { FeatureLines, ProcessMap } from './ZevianMaps';
-import { Decision, Intro, NextVersion, Page, Pair, Section, Shot, SiteMap, Tech, Technical, UserFlow, VersionNav } from './ZevianParts';
+import { Choice, Intro, NextVersion, Page, Pair, Section, Shot, SiteMap, Tech, Technical, UserFlow, VersionNav } from './ZevianParts';
 
 const nav = [
   { href: '#discovery', label: 'Discovery' },
@@ -25,10 +25,10 @@ export default function ZevianAsk() {
   return <Page nav={nav}>
     <VersionNav current="ask"/>
     <Intro title="Ask: answer managers’ questions with sources" name="Ask" url="https://zevian-ask.rezahasan1198.workers.dev/#ask"
+      media={<Shot src="/showcase/zevian-ask-editor-crop.webp" alt="Zevian Ask editor with a question box and four suggested questions about a team"/>}
       facts={[['Focus', 'Discovery to product'], ['Time', 'Dec 2026'], ['Build', 'Vibe coded in React'], ['Status', 'Live demo, sample data']]}>
       Version 3 came last, after I iterated versions 1 and 2. A manager asks about the team in plain language, and Ask links each answer to its source.
     </Intro>
-    <Shot src="/showcase/zevian-ask-editor-crop.webp" alt="Zevian Ask editor with a question box and four suggested questions about a team"/>
     <Section id="discovery" title="Five interviews turned my assumptions into Ask" lead="I used iterative concept testing. I designed and iterated version 1, then version 2, and finally designed version 3.">
       <ProcessMap/>
     </Section>
@@ -40,7 +40,7 @@ export default function ZevianAsk() {
         ['/showcase/zevian-ask-first-empty.webp', 'First Ask screen with a question box and four suggested questions', 'It suggested questions it could answer.'],
         ['/showcase/zevian-ask-first-reading.webp', 'First Ask screen reading reports after a question', 'It showed the search step.'],
       ]}/>
-      <Decision skill="AI scope" title="The first version stayed inside the reports"
+      <Choice skill="AI scope" title="The first version stayed inside the reports"
         image="/showcase/zevian-ask-first-annotated.webp" alt="Annotated first Ask answer with the people and date filter, the answer and the reports behind it"
         problem="A call centre manager pasted team numbers into ChatGPT. The answer was confident and sometimes wrong."
         decision="Ask read only the chosen people and weeks, and named the reports it used."
@@ -74,31 +74,31 @@ export default function ZevianAsk() {
       ]}/>
     </Section>
     <Section id="decisions" title="I decided when AI should answer and when it should stop">
-      <Decision skill="AI trust" title="Every answer links to its source"
+      <Choice skill="AI trust" title="Every answer links to its source"
         image="/showcase/zevian-ask-answer.webp" alt="Zevian Ask answering a question about a wrong refund period, with the source call record open below"
         problem="A wrong answer can lead to a wrong decision about a person."
         decision="The call, email or meeting opens under the answer."
         why="Managers told me they do not trust AI. The source lets them check it."
         tradeOff="Answers without a source are not shown."/>
-      <Decision skill="Failure states" title="Ask stops when it has no evidence"
+      <Choice skill="Failure states" title="Ask stops when it has no evidence"
         image="/showcase/zevian-ask-declined.webp" alt="Zevian Ask declines a salary question because the connected tools hold nothing on it"
         problem="AI chats often answer without evidence."
         decision="Ask says it found nothing and suggests other questions."
         why="A refusal is safer than a guess about a person."
         tradeOff="More questions go unanswered."/>
-      <Decision skill="Product scope" title="Ask fits the tools teams already have"
+      <Choice skill="Product scope" title="Ask fits the tools teams already have"
         image="/showcase/zevian-ask-tools.webp" alt="Connected tools: HubSpot, Gmail and Google Calendar, each with a switch"
         problem="Managers did not want another place to enter data."
         decision="Ask is designed around HubSpot, Gmail and Google Calendar. The demo uses sample connections."
         why="Interviewees asked for integrations in both rounds."
         tradeOff="Answers depend on what those tools record."/>
-      <Decision skill="Notification design" title="A Monday email shows the week’s changes"
+      <Choice skill="Notification design" title="A Monday email shows the week’s changes"
         image="/showcase/zevian-ask-digest.webp" alt="Monday digest with calls closed, close rate, missed call backs and changes for two people"
         problem="Managers did not need another dashboard."
         decision="The email shows what changed and who needs attention."
         why="It reaches managers without a login. The demo shows the design and sends nothing."
         tradeOff="There is less to browse."/>
-      <Decision skill="Responsible AI" title="Profiles describe strengths without a score"
+      <Choice skill="Responsible AI" title="Profiles describe strengths without a score"
         image="/showcase/zevian-ask-profile.webp" alt="Profile of a sample agent with strengths, each linked to the records behind it"
         problem="Version 1 reduced a person to a number."
         decision="A profile lists up to three strengths, each backed by two records."

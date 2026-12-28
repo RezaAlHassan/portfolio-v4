@@ -41,7 +41,7 @@ export function Intro({ title, children, facts, version, media }) {
     <p>{children}</p>
     {media}
     <dl>{facts.map(([term, value]) => <div key={term}><dt>{term}</dt><dd>{value}</dd></div>)}</dl>
-    {url && <a className="zevian-open" href={url} target="_blank" rel="noreferrer">Open {name} <span aria-hidden="true">↗</span></a>}
+    {url && <a className="zevian-open" href={url} target="_blank" rel="noreferrer">See {name} live <span aria-hidden="true">↗</span></a>}
   </header>;
 }
 

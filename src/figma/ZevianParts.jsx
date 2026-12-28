@@ -34,13 +34,16 @@ export function VersionNav({ current }) {
   </nav>;
 }
 
-export function Intro({ title, children, facts, version, media }) {
+export function Intro({ title, children, facts, version, media, links }) {
   const { url, name } = versions.find(({ id }) => id === version) || {};
   return <header className="zevian-intro">
     <h1>{title}</h1>
     <p>{children}</p>
     {media}
-    <dl>{facts.map(([term, value]) => <div key={term}><dt>{term}</dt><dd>{value}</dd></div>)}</dl>
+    <dl>
+      {facts.map(([term, value]) => <div key={term}><dt>{term}</dt><dd>{value}</dd></div>)}
+      {links && <div className="zevian-live"><dt>Live links</dt>{links.map(([label, href]) => <dd key={href}><a href={href} target="_blank" rel="noreferrer">{label} <span aria-hidden="true">↗</span></a></dd>)}</div>}
+    </dl>
     {url && <a className="zevian-open" href={url} target="_blank" rel="noreferrer">See {name} live <span aria-hidden="true">↗</span></a>}
   </header>;
 }

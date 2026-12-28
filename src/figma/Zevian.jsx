@@ -12,8 +12,8 @@ const nav = [
 ];
 
 const results = [
-  ['5', 'interviews across Score and Investigate'],
-  ['3 of 3', 'managers who used Ask liked it'],
+  ['5', 'interviews across versions 1 and 2'],
+  ['3 of 3', 'managers who used version 3 liked it'],
   ['0.3% to 6%', 'reply rate, as I refined the outreach message'],
 ];
 
@@ -32,13 +32,13 @@ export default function Zevian() {
     <Section id="problem" title="Managers find out too late why results changed"
       lead="CRMs show deals moving. HR tools run reviews twice a year. Managers judged the weeks in between from memory, and employees got vague feedback."/>
     <Section id="versions" title="What do you want to see?">
-      <ul className="zevian-choices">{versions.map(({ id, name, number, label, tag, start, date, text, learned, image, wide, alt }) => <li key={id}>
+      <ul className="zevian-choices">{versions.map(({ id, name, label, tag, start, date, text, learned, image, wide, alt }) => <li key={id}>
         <picture className="zevian-choice-cover">
           {wide && <source media="(min-width:901px)" srcSet={wide}/>}
           <img src={image} alt={alt}/>
         </picture>
         <div className="zevian-choice-copy">
-          <h3><a className="zevian-choice-page" href={`/zevian/${id}`}>{number}. {name} <span aria-hidden="true">→</span></a></h3>
+          <h3><a className="zevian-choice-page" href={`/zevian/${id}`}>{name} <span aria-hidden="true">→</span></a></h3>
           <p>{text} {learned}</p>
           <p className="zevian-choice-label">{[label, date, tag, start && 'Start here'].filter(Boolean).join(' · ')}</p>
         </div>

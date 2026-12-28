@@ -108,7 +108,7 @@ function ProjectTooltip({ name, children }) {
 }
 
 const projects = [
-  { name: 'Zevian', description: 'An AI assistant for managers, with sources', metric: '5 interviews · 3 versions · Live demo', image: '/showcase/zevian-investigate-cover.webp', className: 'zevian', href: '/zevian', alt: 'Zevian Investigate finding: positive replies are unchanged and meetings are down 40 percent, on a blue background' },
+  { name: 'Zevian', description: 'An AI assistant for managers, with sources', metric: '5 interviews · 3 versions · Live demo', image: '/showcase/zevian-investigate-cover.webp', className: 'zevian', href: '/zevian', alt: 'Zevian version 2 finding: positive replies are unchanged and meetings are down 40 percent, on a blue background' },
   { name: 'Orderific', description: 'Scaled a global multi-product restaurant management SaaS design system', metric: 'Six connected apps · Designer onboarding from 4 weeks to 2', image: '/showcase/orderific-cover.webp', className: 'orderific', href: '/orderific', alt: 'Orderific restaurant dashboard on an orange background' },
   { name: 'Jayga', description: 'Led product design for warehouse storage, billing and delivery', metric: 'Shipped in 4 months against a 6-month deadline · UNDP first client', image: '/showcase/jayga-invoice-cover.webp', className: 'jayga', href: '/jayga', alt: 'Jayga invoice preview with storage dates, space used and amounts, on a green background' },
   { name: 'Purno', description: 'Founding designer for a retail POS product ecosystem', metric: 'Funded by Antler + Orange Corners', image: '/showcase/purno-cover.webp', className: 'purno', href: '/purno', alt: 'Purno point of sale payment screen' },

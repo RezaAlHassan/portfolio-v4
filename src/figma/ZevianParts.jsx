@@ -6,21 +6,21 @@ import { PortfolioHeader, CaseStudyLayout } from '../PortfolioShared';
 
 // In the order they were designed. Each one started after the one before it was demoed and iterated.
 export const versions = [
-  { id: 'score', number: 1, name: 'Score', label: 'Vibe coding and technical', date: 'Feb to Aug 2026',
+  { id: 'score', name: 'Version 1', label: 'Vibe coding and technical', date: 'Feb to Aug 2026',
     text: 'AI scores weekly reports against a manager’s goals.',
     learned: 'Interviews showed that a score hides the real data.',
-    demo: 'Score demo', url: 'https://demo.zevian.co/dashboard',
-    image: '/showcase/zevian-score-cover.webp', alt: 'Zevian Score dashboard with one main team score, on a blue background' },
-  { id: 'investigate', number: 2, name: 'Investigate', label: 'Craft and design decisions', date: 'Sep to Nov 2026', start: true,
+    demo: 'Version 1 demo', url: 'https://demo.zevian.co/dashboard',
+    image: '/showcase/zevian-score-cover.webp', alt: 'Zevian version 1 dashboard with one main team score, on a blue background' },
+  { id: 'investigate', name: 'Version 2', label: 'Craft and design decisions', date: 'Sep to Nov 2026', start: true,
     text: 'Shows managers what changed in their team, where and why.',
     learned: 'Interviews showed that it needs more business context.',
-    demo: 'Investigate prototype', url: 'https://zevian-v3.netlify.app/',
+    demo: 'Version 2 prototype', url: 'https://zevian-v3.netlify.app/',
     image: '/showcase/zevian-investigate-cover.webp', alt: 'Zevian finding that shows where meetings dropped, on a blue background' },
-  { id: 'ask', number: 3, name: 'Ask', label: 'Discovery to product', tag: 'Vibe coded', date: 'Dec 2026 to present',
+  { id: 'ask', name: 'Version 3', label: 'Discovery to product', tag: 'Vibe coded', date: 'Dec 2026 to present',
     text: 'Answers questions about a team and links to the source.',
     learned: 'I designed it last, from what the first two taught me.',
-    demo: 'Ask demo', url: 'https://zevian-ask.rezahasan1198.workers.dev/#ask',
-    image: '/showcase/zevian-ask-editor.webp', wide: '/showcase/zevian-ask-wide-cover.webp', alt: 'Zevian Ask editor with a question box and four suggested questions about a team' },
+    demo: 'Version 3 demo', url: 'https://zevian-ask.rezahasan1198.workers.dev/#ask',
+    image: '/showcase/zevian-ask-editor.webp', wide: '/showcase/zevian-ask-wide-cover.webp', alt: 'Zevian version 3 editor with a question box and four suggested questions about a team' },
 ];
 
 export function Page({ nav, children }) {
@@ -30,7 +30,7 @@ export function Page({ nav, children }) {
 export function VersionNav({ current }) {
   return <nav className="zevian-versions" aria-label="Zevian versions">
     <a href="/zevian">Zevian overview</a>
-    <ul>{versions.map(({ id, name, number }) => <li key={id}><a href={`/zevian/${id}`} aria-current={id === current ? 'page' : undefined}>{number}. {name}</a></li>)}</ul>
+    <ul>{versions.map(({ id, name }) => <li key={id}><a href={`/zevian/${id}`} aria-current={id === current ? 'page' : undefined}>{name}</a></li>)}</ul>
   </nav>;
 }
 
@@ -44,7 +44,7 @@ export function Intro({ title, children, facts, version, media, links }) {
       {facts.map(([term, value]) => <div key={term}><dt>{term}</dt><dd>{value}</dd></div>)}
       {links && <div className="zevian-live"><dt>Live links</dt>{links.map(([label, href]) => <dd key={href}><a href={href} target="_blank" rel="noreferrer">{label} <span aria-hidden="true">↗</span></a></dd>)}</div>}
     </dl>
-    {url && <a className="zevian-open" href={url} target="_blank" rel="noreferrer">See {name} live <span aria-hidden="true">↗</span></a>}
+    {url && <a className="zevian-open" href={url} target="_blank" rel="noreferrer">See {name.toLowerCase()} live <span aria-hidden="true">↗</span></a>}
   </header>;
 }
 
@@ -151,6 +151,6 @@ export function Diagram({ name, alt, note }) {
 }
 
 export function NextVersion({ id, text }) {
-  const { name, number } = versions.find(version => version.id === id);
-  return <a className="zevian-next" href={`/zevian/${id}`}><span>{text}</span><strong>{number}. {name} <span aria-hidden="true">→</span></strong></a>;
+  const { name } = versions.find(version => version.id === id);
+  return <a className="zevian-next" href={`/zevian/${id}`}><span>{text}</span><strong>{name} <span aria-hidden="true">→</span></strong></a>;
 }

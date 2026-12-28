@@ -32,10 +32,10 @@ const rounds = [
 export default function ZevianInvestigate() {
   return <Page nav={nav}>
     <VersionNav current="investigate"/>
-    <Intro title="Investigate: show managers what changed and why" version="investigate"
+    <Intro title="Version 2: show managers what changed and why" version="investigate"
       media={<Clip src="/zevian/investigate/demo.mp4" poster={image('demo-poster')} label="A manager opens a finding, checks the evidence and marks it reviewed"/>}
       facts={[['Focus', 'Craft and design decisions'], ['Time', 'Sep to Nov 2026'], ['Tools', 'Figma, Figma MCP, Claude Code, Codex'], ['Status', 'Interactive prototype, sample data']]}>
-      Version 2 shows where a drop started and what to do next.
+      It shows where a drop started and what to do next.
     </Intro>
     <Section id="rounds" title="Interviews shaped each design round" lead="I demoed the Figma prototype to a growth partnerships manager and a sales team lead. The outline marks what is new.">
       <ol className="zevian-rounds">{rounds.map(({ name, src, ratio, mark, title, alt, heard, changed }) => <li key={name}>
@@ -48,10 +48,10 @@ export default function ZevianInvestigate() {
       </li>)}</ol>
     </Section>
     <Section id="flow" title="The manager starts at the finding" lead="Zevian does the comparison first.">
-      <Diagram name="investigate-user-flow" note="Mapped from the finished prototype. Connected tools are designed only." alt="Investigate user flow. Zevian compares weekly numbers and outreach with past weeks. With enough history it creates a finding. The manager opens it and checks the evidence. A clear cause is marked reviewed and the decision is saved. An irrelevant finding is dismissed. An unclear cause needs context from the manager or the employee, then the manager checks again."/>
+      <Diagram name="investigate-user-flow" note="Mapped from the finished prototype. Connected tools are designed only." alt="Version 2 user flow. Zevian compares weekly numbers and outreach with past weeks. With enough history it creates a finding. The manager opens it and checks the evidence. A clear cause is marked reviewed and the decision is saved. An irrelevant finding is dismissed. An unclear cause needs context from the manager or the employee, then the manager checks again."/>
     </Section>
     <Section id="structure" title="Each level answers one question" lead="The manager never leaves the page.">
-      <Diagram name="investigate-structure" alt="Investigate structure. The weekly review has three levels. Findings list: what changed, next step, last update. Finding: numbers, evidence, possible cause, suggestion. On request: added context, source records, decision."/>
+      <Diagram name="investigate-structure" alt="Version 2 structure. The weekly review has three levels. Findings list: what changed, next step, last update. Finding: numbers, evidence, possible cause, suggestion. On request: added context, source records, decision."/>
     </Section>
     <Section id="finding" title="The finding follows the order managers think in">
       <Annotated src={image('finding')} ratio="1500/1818" alt="A Zevian finding: a plain title, three numbers, a chart, a possible cause with its confidence and one suggestion"

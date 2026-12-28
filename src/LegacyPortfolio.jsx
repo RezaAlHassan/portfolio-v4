@@ -420,7 +420,7 @@ function ZevianCase({ portfolio = 'design' }) {
           <div><dt>Role</dt><dd>Product designer</dd></div>
           <div><dt>Scope</dt><dd>Strategy · UX · UI</dd></div>
           <div><dt>Research</dt><dd>Interviews · Prototype feedback</dd></div>
-          <div><dt>Status</dt><dd>Prototype, stopped<br/>Followed by Zevian Ask</dd></div>
+          <div><dt>Status</dt><dd>Prototype, stopped<br/>Followed by version 3</dd></div>
         </dl>
         <a className="zevian-sidebar-next" href={portfolio === 'product' ? '/product/orderific' : '/orderific'}>Next project <ArrowUpRight/></a>
       </aside>
@@ -432,7 +432,7 @@ function ZevianCase({ portfolio = 'design' }) {
 
       {portfolio === 'product' && <section className="case-section case-wrap product-outcome case-story-section" id="outcome">
         <div className="case-index">Outcome / current stage</div>
-        <div className="case-content"><h2>A new direction, then a stop.</h2><p className="lead narrow">Discovery moved Zevian away from employee scoring toward manager-led investigation. After five interviews showed that managers already had the numbers and needed the cause, I stopped building this version. {modern && 'The next version, Zevian Ask, answers questions from tools the team already uses. '}Zevian has no paying customers.</p></div>
+        <div className="case-content"><h2>A new direction, then a stop.</h2><p className="lead narrow">Discovery moved Zevian away from employee scoring toward manager-led investigation. After five interviews showed that managers already had the numbers and needed the cause, I stopped building this version. {modern && 'Version 3 answers questions from tools the team already uses. '}Zevian has no paying customers.</p></div>
       </section>}
 
       <section className="case-section case-wrap overview case-story-section" id="overview">
@@ -1052,7 +1052,7 @@ function JaygaCase({ portfolio = 'design' }) {
 function AboutMe() {
   const modern = React.useContext(PortfolioDesignContext);
   const experience = [
-    { company: 'Zevian', role: 'Product designer · My product/startup', duration: 'Feb 2026 – Present', summary: 'Designed an AI tool that helps managers understand their team, in three versions, one after the other.', outcome: 'Three managers used the latest version, Zevian Ask, and all three liked it.' },
+    { company: 'Zevian', role: 'Product designer · My product/startup', duration: 'Feb 2026 – Present', summary: 'Designed an AI tool that helps managers understand their team, in three versions, one after the other.', outcome: 'Three managers used version 3 and all three liked it.' },
     { company: 'AutomatedPros · Orderific', role: 'Product designer', duration: 'Jun 2025 – Aug 2026', summary: 'Built a design system across six connected restaurant apps.', outcome: 'Reduced component detachment and cut designer onboarding from 4 weeks to 2.' },
     { company: 'Jayga', role: 'Product lead · Design', duration: 'Nov 2023 – Aug 2025', summary: 'Designed storage, billing and delivery workflows with four engineers and the founder.', outcome: 'Delivered the 2024 storage release in 4 months against a 6-month deadline.' },
     { company: 'Purno', role: 'Product designer · Contract', duration: 'May 2024 – May 2025', summary: 'Designed a retail POS connecting checkout, inventory and reporting.', outcome: 'The design prototype supported $10K seed funding from Orange Corners.' },

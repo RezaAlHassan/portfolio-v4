@@ -88,7 +88,7 @@ export default function ZevianInvestigate() {
       </Choice>
       <Choice skill="Edge cases" title="Managers confirm only unclear matches" problem="Two people can share a name in uploaded data."
         decision="Clear matches are automatic. The manager confirms the rest or skips them." tradeOff="Skipped rows stay out of the findings.">
-        <Frame src={image('match')} ratio="1434/576" alt="Zevian asks which person J Rahman should be linked to, with two possible matches and a skip option"/>
+        <Frame src={image('match')} ratio="2100/842" alt="Zevian asks which person J Rahman should be linked to, with two possible matches and a skip option"/>
       </Choice>
     </Section>
     <Section id="states" title="I wrote rules for the cases a mockup hides" lead="These rules guided the prototype and the backend plan.">

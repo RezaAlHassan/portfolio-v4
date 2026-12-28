@@ -25,8 +25,8 @@ export default function Zevian() {
   }, []);
   return <Page nav={nav}>
     <Intro title="Helping managers understand their team without another dashboard"
-      facts={[['Role', 'Product Designer'], ['Time', 'Feb 2026 to present'], ['Scope', 'Research, design, AI workflow, prototypes'], ['Project', 'Independent project']]}>
-      I designed Zevian one version at a time. I iterated version 1, then designed version 2, and finally version 3.
+      facts={[['Role', 'Product Designer'], ['Time', 'Feb 2026 to present'], ['Scope', 'Research, design, AI workflow, prototypes'], ['Project', 'My product/startup']]}>
+      Zevian is my own project and product. I chose speed over polish. I designed it one version at a time: I iterated version 1, then designed version 2, and finally version 3.
     </Intro>
     <Section id="problem" title="Managers find out too late why results changed"
       lead="CRMs show deals moving. HR tools run reviews twice a year. Managers judged the weeks in between from memory, and employees got vague feedback."/>
@@ -54,7 +54,7 @@ export default function Zevian() {
         <a className="zevian-open" href="https://zevian.co/" target="_blank" rel="noreferrer">zevian.co landing page <span aria-hidden="true">↗</span></a>
       </p>
     </Section>
-    <Section id="reflection" title="Next time I would demo before I polish"><CaseReflection project="zevian"/></Section>
+    <Section id="reflection" title="Next time I would demo sooner"><CaseReflection project="zevian"/></Section>
     <NextProject name="Orderific" href="/orderific"/>
   </Page>;
 }

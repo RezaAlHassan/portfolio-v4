@@ -8,7 +8,7 @@ const cases = {
     metrics: [['5', 'interviews across versions 1 and 2'], ['3', 'versions: Score, Investigate and Ask'], ['3', 'managers used Zevian Ask']],
     decision: 'Stop building the investigation prototype and answer questions from tools the team already uses.',
     alternative: 'Keep developing the investigation prototype.',
-    didntWork: 'I polished version 1 before getting feedback. For version 2, I demoed in Figma first.',
+    didntWork: 'I built too much of version 1 before getting feedback. For version 2, I demoed in Figma first.',
     next: 'The landing page and early access form are live. Teams choose the tools they use, and I build the most requested connections first. Then the product launches.',
   },
   orderific: {

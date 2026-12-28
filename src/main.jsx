@@ -23,7 +23,7 @@ export const pageMetadata = {
   ...legacyMetadata,
   '/crypto-onboarding': ['Crypto.com — Clearer onboarding case study', 'An onboarding redesign informed by a review of 11 platforms and two early guided sessions. Clearer progress, earlier nationality collection and two fewer screens overall.'],
   '/': homeMetadata, '/design': homeMetadata, '/product': homeMetadata,
-  '/zevian': ['Zevian — AI assistant case study', 'Three versions of an AI product for managers, from employee scoring to answers that link to their source.'],
+  '/zevian': ['Zevian — AI assistant case study', 'Three versions of an AI product for managers, designed one after the other, from employee scoring to answers that link to their source.'],
   '/zevian/investigate': ['Zevian Investigate — Craft and design decisions', 'User flow, structure, four design rounds, states and the design system behind a finding that shows managers what changed and why.'],
   '/zevian/ask': ['Zevian Ask — Discovery to product', 'How five interviews and two prototypes became an AI assistant that answers managers’ questions with sources.'],
   '/zevian/score': ['Zevian Score — Vibe coding and technical', 'First assumptions, planned features, data structure, scoring rules and what failed in the first version of Zevian.'],

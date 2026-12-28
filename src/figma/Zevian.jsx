@@ -13,14 +13,14 @@ const nav = [
 ];
 
 const story = [
-  ['Score', 'I assumed AI could score weekly reports.', 'Self reports are biased, and a score hides the real data.'],
-  ['Investigate', 'I replaced the score with findings that show what changed.', 'Managers want the cause and more business context.'],
-  ['Ask', 'I combined both lessons into one question box.', 'Three managers used it and all three liked it.'],
+  ['1. Score', 'I assumed AI could score weekly reports. I demoed it in three interviews, then iterated it.', 'Self reports are biased, and a score hides the real data.'],
+  ['2. Investigate', 'Next, I replaced the score with findings that show what changed. I demoed it in two interviews, then iterated it.', 'Managers want the cause and more business context.'],
+  ['3. Ask', 'Last, I designed one question box from what versions 1 and 2 taught me.', 'Three managers used it and all three liked it.'],
 ];
 
 const results = [
   ['5', 'interviews across Score and Investigate'],
-  ['3', 'versions designed: two working demos and a prototype'],
+  ['3', 'versions, designed one after the other'],
   ['3 of 3', 'managers who used Ask liked it'],
   ['0.3% to 6%', 'outreach reply rate over 400 messages'],
 ];
@@ -34,17 +34,17 @@ export default function Zevian() {
   return <Page nav={nav}>
     <Intro title="Helping managers understand their team without another dashboard"
       facts={[['Role', 'Product Designer'], ['Time', '8 months, across 2026'], ['Scope', 'Research, design, AI workflow, prototypes'], ['Project', 'Independent project']]}>
-      I designed three versions of Zevian. Interviews decided what I cut and what I kept.
+      I designed Zevian one version at a time. I iterated version 1, then designed version 2, and finally version 3.
     </Intro>
     <Section id="problem" title="Managers find out too late why results changed"
       lead="CRMs show deals moving. HR tools run reviews twice a year. Managers judged the weeks in between from memory, and employees got vague feedback."/>
-    <Section id="versions" title="What do you want to see?" lead="Each version has its own page. Start with Investigate for the strongest design work.">
-      <ul className="zevian-choices">{versions.map(({ id, name, label, tag, start, date, text, inside, image, alt }) => <li key={id}>
+    <Section id="versions" title="What do you want to see?" lead="The versions are in the order I designed them. For design craft, start with version 2.">
+      <ul className="zevian-choices">{versions.map(({ id, name, number, label, tag, start, date, text, inside, image, alt }) => <li key={id}>
         <a href={`/zevian/${id}`}>
           <img src={image} alt={alt} width="1600" height="1000"/>
           <span className="zevian-choice-copy">
             <span className="zevian-choice-label">{label}</span>
-            <strong>{name}</strong>
+            <strong>{number}. {name}</strong>
             <span>{text}</span>
             <span className="zevian-choice-list">{inside.map(item => <span key={item}>{item}</span>)}</span>
             <span className="zevian-choice-meta">{[date, tag, start && 'Start here'].filter(Boolean).join(' · ')}</span>

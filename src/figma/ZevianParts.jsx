@@ -4,19 +4,20 @@ import './zevian-updates.css';
 import { ExpandableImage } from '../LegacyPortfolio';
 import { PortfolioHeader, CaseStudyLayout } from '../PortfolioShared';
 
+// In the order they were designed. Each one started after the one before it was demoed and iterated.
 export const versions = [
-  { id: 'investigate', name: 'Investigate', label: 'Craft and design decisions', date: 'Sep to Nov 2026', start: true,
-    text: 'Shows managers what changed, where and why.',
-    inside: ['User flow and information architecture', 'Four design rounds', 'States and edge cases', 'Design system'],
-    image: '/showcase/zevian-investigate.webp', alt: 'Zevian finding that shows where meetings dropped' },
-  { id: 'ask', name: 'Ask', label: 'Discovery to product', tag: 'Vibe coded', date: 'Dec 2026',
-    text: 'Answers questions about a team, with sources.',
-    inside: ['Five interviews and what they changed', 'Features I cut and kept', 'AI behaviour', 'Results so far'],
-    image: '/showcase/zevian-ask-editor-crop.webp', alt: 'Zevian Ask editor with a question box and four suggested questions about a team' },
-  { id: 'score', name: 'Score', label: 'Vibe coding and technical', date: 'Feb to Aug 2026',
+  { id: 'score', number: 1, name: 'Score', label: 'Vibe coding and technical', date: 'Feb to Aug 2026',
     text: 'Scores weekly reports against a manager’s goals.',
     inside: ['First assumptions and planned features', 'Data structure in Supabase', 'Scoring rules', 'What failed'],
     image: '/showcase/zevian-dashboard-after.webp', alt: 'Zevian Score dashboard with one main team score' },
+  { id: 'investigate', number: 2, name: 'Investigate', label: 'Craft and design decisions', date: 'Sep to Nov 2026', start: true,
+    text: 'Shows managers what changed, where and why.',
+    inside: ['User flow and information architecture', 'Four design rounds', 'States and edge cases', 'Design system'],
+    image: '/showcase/zevian-investigate.webp', alt: 'Zevian finding that shows where meetings dropped' },
+  { id: 'ask', number: 3, name: 'Ask', label: 'Discovery to product', tag: 'Vibe coded', date: 'Dec 2026',
+    text: 'Answers questions about a team, with sources.',
+    inside: ['Five interviews and what they changed', 'Features I cut and kept', 'AI behaviour', 'Results so far'],
+    image: '/showcase/zevian-ask-editor-crop.webp', alt: 'Zevian Ask editor with a question box and four suggested questions about a team' },
 ];
 
 // `tone` gives a version its own quiet tint.
@@ -27,7 +28,7 @@ export function Page({ nav, tone, children }) {
 export function VersionNav({ current }) {
   return <nav className="zevian-versions" aria-label="Zevian versions">
     <a href="/zevian">Zevian overview</a>
-    <ul>{versions.map(({ id, name }) => <li key={id}><a href={`/zevian/${id}`} aria-current={id === current ? 'page' : undefined}>{name}</a></li>)}</ul>
+    <ul>{versions.map(({ id, name, number }) => <li key={id}><a href={`/zevian/${id}`} aria-current={id === current ? 'page' : undefined}>{number}. {name}</a></li>)}</ul>
   </nav>;
 }
 
@@ -68,9 +69,8 @@ export function Frame({ src, alt, ratio, mark, caption }) {
 }
 
 // Notes line up with the image. The first value of each note is its height on the image in percent.
-export function Annotated({ src, alt, ratio, title, notes }) {
+export function Annotated({ src, alt, ratio, notes }) {
   return <div className="zevian-annotated">
-    <h3>{title}</h3>
     <Frame src={src} alt={alt} ratio={ratio}/>
     <ol>{notes.map(([top, name, text]) => <li key={name} style={{ '--top': `${top}%` }}><strong>{name}</strong><span>{text}</span></li>)}</ol>
   </div>;
@@ -158,6 +158,6 @@ export function SiteMap({ root, areas, note }) {
 }
 
 export function NextVersion({ id, text }) {
-  const { name } = versions.find(version => version.id === id);
-  return <a className="zevian-next" href={`/zevian/${id}`}><span>{text}</span><strong>{name} <span aria-hidden="true">→</span></strong></a>;
+  const { name, number } = versions.find(version => version.id === id);
+  return <a className="zevian-next" href={`/zevian/${id}`}><span>{text}</span><strong>{number}. {name} <span aria-hidden="true">→</span></strong></a>;
 }

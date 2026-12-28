@@ -47,7 +47,7 @@ export function ProcessMap() {
       </div>
       <Learned learned={learned}/>
     </div>)}
-    <div className="zevian-map-result"><h3>3. Ask</h3><p>Combines what both versions taught me: plain questions, real numbers, linked sources, patterns, connected tools and call records.</p></div>
+    <div className="zevian-map-result"><h3>3. Ask</h3><p>Designed last, from what versions 1 and 2 taught me: plain questions, real numbers, linked sources, patterns, connected tools and call records.</p></div>
   </div>;
 }
 

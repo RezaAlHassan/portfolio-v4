@@ -29,7 +29,7 @@ export default function ZevianScore() {
     <VersionNav current="score"/>
     <Intro title="Score: test if AI could review weekly reports" name="Score" url="https://demo.zevian.co/dashboard"
       facts={[['Focus', 'Vibe coding and technical'], ['Time', 'Feb to Aug 2026'], ['Build', 'Next.js, React, Supabase'], ['Status', 'Working demo, sample data']]}>
-      Managers write the goals. Employees send a weekly report. AI scores the report and quotes the line behind each score.
+      Version 1 came first. Managers write the goals. Employees send a weekly report. AI scores the report and quotes the line behind each score.
     </Intro>
     <Shot src="/showcase/zevian-dashboard-after.webp" alt="Zevian Score dashboard with one main team score, one reporting bar and a team summary" caption="One team score, one reporting bar and a short team summary."/>
     <Section id="start" title="I started with a full HR system and narrowed it" lead="The first plan covered attendance, leave, tasks, calendars, approvals and work policies. A survey named manual data entry and poor reporting as the biggest problems.">
@@ -185,6 +185,6 @@ export default function ZevianScore() {
     <Section id="failed" title="Three interviews showed what to cut" lead="I demoed Score to a head of sales, an outbound agency owner and a startup founder.">
       <RoundMap index={0}/>
     </Section>
-    <NextVersion id="investigate" text="See what replaced the score"/>
+    <NextVersion id="investigate" text="Next, I designed version 2"/>
   </Page>;
 }

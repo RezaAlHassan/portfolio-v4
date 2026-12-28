@@ -5,7 +5,7 @@ import { Decision, Intro, NextVersion, Page, Pair, Section, Shot, SiteMap, Tech,
 const nav = [
   { href: '#discovery', label: 'Discovery' },
   { href: '#features', label: 'Features' },
-  { href: '#first', label: 'First version' },
+  { href: '#first', label: 'First Ask' },
   { href: '#flow', label: 'User flow' },
   { href: '#structure', label: 'Structure' },
   { href: '#decisions', label: 'AI decisions' },
@@ -26,10 +26,10 @@ export default function ZevianAsk() {
     <VersionNav current="ask"/>
     <Intro title="Ask: answer managers’ questions with sources" name="Ask" url="https://zevian-ask.rezahasan1198.workers.dev/#ask"
       facts={[['Focus', 'Discovery to product'], ['Time', 'Dec 2026'], ['Build', 'Vibe coded in React'], ['Status', 'Live demo, sample data']]}>
-      A manager asks about the team in plain language. Ask answers and links to the call, email or meeting behind it.
+      Version 3 came last, after I iterated versions 1 and 2. A manager asks about the team in plain language, and Ask links each answer to its source.
     </Intro>
     <Shot src="/showcase/zevian-ask-editor-crop.webp" alt="Zevian Ask editor with a question box and four suggested questions about a team"/>
-    <Section id="discovery" title="Five interviews turned my assumptions into Ask" lead="I used iterative concept testing: two prototypes, five interviews, one combined product.">
+    <Section id="discovery" title="Five interviews turned my assumptions into Ask" lead="I used iterative concept testing. I designed and iterated version 1, then version 2, and finally designed version 3.">
       <ProcessMap/>
     </Section>
     <Section id="features" title="I cut the AI score because it hid the real data" lead="Each line is a feature. A cross marks where I cut it.">
@@ -115,6 +115,6 @@ export default function ZevianAsk() {
     </Section>
     <Section id="results" title="All three managers who used Ask liked it"
       lead="One said it is really helpful even with a 4 person team. Next, I will build the most requested connections from the early access form, then launch."/>
-    <NextVersion id="score" text="See the first version and how I built it"/>
+    <NextVersion id="score" text="Go back to where it started"/>
   </Page>;
 }

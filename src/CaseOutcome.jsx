@@ -4,12 +4,12 @@ import React from 'react';
 // what didn't work and what's next near the end (CaseReflection).
 const cases = {
   zevian: {
-    outcome: 'Sunset after 10+ discovery conversations showed that performance changes depend on factors the system could not see. No paying customers.',
-    metrics: [['10+', 'discovery conversations'], ['2', 'prototypes: React v1 and the later investigation prototype'], ['3', 'requirements: fit existing tools instead of adding a dashboard, reduce cognitive load, include business context']],
-    decision: 'Stopped building. Performance causes sat outside the system’s data, so a second build would have answered the wrong question.',
+    outcome: 'Zevian Ask is a live demo on sample data. Three managers used it and all three liked it. There are no paying customers.',
+    metrics: [['5', 'interviews across versions 1 and 2'], ['3', 'versions: Score, Investigate and Ask'], ['3', 'managers used Zevian Ask']],
+    decision: 'Stop building the investigation prototype and answer questions from tools the team already uses.',
     alternative: 'Keep developing the investigation prototype.',
-    didntWork: 'I spent considerable time polishing the v1 prototype without a customer request or feedback. I demoed the investigation workflow in Figma first and only built it as a prototype later.',
-    next: 'Two leads asked for integration with their existing tools. One said business context is needed to explain performance changes. Both shape my next project.',
+    didntWork: 'I polished version 1 before getting feedback. For version 2, I demoed in Figma first.',
+    next: 'The landing page and early access form are live. Teams choose the tools they use, and I build the most requested connections first. Then the product launches.',
   },
   orderific: {
     outcome: 'A design system across six connected restaurant apps, with fewer detached components.',

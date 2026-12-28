@@ -1,365 +1,60 @@
-// Figma HTGPw4wOrTMg6yLfIgRfnL, node 9:178. Artwork coordinates stay within ResponsiveArtifact.
-import React from 'react';
-import './zevian-updates.css';
-import CaseOutcome, { CaseReflection } from '../CaseOutcome';
-import EvidenceSlider from '../EvidenceSlider';
-import { ExpandableImage } from '../LegacyPortfolio';
-import { ResponsiveArtifact, PortfolioHeader, Showcase, NextProject, CaseStudyLayout } from '../PortfolioShared';
-const assetPathPrefix = "/figma";
-const imgFrame41 = "/corrected/zevian-finding.png";
-const imgZevianColors1 = `${assetPathPrefix}/9832f.png`;
-const imgLine1 = `${assetPathPrefix}/0cfcc.svg`;
-const imgArrow1 = `${assetPathPrefix}/d1302.svg`;
-const imgArrow2 = `${assetPathPrefix}/c9d9b.svg`;
-const imgLine2 = `${assetPathPrefix}/8b9c4.svg`;
-const imgLine3 = `${assetPathPrefix}/6456d.svg`;
-const imgLine4 = `${assetPathPrefix}/4e940.svg`;
-const imgLine5 = `${assetPathPrefix}/7aeaa.svg`;
+// Overview: the short story and a choice of three version pages.
+import React, { useEffect } from 'react';
+import { CaseReflection } from '../CaseOutcome';
+import { NextProject } from '../PortfolioShared';
+import { Intro, Page, Section, versions } from './ZevianParts';
 
-function ZevianLinks() {
-  return <nav className="zevian-earlier-links" aria-label="Zevian prototype and case study links">
-    <p>Links</p>
-    <div>
-      <a href="https://zevian-v3.netlify.app/" target="_blank" rel="noreferrer">Investigation prototype <span aria-hidden="true">↗</span></a>
-      <a href="https://demo.zevian.co/dashboard" target="_blank" rel="noreferrer">React v1 prototype <span aria-hidden="true">↗</span></a>
-      <a href="https://rezaalhasan.netlify.app/zevian" target="_blank" rel="noreferrer">Previous case study <span aria-hidden="true">↗</span></a>
-    </div>
-  </nav>;
+const nav = [
+  { href: '#problem', label: 'Problem' },
+  { href: '#versions', label: 'Choose a version' },
+  { href: '#results', label: 'Results' },
+  { href: '#reflection', label: 'Reflection' },
+];
+
+const results = [
+  ['5', 'interviews across Score and Investigate'],
+  ['3 of 3', 'managers who used Ask liked it'],
+  ['0.3% to 6%', 'reply rate, as I refined the outreach message'],
+];
+
+export default function Zevian() {
+  // Earlier links used #score, #investigate and #ask on this page.
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (versions.some(version => version.id === id)) window.location.replace(`/zevian/${id}`);
+  }, []);
+  return <Page nav={nav}>
+    <Intro title="Helping managers understand their team without another dashboard"
+      facts={[['Role', 'Product Designer'], ['Time', '11 months, Feb to Dec 2026'], ['Scope', 'Research, design, AI workflow, prototypes'], ['Project', 'Independent project']]}>
+      I designed Zevian one version at a time. I iterated version 1, then designed version 2, and finally version 3.
+    </Intro>
+    <Section id="problem" title="Managers find out too late why results changed"
+      lead="CRMs show deals moving. HR tools run reviews twice a year. Managers judged the weeks in between from memory, and employees got vague feedback."/>
+    <Section id="versions" title="What do you want to see?">
+      <ul className="zevian-choices">{versions.map(({ id, name, number, label, tag, start, date, text, learned, demo, url, image, wide, alt }) => <li key={id}>
+        <picture className="zevian-choice-cover">
+          {wide && <source media="(min-width:901px)" srcSet={wide}/>}
+          <img src={image} alt={alt}/>
+        </picture>
+        <div className="zevian-choice-copy">
+          <h3>{number}. {name}</h3>
+          <p>{text} {learned}</p>
+          <p className="zevian-choice-label">{[label, date, tag, start && 'Start here'].filter(Boolean).join(' · ')}</p>
+          <p className="zevian-links">
+            <a className="zevian-open zevian-choice-page" href={`/zevian/${id}`}>See {name} <span aria-hidden="true">→</span></a>
+            <a className="zevian-open" href={url} target="_blank" rel="noreferrer">{demo} <span aria-hidden="true">↗</span></a>
+          </p>
+        </div>
+      </li>)}</ul>
+    </Section>
+    <Section id="results" title="What the work led to">
+      <dl className="zevian-results">{results.map(([value, text]) => <div key={text}><dt>{value}</dt><dd>{text}</dd></div>)}</dl>
+      <p className="zevian-note">All demos use sample data. Zevian has no paying customers.</p>
+      <p className="zevian-links">
+        <a className="zevian-open" href="https://zevian.co/" target="_blank" rel="noreferrer">zevian.co landing page <span aria-hidden="true">↗</span></a>
+      </p>
+    </Section>
+    <Section id="reflection" title="Next time I would demo before I polish"><CaseReflection project="zevian"/></Section>
+    <NextProject name="Orderific" href="/orderific"/>
+  </Page>;
 }
-
-function EarlierDecisions() {
-  return <section className="zevian-decisions" aria-labelledby="earlier-decisions-title">
-    <header>
-      <p className="zevian-stage-label">Earlier version · Evaluation and patterns</p>
-      <h2 id="earlier-decisions-title" tabIndex={-1}>Earlier prototype: employee scoring</h2>
-      <p>These screens show the React v1 scoring prototype before I changed direction.</p>
-    </header>
-    <EvidenceSlider label="Earlier Zevian prototype" slideLabels={['KPI setup', 'Report', 'Dashboard', 'Ask AI']}>
-      <figure>
-        <ExpandableImage src="/showcase/zevian-kpi.webp" alt="Earlier Zevian KPI setup: one long form on the left, followed by a two-step flow with presets and an AI builder" />
-        <figcaption>
-          <strong>Ask for one decision at a time</strong>
-          <span>Managers had to define a goal and its scoring rules in one form. I split setup into two steps and added presets, so they could start with the goal instead of a blank form.</span>
-          <small>The trade-off: one more step, with less to decide on each screen.</small>
-        </figcaption>
-      </figure>
-      <figure>
-        <ExpandableImage src="/zevian/archived/report-detail.png" alt="Earlier Zevian report detail with an employee score, numeric criteria, report evidence and coaching notes" />
-        <figcaption>
-          <strong>Review the evidence behind a score</strong>
-          <span>The report brought targets, written evidence and coaching notes together, so the manager could review what the score was based on.</span>
-          <small>This screen belongs to the earlier evaluation product.</small>
-        </figcaption>
-      </figure>
-      <figure>
-        <ExpandableImage src="/zevian/archived/manager-dashboard.png" alt="Earlier Zevian dashboard with one main team score, a reporting status bar and detailed employee numbers below" />
-        <figcaption>
-          <strong>Give the dashboard a clear starting point</strong>
-          <span>The earlier layout repeated status and metrics across several cards. I gave the team score the most weight and brought reporting status into one bar. Detail moved below the summary or a click away.</span>
-          <small>This improved the hierarchy, but it did not answer why performance changed. That became the focus of the investigation design.</small>
-        </figcaption>
-      </figure>
-      <figure>
-        <ExpandableImage src="/zevian/archived/ask-ai.png" alt="Earlier Zevian Ask AI screen showing selected people and dates, an answer and linked source reports" />
-        <figcaption>
-          <strong>Keep AI answers connected to their sources</strong>
-          <span>The manager chose the people and dates before asking a question. The answer linked back to the reports it used, so the manager could check the source material.</span>
-          <small>The investigation design takes this further with evidence, missing context and a manager decision.</small>
-        </figcaption>
-      </figure>
-    </EvidenceSlider>
-    <details className="zevian-ai-method">
-      <summary>How the AI answers worked</summary>
-      <div className="zevian-ai-method-body">
-        <p>In the earlier scoring product, I designed the retrieval-augmented generation (RAG) assistant around a selected set of reports, people and dates. Answers linked to source reports, and the assistant was set up to decline questions outside the retrieved evidence.</p>
-        <h4>Choose where AI judgment belongs</h4>
-        <p>Numeric criteria used targets and deterministic checks. Judgment criteria used weighted rules and report quotes to support the score. This kept numeric checks separate from AI interpretation.</p>
-        <h4>Keep a human review path</h4>
-        <p>Managers could override a score with a reason while preserving the original score. Employees could see the criteria and score a draft before submitting it.</p>
-      </div>
-    </details>
-  </section>;
-}
-
-export default function Zevian(){return <div className="new-portfolio"><PortfolioHeader/><CaseStudyLayout items={[{ href: '#zevian-research', label: 'Research' },{ href: '#zevian-direction', label: 'Direction' },{ href: '#zevian-evidence', label: 'Evidence' },{ href: '#zevian-context', label: 'Iterations' },{ href: '#earlier-decisions-title', label: 'Earlier work' },{ href: '#zevian-foundations', label: 'Foundations' }]}><main className="figma-case"><div data-node-id="9:179" className="fd-1">
-        <div data-node-id="9:180" className="fd-2">
-          <h1 data-node-id="9:181" className="fd-3">
-            Helping sales managers understand performance changes
-          </h1>
-          <p data-node-id="9:182" className="fd-4 case-lead">
-            I moved the product from AI scoring toward evidence-led investigation, then stopped building when discovery showed the causes sat outside the system's data.
-          </p>
-        </div>
-        <div data-node-id="12:270" data-flow="row" className="fd-5">
-          <div data-node-id="12:257" className="fd-6">
-            <p data-node-id="12:254" className="fd-7">
-              My role
-            </p>
-            <p data-node-id="12:255" className="fd-8">
-              Product Designer
-            </p>
-          </div>
-          <div data-node-id="12:266" className="fd-9">
-            <p data-node-id="12:267" className="fd-10">
-              Ownership
-            </p>
-            <p data-node-id="12:268" className="fd-11">
-              Discovery, design, React v1 build
-            </p>
-          </div>
-          <div data-node-id="12:277" className="fd-12">
-            <p data-node-id="12:278" className="fd-13">
-              Project
-            </p>
-            <p data-node-id="12:279" className="fd-14">
-              Independent project · 2026
-            </p>
-          </div>
-          <ZevianLinks/>
-        </div>
-                <Showcase src="/showcase/zevian-final.webp" alt="Zevian finding: replies held at 200 while meetings fell from 40 to 24" caption="Final design: the finding shows where conversion broke before suggesting what to check."/>
-        <CaseOutcome project="zevian"/>
-        <div data-node-id="12:295" data-flow="row" className="fd-21">
-          <div data-node-id="12:290" className="fd-22">
-            <h2 data-node-id="12:287" className="fd-23 case-context-heading">
-              Problem
-            </h2>
-            <p data-node-id="12:289" className="fd-24 case-copy">
-              A performance change needs explanation. A score alone does not provide the context needed to act.
-            </p>
-          </div>
-          <div data-node-id="12:300" className="fd-25">
-            <h2 data-node-id="12:301" className="fd-26 case-context-heading">My responsibility</h2>
-            <p data-node-id="12:302" className="fd-27 case-copy">
-              Challenged the scoring model, set a new direction, and designed a workflow from finding to human decision.
-            </p>
-          </div>
-        </div>
-        <hr className="portfolio-divider" />
-        <div className="orderific-section-heading">
-          <h2 id="zevian-research" tabIndex={-1}>What managers told me</h2>
-          <p>I spoke with 10+ SDR leads, sales managers and founders. Four patterns came back, and each one changed the design.</p>
-        </div>
-        <Showcase src="/showcase/zevian-interviews.webp" alt="Interview synthesis board with four themes: self reports are not trusted, a score hides the numbers, compare reps to themselves, find the cause"/>
-        <hr className="portfolio-divider" />
-        <div data-node-id="12:307" className="fd-28">
-          <h2 id="zevian-direction" tabIndex={-1} data-node-id="12:304" className="fd-29">
-            Product direction
-          </h2>
-          <p data-node-id="12:306" className="fd-30 case-lead">
-            Manager feedback exposed two gaps: dashboard numbers lacked context, and AI scores were hard to trust. I removed the dashboard from the current workflow and brought findings, source evidence and manager context together.
-          </p>
-        </div>
-        <div data-node-id="12:314" className="fd-31">
-          <h2 data-node-id="12:315" className="fd-32">
-            Assumption I changed
-          </h2>
-          <p data-node-id="12:316" className="fd-33 case-copy">
-            The early idea used employee reports and KPIs to produce AI scores. The new direction gives managers findings, evidence, and room to add context.
-          </p>
-        </div>
-        <div data-node-id="19:8" data-flow="row" className="fd-34">
-          <div data-node-id="17:463" data-flow="row" className="fd-35">
-            <div data-node-id="17:462" className="fd-36">
-              <div data-node-id="12:359" className="fd-37">
-                <p data-node-id="12:357" className="fd-38">
-                  Early assumption
-                </p>
-                <ResponsiveArtifact width={599} height={48}><div data-node-id="12:341" className="fd-39">
-                  <div data-node-id="12:324" className="fd-40">
-                    <p data-node-id="12:325" className="fd-41">
-                      Set KPIs
-                    </p>
-                  </div>
-                  <div data-node-id="12:326" className="fd-42">
-                    <p data-node-id="12:327" className="fd-43">
-                      Set Employee reports
-                    </p>
-                  </div>
-                  <div data-node-id="12:329" className="fd-44">
-                    <p data-node-id="12:330" className="fd-45">
-                      AI Scores
-                    </p>
-                  </div>
-                  <div data-node-id="12:332" className="fd-46">
-                    <p data-node-id="12:333" className="fd-47">
-                      Coaching
-                    </p>
-                  </div>
-                  <div data-node-id="12:335" className="fd-48">
-                    <div className="fd-49">
-                      <img alt="" src={imgArrow1} className="fd-50" />
-                    </div>
-                  </div>
-                  <div data-node-id="12:338" className="fd-51">
-                    <div className="fd-52">
-                      <img alt="" src={imgArrow1} className="fd-53" />
-                    </div>
-                  </div>
-                  <div data-node-id="12:336" className="fd-54">
-                    <div className="fd-55">
-                      <img alt="" src={imgArrow1} className="fd-56" />
-                    </div>
-                  </div>
-                </div></ResponsiveArtifact>
-              </div>
-              <p data-node-id="17:464" className="fd-57 case-copy">
-                In discovery conversations, one manager said they did not trust AI scores. Another described investigating why those patterns occurred as the bigger challenge.
-              </p>
-              <div data-node-id="12:360" className="fd-58">
-                <p data-node-id="12:361" className="fd-59">
-                  New direction
-                </p>
-                <ResponsiveArtifact width={640} height={48}><div data-node-id="12:362" className="fd-60">
-                  <div data-node-id="12:363" className="fd-61">
-                    <p data-node-id="12:364" className="fd-62">
-                      Collects data
-                    </p>
-                  </div>
-                  <div data-node-id="12:365" className="fd-63">
-                    <p data-node-id="12:366" className="fd-64">
-                      Add context
-                    </p>
-                  </div>
-                  <div data-node-id="12:367" className="fd-65">
-                    <p data-node-id="12:368" className="fd-66">
-                      Manager decides
-                    </p>
-                  </div>
-                  <div data-node-id="12:371" className="fd-67">
-                    <div className="fd-68">
-                      <img alt="" src={imgArrow2} className="fd-69" />
-                    </div>
-                  </div>
-                  <div data-node-id="12:373" className="fd-70">
-                    <div className="fd-71">
-                      <img alt="" src={imgArrow2} className="fd-72" />
-                    </div>
-                  </div>
-                  <div data-node-id="12:375" className="fd-73">
-                    <p data-node-id="12:376" className="fd-74">
-                      Findings
-                    </p>
-                  </div>
-                  <div data-node-id="12:378" className="fd-75">
-                    <div className="fd-76">
-                      <img alt="" src={imgArrow2} className="fd-77" />
-                    </div>
-                  </div>
-                </div></ResponsiveArtifact>
-              </div>
-              <p data-node-id="12:434" className="fd-78">
-                The system prepares the evidence. The manager judges what it means.
-              </p>
-            </div>
-          </div>
-          <div data-node-id="19:4" className="fd-79 zevian-ai-callout">
-            <h3>AI-assisted research</h3>
-            <p data-node-id="19:6" className="fd-80 case-copy">
-              Tools: Fireflies, Google Drive and ChatGPT for interview synthesis, checked against the transcripts.
-            </p>
-            <details className="zevian-ai-method">
-              <summary>Design changes from feedback</summary>
-              <div className="zevian-ai-method-body">
-                <p>Unclear dashboard numbers led me to remove the dashboard and narrow the current workflow. Investigating patterns was already part of one manager's job and a bigger problem for another. Distrust of AI decisions informed visible evidence, missing context and manager control.</p>
-              </div>
-            </details>
-          </div>
-        </div>
-        <hr className="portfolio-divider" />
-        <div data-node-id="12:437" className="fd-81">
-          <h2 id="zevian-evidence" tabIndex={-1} data-node-id="12:438" className="fd-82">
-            Evidence and control
-          </h2>
-          <p data-node-id="12:439" className="fd-83 case-lead">
-            A finding should help a manager investigate. The interface separates what changed, possible reasons, and the decision.
-          </p>
-        </div>
-        <div data-node-id="17:448" data-flow="row" className="fd-84">
-          <ResponsiveArtifact width={547} height={778.147}><div data-node-id="12:443" className="fd-85">
-            <div className="fd-86">
-              <ExpandableImage src={imgFrame41} className="figma-expand" imageClassName="fd-87" alt="Zevian finding with evidence and uncertainty" />
-            </div>
-          </div></ResponsiveArtifact>
-          <div data-node-id="17:453" className="fd-88">
-            <div data-node-id="17:449" className="fd-89">
-              <h3 data-node-id="17:450" className="fd-90 case-subheading">
-                Evidence
-              </h3>
-              <p data-node-id="17:451" className="fd-91 case-copy">
-                Show the change and supporting signals before suggesting a possible cause.
-              </p>
-            </div>
-            <div data-node-id="17:454" className="fd-92">
-              <h3 data-node-id="17:455" className="fd-93 case-subheading">
-                Uncertainty
-              </h3>
-              <p data-node-id="17:456" className="fd-94 case-copy">
-                Label missing context so a possible reason is not mistaken for an established fact.
-              </p>
-            </div>
-            <div data-node-id="17:458" className="fd-95">
-              <h3 data-node-id="17:459" className="fd-96 case-subheading">{`Human context and judgment `}</h3>
-              <p data-node-id="17:460" className="fd-97 case-copy">
-                Let the manager add context and choose what happens next.
-              </p>
-            </div>
-            <div data-node-id="17:444" className="fd-98">
-              <h3 data-node-id="17:445" className="fd-99 case-subheading">
-                Traceability
-              </h3>
-              <p data-node-id="17:446" className="fd-100 case-copy">
-                Store the action alongside the evidence and context used to make it.
-              </p>
-            </div>
-          </div>
-        </div>
-        <hr className="portfolio-divider" />
-        <div className="orderific-section-heading">
-          <h2 id="zevian-context" tabIndex={-1}>How the finding changed</h2>
-          <p>I redesigned the finding over four rounds. Each round drew a clearer line between what the data shows and what the manager decides.</p>
-        </div>
-        <Showcase tone="blue" caption="Round 1: the change, its signals and a decision in one drawer.">
-          <video className="showcase-video" autoPlay muted loop playsInline preload="metadata" poster="/corrected/zevian-overview.png" aria-label="Round 1 prototype: a manager opens a finding and records a decision"
-            onPlay={event => { if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) event.currentTarget.pause(); }}>
-            <source src="/corrected/zevian-demo-loop.mp4" type="video/mp4"/>
-          </video>
-        </Showcase>
-        <Showcase src="/showcase/zevian-round-2.webp" alt="Round 2: the finding before and after employee and manager context is added" caption="Round 2: employee and manager context sit beside the evidence, and the summary updates when context arrives."/>
-        <Showcase src="/showcase/zevian-round-3.webp" alt="Round 3: a finding with cause, comparison, decision and source records" caption="Round 3: cause, comparison and source records are separate. The screen says when a cause is unconfirmed."/>
-        <Showcase src="/showcase/zevian-setup-flow.webp" alt="Setup flow cut from four manual steps to findings that arrive on their own" caption="Managers would not adopt a tool that needs manual input, so I removed two setup steps from the flow."/>
-        <hr className="portfolio-divider" />
-        <EarlierDecisions/>
-        <hr className="portfolio-divider" />
-        <div data-node-id="27:1081" className="fd-117">
-          <h2 id="zevian-foundations" tabIndex={-1} data-node-id="27:1082" className="fd-118">
-            Design foundations
-          </h2>
-          <p data-node-id="27:1083" className="fd-119 case-lead">
-            I defined tokens and interaction states in Figma, demoed the investigation workflow from Figma, then built it as a prototype.
-          </p>
-        </div>
-        <div data-node-id="27:1092" data-flow="row" className="fd-120 zevian-foundations-row">
-          <div data-node-id="27:1088" className="fd-121 zevian-foundations-evidence">
-            <ExpandableImage src={imgZevianColors1} className="zevian-foundations-image" alt="Zevian primitive and semantic tokens" />
-            <p data-node-id="27:1086" className="fd-124 case-caption">
-              Primitive and semantic tokens
-            </p>
-          </div>
-          <div data-node-id="27:1095" className="fd-125">
-            <p className="fd-127 case-copy">Tools: Figma tokens with ChatGPT; Claude Code and Codex for the React v1 build.</p>
-            <p data-node-id="27:1093" className="fd-128 case-copy">
-              Notion informed the drawer pattern and Attio informed the visual language. I explored a Gmail-style list to make findings easier to scan.
-            </p>
-          </div>
-        </div>
-        <hr className="portfolio-divider" />
-        <div data-node-id="27:1096" className="fd-129">
-          <h2 data-node-id="27:1097" className="fd-130">
-            Reflection
-          </h2>
-        </div>
-        <CaseReflection project="zevian"/>
-        <hr className="portfolio-divider" />
-        <NextProject name="Purno" href="/purno"/>
-      </div></main></CaseStudyLayout></div>;}

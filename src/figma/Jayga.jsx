@@ -984,7 +984,7 @@ export default function Jayga(){return <div className="new-portfolio"><Portfolio
         </div></ResponsiveArtifact>
         <div data-node-id="43:605" className="fd-623">
           <h2 id="jayga-grid-assignment" tabIndex={-1} className="fd-387">Grid assignment</h2>
-          <p className="fd-388 case-lead">Batch assignment did not fit uneven or partly filled spaces. I kept quantity splits on one item card and used individual grid confirmations. The trade-off was more confirmations, with each placement visible before the next.</p>
+          <p className="fd-388 case-lead">The trade-off was more confirmations, with each placement visible before the next.</p>
           <Showcase tone="green" src={imgAssignGrids1} alt="Jayga admin screen for splitting items across warehouse grids, with design callouts"/>
           <p data-node-id="43:603" className="fd-627 case-caption">
             The Assigned tag tracks placed units while the backend occupancy count catches up.
@@ -1091,22 +1091,10 @@ export default function Jayga(){return <div className="new-portfolio"><Portfolio
           <h2 id="jayga-collaboration" tabIndex={-1} data-node-id="32:173" className="fd-677">
             Collaboration
           </h2>
-          <p data-node-id="32:174" className="fd-678 case-lead">{`I owned the roadmap and backlog; the founder set the product vision and made final decisions. I combined lean prioritisation with agile sprints as scope expanded, and interfaces served as the team's shared source of truth.`}</p>
+          <p data-node-id="32:174" className="fd-678 case-lead">{`I owned the roadmap and backlog; the founder set the product vision and made final decisions. I combined lean prioritisation with agile sprints as scope expanded.`}</p>
         </div>
         <div data-node-id="52:833" data-flow="row" className="fd-679">
           <ResponsiveArtifact width={548} height={647}><div data-node-id="52:772" data-name="A4 - 29" className="fd-680">
-            <p data-node-id="52:773" className="fd-681">
-              01 | Management
-            </p>
-            <div data-node-id="52:774" className="fd-682">
-              <p data-node-id="52:775" className="fd-683">
-                Management style
-              </p>
-              <div data-node-id="52:776" className="fd-684">
-                <p className="fd-685">{`Interfaces were used as source of truth and collaboration. `}</p>
-                <p className="fd-686">{`Logic and workflow first, build and iterate `}</p>
-              </div>
-            </div>
             <div data-node-id="52:777" className="fd-687">
               <p data-node-id="52:778" className="fd-688">
                 Develop
@@ -1250,5 +1238,5 @@ export default function Jayga(){return <div className="new-portfolio"><Portfolio
         <hr className="portfolio-divider" />
         <CaseReflection project="jayga"/>
         <hr className="portfolio-divider" />
-        <NextProject name="Orderific" href="/orderific"/>
+        <NextProject name="Purno" href="/purno"/>
       </div></main></CaseStudyLayout></div>;}

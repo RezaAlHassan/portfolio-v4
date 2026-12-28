@@ -64,7 +64,7 @@ export default function Purno() {
         <Showcase src="/showcase/purno-ia.webp" alt="Purno information architecture across payment, cart, products, inventory, scanner and customer"/>
         <Showcase src="/showcase/purno-user-flows.webp" alt="Purno user flows for registration and mobile payment"/>
       </details>
-      <div id="purno-product-selection" tabIndex={-1}><Note title="Flatten the category structure">I reduced four nested levels to one visible level, so merchants could browse without moving through each branch.</Note></div>
+      <div id="purno-product-selection" tabIndex={-1}><Note title="Flatten the category structure">Merchants can browse every category at once.</Note></div>
       <Image file="ab917.png" alt="Purno category structure before and after the redesign" width={1046} height={695.59}/>
       <div className="purno-notes">
         <Note title="Find products during checkout">Merchants need to find an item while serving a customer. I kept search and category filters in the product view.</Note>
@@ -101,11 +101,11 @@ export default function Purno() {
       <PurnoQuantityExample/>
       <details className="case-source-artifact">
         <summary>View original quantity exploration</summary>
-        <Image file="75dde.png" alt="Original Purno quantity exploration, including the inconsistent kg label on the packaged-item screen" width={875} height={600.687} caption="The original exploration used kg on the packaged-item control. The example above corrects that unit label without changing this supplied screen."/>
+        <Image file="75dde.png" alt="Original Purno quantity exploration, including the inconsistent kg label on the packaged-item screen" width={875} height={600.687} caption="The original exploration used kg on the packaged-item control."/>
       </details>
       <hr className="portfolio-divider"/>
 
-      <Heading id="purno-owner" title="Owner app">The owner experience brings together sales, top products and payment records, with detail available when a transaction needs checking.</Heading>
+      <Heading id="purno-owner" title="Owner app">Owners can open any transaction that needs checking.</Heading>
       <div className="purno-pair purno-owner-run">
         <Image file="299a1.png" alt="Purno owner daily sales and top products" width={375} height={902} crop="purno-daily-crop" framed/>
         <Image file="afd7b.png" alt="Purno owner transaction details and payment records" width={346.353} height={902.432} framed/>
@@ -115,7 +115,7 @@ export default function Purno() {
 
       <CaseReflection project="purno"/>
       <hr className="portfolio-divider"/>
-      <NextProject name="Jayga" href="/jayga"/>
+      <NextProject name="Zevian" href="/zevian"/>
     </main>
     </CaseStudyLayout>
   </div>;

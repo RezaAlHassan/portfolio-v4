@@ -182,10 +182,10 @@ function SelectedProjects({ portfolio = 'design' }) {
     reducedMotion.addEventListener('change', update);
     return () => reducedMotion.removeEventListener('change', update);
   }, []);
-  const designSelected = [{ title: 'Zevian', year: '2026 / Now', description: 'AI investigation for sales managers.', metric: '10+ discovery conversations · React prototype', tags: ['Independent project', 'AI workflow', 'Human-in-the-loop'], url: '/zevian', image: '/zevian/cover-sharp.svg', alt: 'Zevian findings, evidence, context and manager decision' }, ...projects.map(project => ({ ...project, image: project.visual === 'rtl' ? '/orderific/cover-comparison.svg' : project.visual === 'pos' ? '/purno/cover.webp' : '/jayga/warehouse-visit.jpg', alt: project.visual === 'rtl' ? 'Orderific delivery zone screen in English LTR and Arabic RTL' : project.visual === 'pos' ? 'Purno payment cover showing the total and split amount' : 'Checking stock in a Jayga warehouse aisle' }))];
+  const designSelected = [{ title: 'Zevian', year: '2026 / Now', description: 'AI investigation for sales managers.', metric: '5 interviews · React prototype', tags: ['Independent project', 'AI workflow', 'Human-in-the-loop'], url: '/zevian', image: '/zevian/cover-sharp.svg', alt: 'Zevian findings, evidence, context and manager decision' }, ...projects.map(project => ({ ...project, image: project.visual === 'rtl' ? '/orderific/cover-comparison.svg' : project.visual === 'pos' ? '/purno/cover.webp' : '/jayga/warehouse-visit.jpg', alt: project.visual === 'rtl' ? 'Orderific delivery zone screen in English LTR and Arabic RTL' : project.visual === 'pos' ? 'Purno payment cover showing the total and split amount' : 'Checking stock in a Jayga warehouse aisle' }))];
   const selected = portfolio === 'product' ? [
     { title: 'Jayga', year: 'Nov 2023–Aug 2025 · Product lead', metric: '~3× revenue/m² potential · 8-person team led', description: 'Turned warehouse operations into grid, billing and delivery workflows.', tags: ['Product rules', 'Service flows', 'Operational tools'], url: '/product/jayga', image: '/jayga/warehouse-visit.jpg', alt: 'Checking stock in a Jayga warehouse aisle' },
-    { title: 'Zevian', year: '2026 · Independent project', metric: '10+ discovery conversations · 2 prototypes', description: 'Shifted AI performance insights to manager-led investigation.', tags: ['Discovery', 'AI workflow', 'Interaction design'], url: '/product/zevian', image: '/zevian/cover-sharp.svg', alt: 'Zevian findings, evidence, context and manager decision' },
+    { title: 'Zevian', year: '2026 · Independent project', metric: '5 interviews · 2 prototypes', description: 'Shifted AI performance insights to manager-led investigation.', tags: ['Discovery', 'AI workflow', 'Interaction design'], url: '/product/zevian', image: '/zevian/cover-sharp.svg', alt: 'Zevian findings, evidence, context and manager decision' },
     { title: 'Orderific', year: '2025–26 · Product designer', metric: 'Designer onboarding cut from 4 to 2 weeks', description: 'Scaled design systems for six connected restaurant apps.', tags: ['Design systems', 'RTL design', 'Technical delivery'], url: '/product/orderific', visual: 'rtl', image: '/orderific/cover-comparison.svg', alt: 'Orderific interface components in English LTR and Arabic RTL' },
     { title: 'Purno', year: '2024 · Product designer', metric: '$10K seed · desktop, tablet and mobile', description: 'Designed POS workflows across sales, inventory and operations.', tags: ['POS flows', 'Interface design', 'Payments'], url: '/product/purno', image: '/purno/cover.webp', alt: 'Purno payment cover showing the total and split amount' },
   ] : designSelected;
@@ -420,7 +420,7 @@ function ZevianCase({ portfolio = 'design' }) {
           <div><dt>Role</dt><dd>Product designer</dd></div>
           <div><dt>Scope</dt><dd>Strategy · UX · UI</dd></div>
           <div><dt>Research</dt><dd>Interviews · Prototype feedback</dd></div>
-          <div><dt>Current stage</dt><dd>React prototype<br/>Ongoing validation</dd></div>
+          <div><dt>Status</dt><dd>Prototype, stopped<br/>Followed by Zevian Ask</dd></div>
         </dl>
         <a className="zevian-sidebar-next" href={portfolio === 'product' ? '/product/orderific' : '/orderific'}>Next project <ArrowUpRight/></a>
       </aside>
@@ -432,14 +432,14 @@ function ZevianCase({ portfolio = 'design' }) {
 
       {portfolio === 'product' && <section className="case-section case-wrap product-outcome case-story-section" id="outcome">
         <div className="case-index">Outcome / current stage</div>
-        <div className="case-content"><h2>A new direction, then a stop.</h2><p className="lead narrow">Discovery moved Zevian away from employee scoring toward manager-led investigation. After 10+ conversations showed that performance causes sat outside the system’s data, I stopped building. Zevian has no paying customers.</p></div>
+        <div className="case-content"><h2>A new direction, then a stop.</h2><p className="lead narrow">Discovery moved Zevian away from employee scoring toward manager-led investigation. After five interviews showed that managers already had the numbers and needed the cause, I stopped building this version. {modern && 'The next version, Zevian Ask, answers questions from tools the team already uses. '}Zevian has no paying customers.</p></div>
       </section>}
 
       <section className="case-section case-wrap overview case-story-section" id="overview">
-        <div className="case-index">01 / Current product</div>
+        <div className="case-index">01 / Investigation prototype</div>
         <div className="case-content">
           <h2>From a change to a manager’s decision.</h2>
-          <p className="lead narrow">The system prepares the evidence. Managers review uncertain matches, add context and decide what needs action. Current development connects CRM and outreach platforms to find sales-pipeline issues.</p>
+          <p className="lead narrow">The system prepares the evidence. Managers review uncertain matches, add context and decide what needs action.</p>
           <div className="zevian-flowchart" aria-label="Zevian workflow from data upload to a saved manager decision">
             <div className="workflow-lane"><span className="workflow-lane-label">Start with existing data</span><div className="flow-node"><strong>Add data</strong><p>CSV, XLSX, CRM or dialer export.</p></div></div>
             <div className="workflow-lane automatic-lane"><span className="workflow-lane-label">System prepares</span><ol className="system-flow-nodes">
@@ -464,16 +464,16 @@ function ZevianCase({ portfolio = 'design' }) {
         <div className="case-index">02 / Discovery changes</div>
         <div className="case-content">
           <h2>Discovery changed what the product needed to explain.</h2>
-          <p className="zevian-method-summary">I combined 10+ discovery conversations and prototype feedback with AI-assisted transcript synthesis. Feedback shifted the product toward focused investigation, visible evidence and manager control.</p>
+          <p className="zevian-method-summary">I combined five interviews, three about version 1 and two about version 2, and prototype feedback with AI-assisted transcript synthesis. Feedback shifted the product toward focused investigation, visible evidence and manager control.</p>
           <details className="zevian-method"><summary>Research method and feedback-to-design changes</summary><div className="zevian-method-body zevian-method-body--research">
           <h4>Interviews, prototype feedback and synthesis.</h4>
           <p>Discovery ran from May to September alongside building and GTM, with about 1–2 weeks spent on interviews, prototype feedback and synthesis.</p>
           <h4>Transcript and AI workflow.</h4>
           <p>I used Fireflies to create interview transcripts, uploaded them to Google Drive and kept them organised in a dedicated folder. I connected the folder to ChatGPT for research synthesis.</p>
           <div className="pivot-list">
-            <article><h3>Replace the dashboard with a focused review.</h3><p>One manager struggled to understand what the dashboard numbers meant. I removed the dashboard from the current prototype and narrowed the workflow to reviewing a finding, its evidence and context.</p></article>
-            <article><h3>Support investigation, not just pattern detection.</h3><p>One manager said investigating patterns was already part of their job; another described investigation as the bigger problem. I shifted from employee scoring to helping managers understand a change through recent baselines and supporting signals.</p></article>
-            <article><h3>Keep the decision with the manager.</h3><p>One manager said they did not trust AI decisions. I kept evidence, confidence and possible reasons visible, with the manager making the final call.</p></article>
+            <article><h3>Replace the dashboard with a focused review.</h3><p>One sales lead already had the dashboard numbers in their CRM. I removed the dashboard from the current prototype and narrowed the workflow to reviewing a finding, its evidence and context.</p></article>
+            <article><h3>Support investigation, not just pattern detection.</h3><p>One manager said the first signal is a change from a rep’s normal pattern. A sales lead said finding the root cause is the hard part. I shifted from employee scoring to helping managers understand a change through recent baselines and supporting signals.</p></article>
+            <article><h3>Keep the decision with the manager.</h3><p>A head of sales called scores built on self reports biased. I kept evidence, confidence and possible reasons visible, with the manager making the final call.</p></article>
             <article><h3>Look beyond employee input.</h3><p>Lead quality, campaigns, process changes and data issues can also affect results. Zevian keeps possible reasons open for review.</p></article>
             <article><h3>Automate clear matches.</h3><p>Zevian handles clear data matches and categorisation. Managers review uncertain cases and make the final decision.</p></article>
           </div>
@@ -483,9 +483,9 @@ function ZevianCase({ portfolio = 'design' }) {
       </section>
 
       <section className="case-section case-wrap product-story case-story-section">
-        <div className="case-index">03 / Current experience</div>
+        <div className="case-index">03 / Prototype screens</div>
         <div className="case-content">
-          <h2>Current: investigation and diagnosis</h2>
+          <h2>Investigation and diagnosis</h2>
           <div className="zevian-image-sequence">
             <ZevianEvidence src="/Pick-Zevian.png" alt="Zevian asks who J Rahman should be linked to, with Joy Rahman selected, Jamal Rahman, a new employee option and a skip action" caption="Review an uncertain match."/>
             <ZevianEvidence src="/Findings-closeup.png" alt="Selected Zevian finding beside the investigation drawer with meetings booked down 22 percent, supporting signals, low confidence and missing context" caption="Open a finding and review its evidence."/>
@@ -504,10 +504,10 @@ function ZevianCase({ portfolio = 'design' }) {
           <h2>From evaluation to investigation.</h2>
           <ComparisonGrid className="model-evolution model-evolution--two">
             <article><span>Earlier prototype: employee scoring</span><h3>Evaluate performance and guide coaching.</h3><p>KPIs and employee data &rarr; scores or performance findings &rarr; coaching</p><small>Gap: explain the change and consider causes beyond employee performance.</small></article>
-            <article className="model-current"><span>Current: investigation and diagnosis</span><h3>Prepare the evidence. Review the exceptions.</h3><p>Upload &rarr; auto-match &rarr; finding and possible reasons &rarr; context &rarr; decision &rarr; history</p><small>The system prepares the review; the manager judges the evidence and decides.</small></article>
+            <article className="model-current"><span>Later: investigation and diagnosis</span><h3>Prepare the evidence. Review the exceptions.</h3><p>Upload &rarr; auto-match &rarr; finding and possible reasons &rarr; context &rarr; decision &rarr; history</p><small>The system prepares the review; the manager judges the evidence and decides.</small></article>
           </ComparisonGrid>
           <div className="zevian-archive-intro"><h3>Earlier prototype: employee scoring</h3><p>The first prototype scored employees and detected patterns based on KPIs set by the manager. Discovery shifted the focus to investigating changes and their possible causes.</p></div>
-          <div className="zevian-prototype-actions" aria-label="Earlier prototype links"><a href="https://demo.zevian.co/dashboard" target="_blank" rel="noreferrer">Open earlier prototype <ArrowUpRight/></a><a href="https://rezaalhasan.netlify.app/zevian" target="_blank" rel="noreferrer">Read earlier case study <ArrowUpRight/></a></div>
+          <div className="zevian-prototype-actions" aria-label="Earlier prototype links"><a href="https://demo.zevian.co/dashboard" target="_blank" rel="noreferrer">Open earlier prototype <ArrowUpRight/></a>{modern ? <a href="/zevian">Read all three versions <ArrowUpRight/></a> : <a href="https://rezaalhasan.netlify.app/zevian" target="_blank" rel="noreferrer">Read earlier case study <ArrowUpRight/></a>}</div>
           <PrototypeGallery className="zevian-archive-gallery" label="Earlier prototype: employee scoring" slideLabels={['KPI setup', 'Report', 'Dashboard', 'Ask AI']}>
             <figure><ExpandableImage src="/zevian/archived/kpi-creation.png" alt="Archived Zevian KPI setup, showing a long scoring form beside a later two-step version" caption="KPI setup in the earlier evaluation prototype."/><figcaption><strong>Set scoring rules</strong><span>The manager defined what success meant before reports could be evaluated.</span></figcaption></figure>
             <figure><ExpandableImage src="/zevian/archived/report-detail.png" alt="Archived Zevian report detail with an employee score, numeric criteria, report evidence and coaching notes" caption="Scored report in the earlier evaluation prototype."/><figcaption><strong>Review a scored report</strong><span>The report tied a score to targets, written evidence and coaching notes.</span></figcaption></figure>
@@ -535,7 +535,7 @@ function ZevianCase({ portfolio = 'design' }) {
 
 
           <p className="zevian-method-summary">I set the visual direction in Figma before the AI-assisted build, starting with colour, type, inputs, buttons, links, badges and chips. The system can grow with new workflow needs.</p>
-          <details className="zevian-method"><summary>Current prototype: design method and AI workflow</summary><div className="zevian-method-body">
+          <details className="zevian-method"><summary>Investigation prototype: design method and AI workflow</summary><div className="zevian-method-body">
             <h4>Three-day design sprint.</h4>
 <ComparisonGrid className="build-days">
             <article><span>Day 1</span><h3>Structure</h3><p>Defined the four-step workflow: Add data → Review matches → Review findings → Save decisions.</p></article>
@@ -545,7 +545,6 @@ function ZevianCase({ portfolio = 'design' }) {
             <h4>Start with a design foundation.</h4><p>I designed tokens in a Figma file and a few pages with components to guide the build. This gave the AI concrete references instead of relying on the common SaaS dashboard layouts it often produces with shadcn variants.</p>
             <h4>Use AI to explore, then make the decisions.</h4><p>I used ChatGPT for product critique, reference analysis, token structure and state exploration. I kept product decisions grounded in research and my own judgment.</p>
             <h4>Bring the design into React.</h4><p>I used Claude Code and Codex to build React prototypes from the design direction. I stopped development after discovery showed the causes sat outside the system’s data.</p>
-            <h4>Develop the sales-pipeline workflow.</h4><p>Current work includes CRM and outreach integrations to bring sales-pipeline signals into the investigation workflow. Validation continues as the product develops.</p>
           </div></details>
           <div className="final-learning"><span>Main learning</span><p>The product became the investigation around a change—and the manager's ability to judge it fairly.</p></div>
           <a className="next-project" href={portfolio === 'product' ? '/product/orderific' : '/orderific'}><span>Next case study</span><strong>Orderific <ArrowUpRight/></strong></a>
@@ -1053,7 +1052,7 @@ function JaygaCase({ portfolio = 'design' }) {
 function AboutMe() {
   const modern = React.useContext(PortfolioDesignContext);
   const experience = [
-    { company: 'Zevian', role: 'Product designer · Independent project', duration: 'Feb 2026 – Nov 2026', summary: 'Designed AI tools that help managers investigate sales performance.', outcome: 'Sunset after 10+ discovery conversations showed the causes sat outside the system’s data.' },
+    { company: 'Zevian', role: 'Product designer · Independent project', duration: 'Feb 2026 – Dec 2026', summary: 'Designed an AI tool that helps managers understand their team, in three versions, one after the other.', outcome: 'Three managers used the latest version, Zevian Ask, and all three liked it.' },
     { company: 'AutomatedPros · Orderific', role: 'Product designer', duration: 'Jun 2025 – Aug 2026', summary: 'Built a design system across six connected restaurant apps.', outcome: 'Reduced component detachment and cut designer onboarding from 4 weeks to 2.' },
     { company: 'Jayga', role: 'Product lead · Design', duration: 'Nov 2023 – Aug 2025', summary: 'Designed storage, billing and delivery workflows with four engineers and the founder.', outcome: 'Delivered the 2024 storage release in 4 months against a 6-month deadline.' },
     { company: 'Purno', role: 'Product designer · Contract', duration: 'May 2024 – May 2025', summary: 'Designed a retail POS connecting checkout, inventory and reporting.', outcome: 'The design prototype supported $10K seed funding from Orange Corners.' },

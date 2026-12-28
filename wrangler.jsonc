@@ -5,6 +5,9 @@
   "assets": {
     "directory": "./dist",
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "none"
-  }
+    "not_found_handling": "404-page"
+  },
+  // `wrangler preview` runs on branch builds and stops without this block. The
+  // site has no bindings, so it stays empty.
+  "previews": {}
 }

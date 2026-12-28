@@ -49,7 +49,7 @@
 .new-portfolio .portfolio-project-tooltip[data-domain] span:last-child{opacity:1;transform:translateY(0)}
 .new-portfolio .portfolio-cover{display:block;position:relative;aspect-ratio:4/3;overflow:hidden;background:#e7e7e7;border-radius:12px}
 .new-portfolio .portfolio-cover img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.new-portfolio .portfolio-cover.jayga img{object-position:left top}
+.new-portfolio .portfolio-cover.jayga img{object-position:right top}
 .new-portfolio .showcase-green .showcase-expand{border-radius:6px}
 .new-portfolio .portfolio-cover.orderific img{object-position:left top}
 .new-portfolio .portfolio-cover-interaction:hover .portfolio-cover img,.new-portfolio .portfolio-cover-interaction:focus-within .portfolio-cover img{transform:scale(1.035)}
@@ -229,3 +229,4 @@
 }
 @media(max-width:650px){.new-portfolio .portfolio-gallery-head .portfolio-gallery-fact{width:100%;margin-left:0}.new-portfolio :is(.showcase-pair,.portfolio-gallery-images,.orderific-steps){grid-template-columns:1fr}}
 .new-portfolio .figma-case .fd-623>.showcase{margin-top:24px}
+

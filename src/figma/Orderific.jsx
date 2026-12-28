@@ -51,7 +51,7 @@ export default function Orderific() {
       </div>
       <figure className="case-supporting-evidence">
         <ExpandableImage src="/orderific/component-playground.png" className="case-evidence-image" alt="Standard Input in the component playground, set to phone type with an error helper, beside its property panel"/>
-        <figcaption>One Standard Input, set to phone with an error message. Each option on the right is a property, so a new state no longer needs a detached copy.</figcaption>
+        <figcaption>One Standard Input, set to phone with an error message. Each option on the right is a property.</figcaption>
       </figure>
       <Showcase src="/showcase/orderific-form.webp" alt="Orderific welcome message form using shared text and time inputs" caption="In use: the title and time fields share the same height, corners and label position."/>
       <Showcase src="/showcase/orderific-components.webp" alt="Orderific component cards: LTR and RTL delivery zones, English and Arabic form controls and QR customisation" caption="The same controls across LTR, RTL and QR customisation."/>
@@ -61,7 +61,7 @@ export default function Orderific() {
       <InkInterfaceCarousel slides={interfaces} label="Orderific full interfaces"/>
       <hr className="portfolio-divider"/>
 
-      <Heading id="orderific-direction" title="RTL">To meet the deadline, I built the BMS RTL screens first, using detached components. Navigation and reading order adapt, while maps and other fixed content keep their orientation.</Heading>
+      <Heading id="orderific-direction" title="RTL">Navigation and reading order adapt, while maps and other fixed content keep their orientation.</Heading>
       <Showcase src="/showcase/orderific-ltr.webp" alt="Orderific delivery zones in English, reading left to right" caption="English, left to right"/>
       <Showcase src="/showcase/orderific-rtl.webp" alt="Orderific delivery zones in Arabic, reading right to left" caption="Arabic, right to left"/>
       <hr className="portfolio-divider"/>
@@ -100,7 +100,7 @@ export default function Orderific() {
       <Heading title="Team development">One of the two junior designers I mentored was promoted.</Heading>
       <hr className="portfolio-divider"/>
       <CaseReflection project="orderific"/>
-      <NextProject name="Zevian" href="/zevian"/>
+      <NextProject name="Jayga" href="/jayga"/>
     </main>
     </CaseStudyLayout>
   </div>;

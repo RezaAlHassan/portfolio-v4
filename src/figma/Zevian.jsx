@@ -37,22 +37,18 @@ export default function Zevian() {
           <img src={image} alt={alt}/>
         </picture>
         <div className="zevian-choice-copy">
-          <h3>{number}. {name}</h3>
+          <div className="zevian-choice-head">
+            <h3><a className="zevian-choice-page" href={`/zevian/${id}`}>{number}. {name} <span aria-hidden="true">→</span></a></h3>
+            <a className="zevian-choice-demo" href={url} target="_blank" rel="noreferrer">{demo} <span aria-hidden="true">↗</span></a>
+          </div>
           <p>{text} {learned}</p>
           <p className="zevian-choice-label">{[label, date, tag, start && 'Start here'].filter(Boolean).join(' · ')}</p>
-          <p className="zevian-links">
-            <a className="zevian-open zevian-choice-page" href={`/zevian/${id}`}>See {name} <span aria-hidden="true">→</span></a>
-            <a className="zevian-open" href={url} target="_blank" rel="noreferrer">{demo} <span aria-hidden="true">↗</span></a>
-          </p>
         </div>
       </li>)}</ul>
     </Section>
     <Section id="results" title="What the work led to">
       <dl className="zevian-results">{results.map(([value, text]) => <div key={text}><dt>{value}</dt><dd>{text}</dd></div>)}</dl>
-      <p className="zevian-note">All demos use sample data. Zevian has no paying customers.</p>
-      <p className="zevian-links">
-        <a className="zevian-open" href="https://zevian.co/" target="_blank" rel="noreferrer">zevian.co landing page <span aria-hidden="true">↗</span></a>
-      </p>
+      <p className="zevian-note">All demos use sample data. Zevian has no paying customers. The landing page is at <a href="https://zevian.co/" target="_blank" rel="noreferrer">zevian.co</a>.</p>
     </Section>
     <Section id="reflection" title="Next time I would demo sooner"><CaseReflection project="zevian"/></Section>
     <NextProject name="Orderific" href="/orderific"/>

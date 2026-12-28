@@ -84,10 +84,6 @@ export default function Orderific() {
         </figure>
         <p>The backend team maintained a data model with around 220 tables. I helped resolve mismatches and unclear links between interface fields and business data.</p>
       </div>
-      <figure className="case-supporting-evidence">
-        <ExpandableImage src="/orderific/governance.png" className="case-evidence-image" alt="Orderific documentation showing global, alias and component token layers with naming examples"/>
-        <figcaption>The guide connects shared values to semantic and component tokens, with examples the team can follow.</figcaption>
-      </figure>
       <hr className="portfolio-divider"/>
 
       <Heading title="System deliverables"/>

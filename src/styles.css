@@ -116,6 +116,7 @@ button { font:inherit; }
 .entry-choices a svg { width:24px; transition:transform .3s var(--ease); }
 .entry-choices a:hover svg { transform:translate(4px,-4px); }
 .product-other-proof { display:grid; grid-template-columns:1.3fr 1fr; gap:24px; }
+.product-other-proof:has(>figure:only-child) { grid-template-columns:1fr; }
 .product-other-proof figure,.product-case-figure { margin:0; }
 .product-other-proof .image-expand-trigger { height:330px; overflow:hidden; background:var(--surface); border-radius:12px; }
 .product-other-proof img { width:100%; height:100%; object-fit:contain; }

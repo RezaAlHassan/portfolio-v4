@@ -291,7 +291,7 @@ function ProductOrderificCase() {
           <h2>Properties and names for handoff.</h2>
           <p className="lead narrow">Standard frame names and written rules helped engineers and automated tools identify the right interface across the app suite.</p>
           <ComparisonGrid className="product-decision-list"><article><span>Identification</span><h3>Unique frame names</h3><p>Use one naming pattern so automated tools and people can find the same screen.</p></article><article><span>Components</span><h3>Reusable input states</h3><p>Keep input type, helper text, content and state inside component properties.</p></article><article><span>Governance</span><h3>Rules before handoff</h3><p>Document token layers, component states, RTL behaviour and review checks.</p></article></ComparisonGrid>
-          <EvidenceGrid className="product-other-proof"><figure><ExpandableImage src="/orderific/component-playground.png" alt="Orderific input component playground showing type, state, helper and variable mode properties" caption="The component playground exposes input properties and states used across screens."/><figcaption>Reusable component properties</figcaption></figure><figure><ExpandableImage src="/orderific/governance.png" alt="Orderific documentation page about token structure and naming conventions" caption="Documentation for token layers and naming rules."/><figcaption>Documentation and naming rules</figcaption></figure></EvidenceGrid>
+          <EvidenceGrid className="product-other-proof"><figure><ExpandableImage src="/orderific/component-playground.png" alt="Orderific input component playground showing type, state, helper and variable mode properties" caption="The component playground exposes input properties and states used across screens."/><figcaption>Reusable component properties</figcaption></figure></EvidenceGrid>
         </div>
       </section>
 
@@ -732,7 +732,6 @@ function OrderificCase() {
           <h2>Names and checks for design, QA and engineering.</h2>
           <div className="governance-grid case-story-stack">
             <div><p className="lead">I hired and mentored two junior designers, trained QA, and documented naming and handoff rules so files were ready for engineers and automated development.</p><ul><li>Standard names for files, frames and components</li><li>Three levels of design tokens</li><li>One clear source for every component</li><li>Checks for states, content, RTL and dark mode</li></ul></div>
-            <OrderificImage src="/orderific/governance.png" alt="A page from the Orderific design rules document" caption="Guide page with component and handoff checks."/>
           </div>
         </div>
       </section>

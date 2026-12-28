@@ -1,101 +1,76 @@
-// Summary, shipped products and a stage picker first; shared evidence after. Stage content lives in ZevianStages.jsx.
-import React from 'react';
-import './zevian-updates.css';
+// Overview: the short story and a choice of three version pages.
+import React, { useEffect } from 'react';
 import { CaseReflection } from '../CaseOutcome';
-import ZevianStages from './ZevianStages';
-import { FeatureLines, ProcessMap } from './ZevianMaps';
-import { ExpandableImage } from '../LegacyPortfolio';
-import { PortfolioHeader, Showcase, NextProject, CaseStudyLayout } from '../PortfolioShared';
+import { NextProject } from '../PortfolioShared';
+import { Intro, Page, Section, versions } from './ZevianParts';
 
-const askUrl = 'https://zevian-ask.rezahasan1198.workers.dev/#ask';
-const shipped = [
-  { name: 'zevian.co', text: 'Landing page with early access.', href: 'https://zevian.co/', image: '/showcase/zevian-landing.webp', alt: 'Zevian landing page with a question box for a sample company' },
-  { name: 'Investigate', text: 'Shows where results dropped.', href: 'https://zevian-v3.netlify.app/', image: '/showcase/zevian-investigate.webp', alt: 'Zevian finding that shows where meetings dropped' },
-  { name: 'Score', text: 'Scores weekly reports.', href: 'https://demo.zevian.co/dashboard', image: '/showcase/zevian-dashboard-after.webp', alt: 'Zevian Score dashboard with one main team score' },
-];
-
-const system = [
-  ['Tokens', '39 base colours feed 66 named roles, such as confidence and evidence.'],
-  ['Components', 'Buttons cover four states. Badges use five tones.'],
-  ['Three day sprint', 'Structure, then components and tokens, then edge cases.'],
-];
-
-const sections = [
-  { href: '#shipped', label: 'Live products' },
-  { href: '#process', label: 'Process' },
-  { href: '#stages', label: 'Product stages' },
-  { href: '#priorities', label: 'Priorities' },
-  { href: '#message', label: 'Positioning' },
-  { href: '#system', label: 'Design system' },
+const nav = [
+  { href: '#problem', label: 'Problem' },
+  { href: '#versions', label: 'Choose a version' },
+  { href: '#story', label: 'How it changed' },
+  { href: '#results', label: 'Results' },
   { href: '#reflection', label: 'Reflection' },
 ];
 
-function Heading({ id, title, children }) {
-  return <div className="zevian-heading"><h2 id={id} tabIndex={-1}>{title}</h2>{children && <p>{children}</p>}</div>;
-}
+const story = [
+  ['Score', 'I assumed AI could score weekly reports.', 'Self reports are biased, and a score hides the real data.'],
+  ['Investigate', 'I replaced the score with findings that show what changed.', 'Managers want the cause and more business context.'],
+  ['Ask', 'I combined both lessons into one question box.', 'Three managers used it and all three liked it.'],
+];
+
+const results = [
+  ['5', 'interviews across Score and Investigate'],
+  ['3', 'versions designed and built'],
+  ['3 of 3', 'managers who used Ask liked it'],
+  ['0.3% to 6%', 'outreach reply rate over 400 messages'],
+];
 
 export default function Zevian() {
-  return <div className="new-portfolio"><PortfolioHeader/><CaseStudyLayout items={sections}><main className="figma-case zevian-case">
-    <header className="zevian-intro">
-      <h1>Helping managers understand their team without another dashboard</h1>
-      <p>Zevian Ask answers managers’ questions and links to the source. Three managers used it and all three liked it.</p>
-      <dl>
-        <div><dt>Role</dt><dd>Product Designer</dd></div>
-        <div><dt>Time</dt><dd>8 months, across 2026</dd></div>
-        <div><dt>Scope</dt><dd>Research, design, AI workflow, prototypes</dd></div>
-        <div><dt>Project</dt><dd>Independent project</dd></div>
-      </dl>
-    </header>
-    <section className="zevian-shipped" aria-labelledby="shipped">
-      <h2 id="shipped" tabIndex={-1}>Every version is live, and you can open them</h2>
-      <a className="zevian-hero" href={askUrl} target="_blank" rel="noreferrer">
-        <img src="/showcase/zevian-ask-editor-crop.webp" alt="Zevian Ask editor with a question box and four suggested questions about a team" width="1600" height="1000"/>
-        <span className="zevian-shipped-copy">
-          <strong>Zevian Ask</strong>
-          <span>Answers questions about a team, with sources.</span>
-          <span className="zevian-open">Open <span aria-hidden="true">↗</span></span>
-        </span>
-      </a>
-      <ul>{shipped.map(({ name, text, href, image, alt }) => <li key={name}>
-        <a href={href} target="_blank" rel="noreferrer">
-          <img src={image} alt={alt}/>
-          <span className="zevian-shipped-copy">
+  // Earlier links used #score, #investigate and #ask on this page.
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (versions.some(version => version.id === id)) window.location.replace(`/zevian/${id}`);
+  }, []);
+  return <Page nav={nav}>
+    <Intro title="Helping managers understand their team without another dashboard"
+      facts={[['Role', 'Product Designer'], ['Time', '8 months, across 2026'], ['Scope', 'Research, design, AI workflow, prototypes'], ['Project', 'Independent project']]}>
+      I designed and built three versions of Zevian. Interviews decided what I cut and what I kept.
+    </Intro>
+    <Section id="problem" title="Managers find out too late why results changed"
+      lead="CRMs show deals moving. HR tools run reviews twice a year. Managers judged the weeks in between from memory, and employees got vague feedback."/>
+    <Section id="versions" title="What do you want to see?" lead="Each version has its own page. Start with Investigate for the strongest design work.">
+      <ul className="zevian-choices">{versions.map(({ id, name, label, tag, start, date, text, inside, image, alt }) => <li key={id}>
+        <a href={`/zevian/${id}`}>
+          <img src={image} alt={alt} width="1600" height="1000"/>
+          <span className="zevian-choice-copy">
+            <span className="zevian-choice-label">{label}</span>
             <strong>{name}</strong>
             <span>{text}</span>
-            <span className="zevian-open">Open <span aria-hidden="true">↗</span></span>
+            <span className="zevian-choice-list">{inside.map(item => <span key={item}>{item}</span>)}</span>
+            <span className="zevian-choice-meta">{[date, tag, start && 'Start here'].filter(Boolean).join(' · ')}</span>
+            <span className="zevian-open">See {name} <span aria-hidden="true">→</span></span>
           </span>
         </a>
       </li>)}</ul>
+    </Section>
+    <Section id="story" title="Each version taught me what to build next">
+      <ol className="zevian-story">{story.map(([name, idea, learned]) => <li key={name}>
+        <h3>{name}</h3>
+        <dl><div><dt>What I built</dt><dd>{idea}</dd></div><div><dt>What I learned</dt><dd>{learned}</dd></div></dl>
+      </li>)}</ol>
+    </Section>
+    <Section id="results" title="All three managers who used Ask liked it"
+      lead="One of them said it is really helpful even with a 4 person team.">
+      <dl className="zevian-results">{results.map(([value, text]) => <div key={text}><dt>{value}</dt><dd>{text}</dd></div>)}</dl>
       <p className="zevian-note">All demos use sample data. Zevian has no paying customers.</p>
-    </section>
-    <section aria-labelledby="process">
-      <Heading id="process" title="Five interviews turned my assumptions into Ask">I used iterative concept testing: two prototypes, five interviews, one combined product.</Heading>
-      <ProcessMap/>
-    </section>
-    <ZevianStages/>
-    <section aria-labelledby="priorities">
-      <Heading id="priorities" title="I cut the AI score because it hid the real data">Weekly reports, the dashboard and the setup flow were cut too. Real numbers, linked sources and connected tools stayed.</Heading>
-      <details className="zevian-more"><summary>See all 11 features</summary><div className="zevian-more-body">
-        <p>A cross marks where I cut a feature.</p>
-        <FeatureLines/>
-      </div></details>
-    </section>
-    <section aria-labelledby="message">
-      <Heading id="message" title="Replies rose from 0.3% to 6% as I refined the message">I tested six value propositions across 400 outreach messages.</Heading>
-      <Showcase src="/showcase/zevian-landing.webp" alt="Zevian landing page with the headline Know where your company needs you above a question box" caption="The landing page leads with the manager’s question."/>
-    </section>
-    <section aria-labelledby="system">
-      <Heading id="system" title="One design system keeps every finding consistent"/>
-      <div className="zevian-system-images">
-        <ExpandableImage src="/showcase/zevian-tokens.webp" className="showcase-expand" alt="Zevian primitive colour tokens above the semantic background, text and border tokens that use them"/>
-        <ExpandableImage src="/showcase/zevian-components.webp" className="showcase-expand" alt="Zevian buttons in four states and several sizes, badges in five tones and text links in their states"/>
-      </div>
-      <dl className="zevian-system">{system.map(([name, text]) => <div key={name}><dt>{name}</dt><dd>{text}</dd></div>)}</dl>
-    </section>
-    <section aria-labelledby="reflection">
-      <Heading id="reflection" title="Next time I would demo before I polish"/>
-      <CaseReflection project="zevian"/>
-    </section>
+      <p className="zevian-links">
+        <a className="zevian-open" href="https://zevian.co/" target="_blank" rel="noreferrer">zevian.co landing page <span aria-hidden="true">↗</span></a>
+        <a className="zevian-open" href="https://zevian-ask.rezahasan1198.workers.dev/#ask" target="_blank" rel="noreferrer">Ask demo <span aria-hidden="true">↗</span></a>
+        <a className="zevian-open" href="https://zevian-v3.netlify.app/" target="_blank" rel="noreferrer">Investigate prototype <span aria-hidden="true">↗</span></a>
+        <a className="zevian-open" href="https://demo.zevian.co/dashboard" target="_blank" rel="noreferrer">Score demo <span aria-hidden="true">↗</span></a>
+      </p>
+    </Section>
+    <Section id="reflection" title="Next time I would demo before I polish"><CaseReflection project="zevian"/></Section>
     <NextProject name="Orderific" href="/orderific"/>
-  </main></CaseStudyLayout></div>;
+  </Page>;
 }

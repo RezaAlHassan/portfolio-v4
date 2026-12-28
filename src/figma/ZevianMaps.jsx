@@ -20,6 +20,23 @@ const rounds = [
   ] },
 ];
 
+function Learned({ learned }) {
+  return <div className="zevian-map-learned">
+    <p>What I learned</p>
+    <ul>{learned.map(([finding, signals]) => <li key={finding}>
+      <span>{finding}</span>
+      <span className="zevian-signals">{signals.map(([type, feature]) => <span className={`zevian-signal is-${type}`} key={feature}>
+        <span aria-hidden="true">{signs[type]}</span><span className="zevian-sr">{words[type]}: </span>{feature}
+      </span>)}</span>
+    </li>)}</ul>
+  </div>;
+}
+
+// One round on its own, for the page of that version.
+export function RoundMap({ index }) {
+  return <Learned learned={rounds[index].learned}/>;
+}
+
 export function ProcessMap() {
   return <div className="zevian-map">
     <p className="zevian-map-start">Start: my own assumptions</p>
@@ -28,15 +45,7 @@ export function ProcessMap() {
         <h3>{name}</h3><p>{summary}</p>
         <p className="zevian-map-demo"><strong>Demoed in {count}, then iterated</strong><span>{people}</span></p>
       </div>
-      <div className="zevian-map-learned">
-        <p>What I learned</p>
-        <ul>{learned.map(([finding, signals]) => <li key={finding}>
-          <span>{finding}</span>
-          <span className="zevian-signals">{signals.map(([type, feature]) => <span className={`zevian-signal is-${type}`} key={feature}>
-            <span aria-hidden="true">{signs[type]}</span><span className="zevian-sr">{words[type]}: </span>{feature}
-          </span>)}</span>
-        </li>)}</ul>
-      </div>
+      <Learned learned={learned}/>
     </div>)}
     <div className="zevian-map-result"><h3>3. Ask</h3><p>Combines what both versions taught me: plain questions, real numbers, linked sources, patterns, connected tools and call records.</p></div>
   </div>;

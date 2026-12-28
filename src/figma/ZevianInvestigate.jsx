@@ -55,12 +55,12 @@ export default function ZevianInvestigate() {
       <Diagram name="investigate-structure" alt="Version 2 structure. The weekly review has three levels. Findings list: what changed, next step, last update. Finding: numbers, evidence, possible cause, suggestion. On request: added context, source records, decision."/>
     </Section>
     <Section id="finding" title="The finding follows the order managers think in">
-      <Annotated src={image('finding')} ratio="1500/1818" alt="A Zevian finding: a plain title, three numbers, a chart, a possible cause with its confidence and one suggestion"
+      <Annotated src={image('finding')} ratio="1500/1813" alt="A Zevian finding: a plain title, three numbers, a chart, a possible cause and one suggestion"
         notes={[
           [8, 'What happened?', 'One plain sentence, the impact and the dates.'],
           [22, 'How big is it?', 'Three numbers, each beside its past value.'],
           [38, 'Where did it happen?', 'Tabs for the stage, the audience and the replies.'],
-          [67, 'What might explain it?', 'A possible cause and what is not confirmed. This screen still has the confidence label I removed later.'],
+          [67, 'What might explain it?', 'A possible cause and what is not confirmed.'],
           [85, 'What now?', 'One suggestion, then the manager’s choice.'],
         ]}/>
     </Section>

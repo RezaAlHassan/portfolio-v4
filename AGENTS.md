@@ -4,7 +4,7 @@
 
 This repository contains Reza Al Hasan's product-design portfolio. Preserve factual distinctions between projects, especially:
 
-- Zevian: the current independent project for evidence-backed AI performance signals.
+- Zevian: Reza's own product/startup for evidence-backed AI performance signals.
 - Zevian HRMS: an earlier, broader HR management concept and interface-system project.
 
 ## Zevian story update (27 December 2026): this overrides every Zevian note below
@@ -70,7 +70,7 @@ This repository contains Reza Al Hasan's product-design portfolio. Preserve fact
 
 - User clarification, 5 November 2026: Zevian's design work includes a RAG workflow and decisions about controllable AI in performance management and sales. The homepage leads with AI workflows and human control. Keep the earlier performance-scoring product distinct from the current investigation prototype; do not imply measured safety or validation outcomes.
 
-- User clarification, 21 November 2026: do not describe Reza as Zevian's founder on any page, including archives; it was more of a project. Use "Product designer" for his role and "Independent project" where a project-type label is needed. References to Jayga's and Purno's own founders stay. The hero now reads as 0-to-1 B2B and AI product work, naming Zevian, Jayga (UNDP partner), Orderific's markets and Purno's funders. Jayga stays "led product" until a co-founder role or $15K MRR is confirmed.
+- User clarification, 21 November 2026: do not describe Reza as Zevian's founder on any page, including archives; it was more of a project. Use "Product designer" for the role. Where a project-type label is needed, use "My product/startup" (Reza, 28 December 2026; replaces "Independent project"). References to Jayga's and Purno's own founders stay. The hero now reads as 0-to-1 B2B and AI product work, naming Zevian, Jayga (UNDP partner), Orderific's markets and Purno's funders. Jayga stays "led product" until a co-founder role or $15K MRR is confirmed.
 
 - User confirmation, 5 November 2026: Orderific was a global product spanning MENA markets, the US, the UK and India. Its homepage description states this market scope while retaining the measured development-time and onboarding comparisons.
 

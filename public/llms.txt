@@ -83,5 +83,5 @@ The homepage has three compact Other work rows: Crypto.com onboarding, Zevian HR
 - Primary source files: `src/main.jsx`, `src/styles.css`, `DESIGN.md`, and `.impeccable/design.json`.
 
 ## Zevian evidence update 30 October 2026
-The live Zevian case includes two image-led decisions from the earlier scoring product: two-step KPI setup and dashboard hierarchy. Zevian has no paying customers. The latest version is Zevian Ask.
-The earlier-prototype sections on /zevian and /product/zevian show four expandable screens with explanations in a manual, keyboard-accessible slider. Page scrolling does not change slides.
+The Score page (/zevian/score) includes two image-led decisions: two-step KPI setup and dashboard hierarchy. Zevian has no paying customers. The latest version is Zevian Ask.
+The earlier-prototype section on /product/zevian shows four expandable screens with explanations in a manual, keyboard-accessible slider. Page scrolling does not change slides.

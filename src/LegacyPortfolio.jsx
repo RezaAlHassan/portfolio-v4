@@ -420,7 +420,7 @@ function ZevianCase({ portfolio = 'design' }) {
           <div><dt>Role</dt><dd>Product designer</dd></div>
           <div><dt>Scope</dt><dd>Strategy · UX · UI</dd></div>
           <div><dt>Research</dt><dd>Interviews · Prototype feedback</dd></div>
-          <div><dt>Current stage</dt><dd>React prototype<br/>Ongoing validation</dd></div>
+          <div><dt>Status</dt><dd>Prototype, stopped<br/>Followed by Zevian Ask</dd></div>
         </dl>
         <a className="zevian-sidebar-next" href={portfolio === 'product' ? '/product/orderific' : '/orderific'}>Next project <ArrowUpRight/></a>
       </aside>
@@ -436,10 +436,10 @@ function ZevianCase({ portfolio = 'design' }) {
       </section>}
 
       <section className="case-section case-wrap overview case-story-section" id="overview">
-        <div className="case-index">01 / Current product</div>
+        <div className="case-index">01 / Investigation prototype</div>
         <div className="case-content">
           <h2>From a change to a manager’s decision.</h2>
-          <p className="lead narrow">The system prepares the evidence. Managers review uncertain matches, add context and decide what needs action. Current development connects CRM and outreach platforms to find sales-pipeline issues.</p>
+          <p className="lead narrow">The system prepares the evidence. Managers review uncertain matches, add context and decide what needs action.</p>
           <div className="zevian-flowchart" aria-label="Zevian workflow from data upload to a saved manager decision">
             <div className="workflow-lane"><span className="workflow-lane-label">Start with existing data</span><div className="flow-node"><strong>Add data</strong><p>CSV, XLSX, CRM or dialer export.</p></div></div>
             <div className="workflow-lane automatic-lane"><span className="workflow-lane-label">System prepares</span><ol className="system-flow-nodes">
@@ -483,9 +483,9 @@ function ZevianCase({ portfolio = 'design' }) {
       </section>
 
       <section className="case-section case-wrap product-story case-story-section">
-        <div className="case-index">03 / Current experience</div>
+        <div className="case-index">03 / Prototype screens</div>
         <div className="case-content">
-          <h2>Current: investigation and diagnosis</h2>
+          <h2>Investigation and diagnosis</h2>
           <div className="zevian-image-sequence">
             <ZevianEvidence src="/Pick-Zevian.png" alt="Zevian asks who J Rahman should be linked to, with Joy Rahman selected, Jamal Rahman, a new employee option and a skip action" caption="Review an uncertain match."/>
             <ZevianEvidence src="/Findings-closeup.png" alt="Selected Zevian finding beside the investigation drawer with meetings booked down 22 percent, supporting signals, low confidence and missing context" caption="Open a finding and review its evidence."/>
@@ -504,7 +504,7 @@ function ZevianCase({ portfolio = 'design' }) {
           <h2>From evaluation to investigation.</h2>
           <ComparisonGrid className="model-evolution model-evolution--two">
             <article><span>Earlier prototype: employee scoring</span><h3>Evaluate performance and guide coaching.</h3><p>KPIs and employee data &rarr; scores or performance findings &rarr; coaching</p><small>Gap: explain the change and consider causes beyond employee performance.</small></article>
-            <article className="model-current"><span>Current: investigation and diagnosis</span><h3>Prepare the evidence. Review the exceptions.</h3><p>Upload &rarr; auto-match &rarr; finding and possible reasons &rarr; context &rarr; decision &rarr; history</p><small>The system prepares the review; the manager judges the evidence and decides.</small></article>
+            <article className="model-current"><span>Later: investigation and diagnosis</span><h3>Prepare the evidence. Review the exceptions.</h3><p>Upload &rarr; auto-match &rarr; finding and possible reasons &rarr; context &rarr; decision &rarr; history</p><small>The system prepares the review; the manager judges the evidence and decides.</small></article>
           </ComparisonGrid>
           <div className="zevian-archive-intro"><h3>Earlier prototype: employee scoring</h3><p>The first prototype scored employees and detected patterns based on KPIs set by the manager. Discovery shifted the focus to investigating changes and their possible causes.</p></div>
           <div className="zevian-prototype-actions" aria-label="Earlier prototype links"><a href="https://demo.zevian.co/dashboard" target="_blank" rel="noreferrer">Open earlier prototype <ArrowUpRight/></a>{modern ? <a href="/zevian">Read all three versions <ArrowUpRight/></a> : <a href="https://rezaalhasan.netlify.app/zevian" target="_blank" rel="noreferrer">Read earlier case study <ArrowUpRight/></a>}</div>
@@ -535,7 +535,7 @@ function ZevianCase({ portfolio = 'design' }) {
 
 
           <p className="zevian-method-summary">I set the visual direction in Figma before the AI-assisted build, starting with colour, type, inputs, buttons, links, badges and chips. The system can grow with new workflow needs.</p>
-          <details className="zevian-method"><summary>Current prototype: design method and AI workflow</summary><div className="zevian-method-body">
+          <details className="zevian-method"><summary>Investigation prototype: design method and AI workflow</summary><div className="zevian-method-body">
             <h4>Three-day design sprint.</h4>
 <ComparisonGrid className="build-days">
             <article><span>Day 1</span><h3>Structure</h3><p>Defined the four-step workflow: Add data → Review matches → Review findings → Save decisions.</p></article>
@@ -545,7 +545,6 @@ function ZevianCase({ portfolio = 'design' }) {
             <h4>Start with a design foundation.</h4><p>I designed tokens in a Figma file and a few pages with components to guide the build. This gave the AI concrete references instead of relying on the common SaaS dashboard layouts it often produces with shadcn variants.</p>
             <h4>Use AI to explore, then make the decisions.</h4><p>I used ChatGPT for product critique, reference analysis, token structure and state exploration. I kept product decisions grounded in research and my own judgment.</p>
             <h4>Bring the design into React.</h4><p>I used Claude Code and Codex to build React prototypes from the design direction. I stopped development after discovery showed the causes sat outside the system’s data.</p>
-            <h4>Develop the sales-pipeline workflow.</h4><p>Current work includes CRM and outreach integrations to bring sales-pipeline signals into the investigation workflow. Validation continues as the product develops.</p>
           </div></details>
           <div className="final-learning"><span>Main learning</span><p>The product became the investigation around a change—and the manager's ability to judge it fairly.</p></div>
           <a className="next-project" href={portfolio === 'product' ? '/product/orderific' : '/orderific'}><span>Next case study</span><strong>Orderific <ArrowUpRight/></strong></a>

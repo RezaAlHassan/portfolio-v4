@@ -49,7 +49,7 @@ This repository contains Reza Al Hasan's product-design portfolio. Preserve fact
 
 ## Visual and audit update (25 December 2026): these override everything below
 
-- Homepage order: Zevian, Orderific, Jayga, Purno (Reza, 28 December 2026). The next project links follow the same order. The Jayga cover is a crop of the invoice screen. The Zevian description stays on one line. Covers are 4:3 stills: coloured-background slides in `public/showcase/` for all four projects. The real warehouse photo stays inside the Jayga case study (the user wants it for character). No marquee or video on the homepage. Reza's photo sits beside the intro.
+- Homepage order: Zevian, Orderific, Jayga, Purno (Reza, 28 December 2026). The next project links follow the same order. The Jayga cover is a crop of the invoice screen. Each card has one tag line in place of a description (Reza, 28 December 2026): what the product is first, then two skills, on one line. The proof line stays below it. Covers are 4:3 stills: coloured-background slides in `public/showcase/` for all four projects. The real warehouse photo stays inside the Jayga case study (the user wants it for character). No marquee or video on the homepage. Reza's photo sits beside the intro.
 - Project colours: Orderific orange, Zevian blue gradient, Purno purple, Jayga green. Use `Showcase` from `PortfolioShared.jsx` for large case images.
 - `public/corrected/` and `public/showcase/` hold web copies with sample-data fixes (totals, typos, duplicate rows, placeholder contacts). Original exports stay unchanged. Use the corrected copies on live pages; never show real phone numbers or emails in screenshots.
 - Both image viewers share `SlideToolbar.jsx`: named tabs left and arrows right, above the image. Keep the controls out of the space below the caption. The earlier Zevian case is linked once, in the top links.
@@ -77,7 +77,7 @@ This repository contains Reza Al Hasan's product-design portfolio. Preserve fact
 
 - User clarification, 21 November 2026: do not describe Reza as Zevian's founder on any page, including archives; it was more of a project. Use "Product designer" for the role. Where a project-type label is needed, use "My product/startup" (Reza, 28 December 2026; replaces "Independent project"). References to Jayga's and Purno's own founders stay. The hero now reads as 0-to-1 B2B and AI product work, naming Zevian, Jayga (UNDP partner), Orderific's markets and Purno's funders. Jayga stays "led product" until a co-founder role or $15K MRR is confirmed.
 
-- User confirmation, 5 November 2026: Orderific was a global product spanning MENA markets, the US, the UK and India. Its homepage description states this market scope while retaining the measured development-time and onboarding comparisons.
+- User confirmation, 5 November 2026: Orderific was a global product spanning MENA markets, the US, the UK and India. Its homepage card no longer states this market scope (tag lines, 28 December 2026). The card keeps the onboarding comparison.
 
 - User confirmation, 5 November 2026: Jayga was a UNDP partner, and UNDP was its only client. Purno received funding from Antler and Orange Corners. Homepage evidence lines show "UNDP partner · 3× projected revenue" for Jayga and "Funded by Antler + Orange Corners" for Purno. Jayga's revenue figure remains a projection.
 

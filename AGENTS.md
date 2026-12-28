@@ -27,7 +27,7 @@ This repository contains Reza Al Hasan's product-design portfolio. Preserve fact
 - User flows and structure maps on the three pages are mapped from the finished products and Reza's own documents. Keep the "Mapped from" captions. The survey charts (12 responses) and Supabase tables on the Score page come from the earlier HR concept. Keep them labelled that way.
 - Each problem in a stage repeats the same labels: Problem, Decision, Trade-off. Leave Trade-off out when no source documents one.
 - The homepage has no live product rows (Reza removed them, 28 December 2026). Product links stay on `/zevian`.
-- Time on the project is 11 months, February to December 2026 (Reza, 28 December 2026; replaces 8 months). Version dates (Score Feb to Aug, Investigate Sep to Nov, Ask Dec) come from commit history and dated captures.
+- Zevian is ongoing since February 2026 (Reza, 28 December 2026; replaces 8 and 11 months). Write "Feb 2026 to present". Version dates (Score Feb to Aug, Investigate Sep to Nov, Ask Dec to present) come from commit history and dated captures.
 - Version 1 problems and before and after screens come from Reza's earlier case study. The outreach result (0.3% to 6% across 400 messages in three months) comes from Reza's CV. On 28 December 2026 Reza asked to use most of that case study's content, so its price test is included. Still leave out its customer count, founder role and usefulness rating.
 - Refined on Reza's request (27 December 2026). Product links on `/zevian` are quiet: small images with a blue "Open" link, no status pills or black buttons. Blue is only for links and the selected stage. `/zevian` images sit on one flat backdrop (#e1e6ee); the homepage cover keeps its blue gradient.
 - Score and Ask lead with product decisions, because their visuals are weaker. Investigate leads with interface design. Keep Problem, Decision and Trade-off as the labels.
@@ -49,7 +49,7 @@ This repository contains Reza Al Hasan's product-design portfolio. Preserve fact
 - `public/corrected/` and `public/showcase/` hold web copies with sample-data fixes (totals, typos, duplicate rows, placeholder contacts). Original exports stay unchanged. Use the corrected copies on live pages; never show real phone numbers or emails in screenshots.
 - Both image viewers share `SlideToolbar.jsx`: named tabs left and arrows right, above the image. Keep the controls out of the space below the caption. The earlier Zevian case is linked once, in the top links.
 - Supporting text is `#595959`, replacing `#868686` and `#747474`, for WCAG AA contrast.
-- Zevian shows the interview synthesis board and four design rounds. Dates: Feb 2026 to Dec 2026.
+- Zevian shows the interview synthesis board and four design rounds. Dates: Feb 2026 to present.
 - Orderific's component section follows one Standard Input from problem to result. Reza confirmed on 25 December 2026 that the drop in detachment was not measured. Say it fell, and never restore the 50% to 20% figure.
 - Purno: funded by Orange Corners ($10K) and Antler. The "about 20%" transaction claim is removed from the callout image too.
 - About: 4 years of experience, remote worldwide or hybrid/on-site in Dhaka. The page-view counter is removed. Reza does not want a CV on the site: do not link or publish one. The outdated PDF was deleted on 28 December 2026. `public/.assetsignore` keeps the folder out of Cloudflare uploads.

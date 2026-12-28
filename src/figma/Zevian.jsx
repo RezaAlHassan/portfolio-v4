@@ -25,7 +25,7 @@ export default function Zevian() {
   }, []);
   return <Page nav={nav}>
     <Intro title="Helping managers understand their team without another dashboard"
-      facts={[['Role', 'Product Designer'], ['Time', '11 months, Feb to Dec 2026'], ['Scope', 'Research, design, AI workflow, prototypes'], ['Project', 'Independent project']]}>
+      facts={[['Role', 'Product Designer'], ['Time', 'Feb 2026 to present'], ['Scope', 'Research, design, AI workflow, prototypes'], ['Project', 'Independent project']]}>
       I designed Zevian one version at a time. I iterated version 1, then designed version 2, and finally version 3.
     </Intro>
     <Section id="problem" title="Managers find out too late why results changed"

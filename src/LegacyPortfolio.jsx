@@ -1052,7 +1052,7 @@ function JaygaCase({ portfolio = 'design' }) {
 function AboutMe() {
   const modern = React.useContext(PortfolioDesignContext);
   const experience = [
-    { company: 'Zevian', role: 'Product designer · Independent project', duration: 'Feb 2026 – Nov 2026', summary: 'Designed an AI tool that helps managers understand their team, in three versions, one after the other.', outcome: 'Three managers used the latest version, Zevian Ask, and all three liked it.' },
+    { company: 'Zevian', role: 'Product designer · Independent project', duration: 'Feb 2026 – Dec 2026', summary: 'Designed an AI tool that helps managers understand their team, in three versions, one after the other.', outcome: 'Three managers used the latest version, Zevian Ask, and all three liked it.' },
     { company: 'AutomatedPros · Orderific', role: 'Product designer', duration: 'Jun 2025 – Aug 2026', summary: 'Built a design system across six connected restaurant apps.', outcome: 'Reduced component detachment and cut designer onboarding from 4 weeks to 2.' },
     { company: 'Jayga', role: 'Product lead · Design', duration: 'Nov 2023 – Aug 2025', summary: 'Designed storage, billing and delivery workflows with four engineers and the founder.', outcome: 'Delivered the 2024 storage release in 4 months against a 6-month deadline.' },
     { company: 'Purno', role: 'Product designer · Contract', duration: 'May 2024 – May 2025', summary: 'Designed a retail POS connecting checkout, inventory and reporting.', outcome: 'The design prototype supported $10K seed funding from Orange Corners.' },

@@ -54,7 +54,7 @@ The homepage has three compact Other work rows: Crypto.com onboarding, Zevian HR
 
 ## Content notes
 
-- Zevian is an independent project that ran from February to November 2026, focused on performance change, pipeline risk, contextual investigation, and manager decisions.
+- Zevian is an independent project that ran from February to December 2026, focused on performance change, pipeline risk, contextual investigation, and manager decisions.
 - Zevian HRMS documents an earlier, broader HR management concept and is not the current Zevian product.
 - Interface images may be illustrative or from prototypes; page captions explain their status.
 - Research signals, observed use, and commercial outcomes are kept separate.

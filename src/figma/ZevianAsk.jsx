@@ -35,7 +35,7 @@ export default function ZevianAsk() {
     <Section id="features" title="I cut the AI score because it hid the real data" lead="Each line is a feature. A cross marks where I cut it.">
       <FeatureLines/>
     </Section>
-    <Section id="first" title="The first Ask was a small feature inside Score" lead="It answered from weekly reports only. A startup founder liked it, so I kept the idea and rebuilt it after both rounds of interviews.">
+    <Section id="first" title="The first Ask was a small feature inside Score" lead="It answered from weekly reports only. It was liked in interviews, so I kept the idea and rebuilt it after both rounds.">
       <Pair images={[
         ['/showcase/zevian-ask-first-empty.webp', 'First Ask screen with a question box and four suggested questions', 'It suggested questions it could answer.'],
         ['/showcase/zevian-ask-first-reading.webp', 'First Ask screen reading reports after a question', 'It showed the search step.'],

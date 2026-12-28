@@ -1,6 +1,6 @@
 import React from 'react';
 import { RoundMap } from './ZevianMaps';
-import { Annotated, Choice, Clip, Frame, Intro, NextVersion, Notes, Page, Section, Shot, SiteMap, Tech, Technical, UserFlow, VersionNav } from './ZevianParts';
+import { Annotated, Choice, Clip, Diagram, Frame, Intro, NextVersion, Notes, Page, Section, Shot, Tech, Technical, VersionNav } from './ZevianParts';
 
 const nav = [
   { href: '#findings', label: 'Interview findings' },
@@ -32,11 +32,6 @@ const rounds = [
     heard: 'Alerts are not enough. Find the cause.', changed: 'Bars show the step where results dropped.' },
 ];
 
-const setup = [
-  ['Round 1', [['Upload a sheet', true], ['Match employees', true], ['Review findings'], ['Save decisions']]],
-  ['Final', [['Zevian reads the CRM and emails'], ['Review findings'], ['Decide and follow up']]],
-];
-
 export default function ZevianInvestigate() {
   return <Page nav={nav}>
     <VersionNav current="investigate"/>
@@ -49,30 +44,10 @@ export default function ZevianInvestigate() {
       <RoundMap index={1}/>
     </Section>
     <Section id="flow" title="The manager starts at the finding" lead="Zevian does the comparison first. The manager reads the evidence, adds context and decides.">
-      <UserFlow note="Mapped from the finished prototype. Connected tools are designed, and the prototype runs on sample data." lanes={[
-        { actor: 'Zevian', steps: [
-          { name: 'Read the results', text: 'Weekly numbers and outreach activity.' },
-          { name: 'Compare', text: 'Each rep against their own past weeks.' },
-          { name: 'Create a finding', text: 'What changed, with possible causes.' },
-        ] },
-        { actor: 'Manager', steps: [
-          { name: 'Open a finding', text: 'New findings are shaded.' },
-          { name: 'Check the evidence', text: 'Stage, audience and replies.' },
-          { name: 'Is the cause clear?', paths: [['Yes', 'Mark it reviewed.'], ['No', 'Add context or ask the employee.'], ['Not relevant', 'Dismiss it.']] },
-          { name: 'Decide', text: 'The decision is saved with the finding.' },
-        ] },
-        { actor: 'Employee', steps: [
-          { name: 'Get a request', text: 'Only when the manager asks.' },
-          { name: 'Explain the change', text: 'The answer appears beside the evidence.' },
-        ] },
-      ]}/>
+      <Diagram name="investigate-user-flow" note="Mapped from the finished prototype. Connected tools are designed, and the prototype runs on sample data." alt="Investigate user flow. Zevian compares weekly numbers and outreach with past weeks. With enough history it creates a finding. The manager opens it and checks the evidence. A clear cause is marked reviewed and the decision is saved. An irrelevant finding is dismissed. An unclear cause needs context from the manager or the employee, then the manager checks again."/>
     </Section>
     <Section id="structure" title="Each level answers one question" lead="The list shows what needs attention. The finding explains it. Everything else opens on request, so the manager never leaves the page.">
-      <SiteMap root="Weekly review" note="Mapped from the finished prototype." areas={[
-        { name: '1. Findings list', text: 'What needs attention?', items: ['What changed', 'Next step', 'Last update'] },
-        { name: '2. Finding', text: 'What happened, and why?', items: ['Numbers', 'Evidence', 'Possible cause', 'Suggestion'] },
-        { name: '3. On request', text: 'What else do I need?', items: ['Manager and employee context', 'Source records', 'Decision'] },
-      ]}/>
+      <Diagram name="investigate-structure" note="Mapped from the finished prototype." alt="Investigate structure. The weekly review has three levels. Findings list: what changed, next step, last update. Finding: numbers, evidence, possible cause, suggestion. On request: added context, source records, decision."/>
     </Section>
     <Section id="finding" title="The finding follows the order managers think in">
       <Annotated src={image('finding')} ratio="1500/1818" alt="A Zevian finding: a plain title, three numbers, a chart, a possible cause with its confidence and one suggestion"
@@ -119,10 +94,7 @@ export default function ZevianInvestigate() {
       </Choice>
       <Choice skill="Flow design" title="I cut two setup steps because teams wanted integrations" problem="Managers had to upload a sheet and match employees before they saw any value."
         decision="I removed both steps from the main flow and designed for connected tools." tradeOff="The design depends on what teams record in those tools.">
-        <div className="zevian-setup">{setup.map(([name, steps]) => <div key={name}>
-          <p>{name}</p>
-          <ol>{steps.map(([step, cut]) => <li key={step}>{cut ? <del>{step}</del> : step}</li>)}</ol>
-        </div>)}</div>
+        <Diagram name="investigate-setup-flow" alt="Setup flow before and after. Round 1: upload a sheet, match employees, review findings, save decisions. The first two steps are cut. Final: Zevian reads the CRM and emails, then the manager reviews findings, decides and follows up."/>
       </Choice>
       <Choice skill="Edge cases" title="Managers confirm only unclear matches" problem="Two people can share a name in uploaded data."
         decision="Clear matches are automatic. The manager confirms the rest or skips them." tradeOff="Skipped rows stay out of the findings.">

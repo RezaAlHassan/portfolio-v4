@@ -1,6 +1,6 @@
 import React from 'react';
 import { RoundMap } from './ZevianMaps';
-import { Choice, Intro, NextVersion, Notes, Page, Pair, Section, Shot, SiteMap, Tech, Technical, UserFlow, VersionNav } from './ZevianParts';
+import { Choice, Diagram, Intro, NextVersion, Notes, Page, Pair, Section, Shot, Tech, Technical, VersionNav } from './ZevianParts';
 
 const nav = [
   { href: '#start', label: 'First plan' },
@@ -66,7 +66,7 @@ export default function ZevianScore() {
       </div>
     </Section>
     <Section id="data" title="The data told me what each screen could do" lead="I learned each field and its type before I designed the screens.">
-      <ol className="zevian-chain" aria-label="Data structure">{['Organisation', 'People', 'Projects', 'KPIs', 'Reports', 'Criterion scores'].map(name => <li key={name}>{name}</li>)}</ol>
+      <Diagram name="score-data-structure" alt="Score data structure: organisation, people, projects, KPIs, reports, then criterion scores."/>
       <p>Each criterion has its own row, so a manager can follow one skill over time.</p>
     </Section>
     <Section id="fields" title="Four fields shaped the design">
@@ -76,32 +76,10 @@ export default function ZevianScore() {
       </table></div>
     </Section>
     <Section id="structure" title="Managers and employees get separate spaces" lead="They need different information, so each role has its own navigation.">
-      <SiteMap root="Zevian Score" note="Mapped from the routes in the finished product." areas={[
-        { name: 'Entry', text: 'Join a team', items: ['Sign up', 'Accept an invite', 'Onboarding'] },
-        { name: 'Manager', text: 'Review the team', items: ['Dashboard', 'Reports', 'Projects', 'KPIs', 'People', 'Ask'] },
-        { name: 'Employee', text: 'Report and improve', items: ['My dashboard', 'My KPIs', 'My reports', 'Submit a report'] },
-        { name: 'Settings', text: 'Control access', items: ['Organisation', 'Account', 'Invitations'] },
-      ]}/>
+      <Diagram name="score-structure" note="Mapped from the routes in the finished product." alt="Zevian Score structure. Entry: sign up, accept an invite, onboarding. Manager: dashboard, reports, projects, KPIs, people, Ask. Employee: my dashboard, my KPIs, my reports, submit a report. Settings: organisation, account, invitations."/>
     </Section>
     <Section id="flow" title="One report moves through three hands">
-      <UserFlow note="Mapped from the finished product." lanes={[
-        { actor: 'Employee', steps: [
-          { name: 'Open a KPI', text: 'Criteria and weights are visible.' },
-          { name: 'Write the report' },
-          { name: 'Score the draft', text: 'Fix gaps before anyone reads it.' },
-          { name: 'Submit' },
-        ] },
-        { actor: 'AI and rules', steps: [
-          { name: 'Check the numbers', text: 'Fixed rules compare them with targets.' },
-          { name: 'Score the writing', text: 'Each score needs a quote.' },
-          { name: 'Flag patterns', text: 'Repeated or vague reports.' },
-        ] },
-        { actor: 'Manager', steps: [
-          { name: 'Open the report', text: 'Scores, quotes and gaps.' },
-          { name: 'Agree with the score?', paths: [['Yes', 'Mark it reviewed.'], ['No', 'Change it and give a reason.']] },
-          { name: 'Share feedback', text: 'The employee gets a notification.' },
-        ] },
-      ]}/>
+      <Diagram name="score-user-flow" note="Mapped from the finished product." alt="Score user flow. The employee opens a KPI, writes the report and scores the draft, fixes any gaps and submits. Rules check the numbers and AI scores the writing. Repeated or vague reports get a flag. The manager opens the report, marks it reviewed or changes the score with a reason, and feedback is shared."/>
     </Section>
     <Section id="scoring" title="The score had to be proven">
       <Choice skill="AI behaviour" title="AI reviews the writing, never the numbers"

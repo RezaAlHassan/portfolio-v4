@@ -122,27 +122,23 @@ export function Tech({ items }) {
   return <dl className="zevian-tech">{items.map(([name, text]) => <div key={name}><dt>{name}</dt><dd>{text}</dd></div>)}</dl>;
 }
 
-// Each lane is one actor. A step with `paths` is a choice, and each path says what happens next.
-export function UserFlow({ lanes, note }) {
-  return <figure className="zevian-flow">
-    {lanes.map(({ actor, steps }) => <div className="zevian-lane" key={actor + steps[0].name}>
-      <h3>{actor}</h3>
-      <ol>{steps.map(({ name, text, paths }) => <li key={name} className={paths ? 'is-choice' : undefined}>
-        <strong>{name}</strong>{text && <span>{text}</span>}
-        {paths && <ul>{paths.map(([when, then]) => <li key={when}><b>{when}</b> {then}</li>)}</ul>}
-      </li>)}</ol>
-    </div>)}
-    {note && <figcaption>{note}</figcaption>}
-  </figure>;
-}
+// Flowcharts from scripts/zevian-diagrams.py. Narrow columns get the tall version, so the text stays readable.
+const diagramSizes = {
+  'investigate-user-flow': [[1200, 780], [440, 1299]],
+  'ask-user-flow': [[1200, 740], [440, 1299]],
+  'score-user-flow': [[1200, 800], [440, 1503]],
+  'investigate-setup-flow': [[1200, 360], [440, 556]],
+  'investigate-structure': [[1200, 542], [440, 978]],
+  'ask-structure': [[1200, 542], [440, 1308]],
+  'score-structure': [[1200, 674], [440, 1420]],
+  'score-data-structure': [[1200, 168], [440, 570]],
+};
 
-export function SiteMap({ root, areas, note }) {
-  return <figure className="zevian-sitemap">
-    <p>{root}</p>
-    <ul>{areas.map(({ name, text, items }) => <li key={name}>
-      <h3>{name}</h3>{text && <p>{text}</p>}
-      <ul>{items.map(item => <li key={item}>{item}</li>)}</ul>
-    </li>)}</ul>
+export function Diagram({ name, alt, note }) {
+  return <figure className="zevian-diagram">
+    {['', '-tall'].map((version, index) => <div key={name + version} className={`zevian-diagram${version || '-wide'}`} style={{ '--ratio': diagramSizes[name][index].join('/') }}>
+      <ExpandableImage src={`/zevian/diagrams/${name}${version}.webp`} alt={alt}/>
+    </div>)}
     {note && <figcaption>{note}</figcaption>}
   </figure>;
 }

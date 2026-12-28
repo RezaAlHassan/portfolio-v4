@@ -1,6 +1,6 @@
 import React from 'react';
 import { FeatureLines, ProcessMap } from './ZevianMaps';
-import { Choice, Intro, NextVersion, Page, Pair, Section, Shot, SiteMap, Tech, Technical, UserFlow, VersionNav } from './ZevianParts';
+import { Choice, Diagram, Intro, NextVersion, Page, Pair, Section, Shot, Tech, Technical, VersionNav } from './ZevianParts';
 
 const nav = [
   { href: '#discovery', label: 'Discovery' },
@@ -48,30 +48,10 @@ export default function ZevianAsk() {
         tradeOff="Reports are biased, so the answers were too. Ask now reads calls, emails and meetings."/>
     </Section>
     <Section id="flow" title="Every question ends in evidence or a clear stop">
-      <UserFlow note="Mapped from the live demo." lanes={[
-        { actor: 'Manager', steps: [
-          { name: 'Choose the scope', text: 'People and weeks.' },
-          { name: 'Ask a question', text: 'Typed or picked from suggestions.' },
-        ] },
-        { actor: 'Ask', steps: [
-          { name: 'Search the tools', text: 'Only the ones switched on.' },
-          { name: 'Do the records cover it?', paths: [['Yes', 'Write an answer from them.'], ['No', 'Stop and suggest other questions.']] },
-          { name: 'Check the sources', text: 'An answer without a real source is discarded.' },
-        ] },
-        { actor: 'Manager', steps: [
-          { name: 'Read the answer', text: 'The steps stay visible above it.' },
-          { name: 'Open the source', text: 'The call, email or meeting.' },
-          { name: 'Ask again', text: 'Or open the person’s profile.' },
-        ] },
-      ]}/>
+      <Diagram name="ask-user-flow" note="Mapped from the live demo." alt="Ask user flow. The manager chooses people and weeks and asks a question. Ask searches the chosen tools. If the records do not cover it, Ask stops and suggests other questions. If they do, it writes an answer. An answer without a real source is discarded. The manager reads the answer, opens the call, email or meeting, then asks again or finishes."/>
     </Section>
     <Section id="structure" title="Four pages, with the question first" lead="Ask opens by default. The other pages support the answer.">
-      <SiteMap root="Zevian Ask" note="Mapped from the live demo." areas={[
-        { name: 'Ask', text: 'Get an answer', items: ['Question box', 'People and weeks', 'Answer', 'Sources'] },
-        { name: 'Digest', text: 'See the week', items: ['What changed', 'Who needs attention', 'What is stuck'] },
-        { name: 'Activity', text: 'Look at a person', items: ['Calls, emails, meetings', 'Profile', 'Strengths'] },
-        { name: 'Tools', text: 'Control the data', items: ['HubSpot', 'Gmail', 'Google Calendar'] },
-      ]}/>
+      <Diagram name="ask-structure" note="Mapped from the live demo." alt="Zevian Ask structure. Ask: question box, people and weeks, answer, sources. Digest: what changed, who needs attention, what is stuck. Activity: calls and emails, meetings, profile, strengths. Tools: HubSpot, Gmail, Google Calendar."/>
     </Section>
     <Section id="decisions" title="I decided when AI should answer and when it should stop">
       <Choice skill="AI trust" title="Every answer links to its source"

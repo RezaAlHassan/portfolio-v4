@@ -7,8 +7,8 @@ import { FeatureLines, ProcessMap } from './ZevianMaps';
 import { ExpandableImage } from '../LegacyPortfolio';
 import { PortfolioHeader, Showcase, NextProject, CaseStudyLayout } from '../PortfolioShared';
 
+const askUrl = 'https://zevian-ask.rezahasan1198.workers.dev/#ask';
 const shipped = [
-  { name: 'Zevian Ask', text: 'Answers questions about a team, with sources.', href: 'https://zevian-ask.rezahasan1198.workers.dev/#ask', image: '/showcase/zevian-ask-editor-crop.webp', alt: 'Zevian Ask editor with a question box and four suggested questions about a team' },
   { name: 'zevian.co', text: 'Landing page with early access.', href: 'https://zevian.co/', image: '/showcase/zevian-landing.webp', alt: 'Zevian landing page with a question box for a sample company' },
   { name: 'Investigate', text: 'Shows where results dropped.', href: 'https://zevian-v3.netlify.app/', image: '/showcase/zevian-investigate.webp', alt: 'Zevian finding that shows where meetings dropped' },
   { name: 'Score', text: 'Scores weekly reports.', href: 'https://demo.zevian.co/dashboard', image: '/showcase/zevian-dashboard-after.webp', alt: 'Zevian Score dashboard with one main team score' },
@@ -47,7 +47,15 @@ export default function Zevian() {
       </dl>
     </header>
     <section className="zevian-shipped" aria-labelledby="shipped">
-      <h2 id="shipped" tabIndex={-1}>Live products you can open</h2>
+      <h2 id="shipped" tabIndex={-1}>Every version is live, and you can open them</h2>
+      <a className="zevian-hero" href={askUrl} target="_blank" rel="noreferrer">
+        <img src="/showcase/zevian-ask-editor-crop.webp" alt="Zevian Ask editor with a question box and four suggested questions about a team" width="1600" height="1000"/>
+        <span className="zevian-shipped-copy">
+          <strong>Zevian Ask</strong>
+          <span>Answers questions about a team, with sources.</span>
+          <span className="zevian-open">Open <span aria-hidden="true">↗</span></span>
+        </span>
+      </a>
       <ul>{shipped.map(({ name, text, href, image, alt }) => <li key={name}>
         <a href={href} target="_blank" rel="noreferrer">
           <img src={image} alt={alt}/>
@@ -61,20 +69,23 @@ export default function Zevian() {
       <p className="zevian-note">All demos use sample data. Zevian has no paying customers.</p>
     </section>
     <section aria-labelledby="process">
-      <Heading id="process" title="From assumptions to Ask">I used iterative concept testing: two prototypes, five interviews, one combined product.</Heading>
+      <Heading id="process" title="Five interviews turned my assumptions into Ask">I used iterative concept testing: two prototypes, five interviews, one combined product.</Heading>
       <ProcessMap/>
     </section>
     <ZevianStages/>
     <section aria-labelledby="priorities">
-      <Heading id="priorities" title="What I prioritised">Each line is a feature. A cross marks where I cut it.</Heading>
-      <FeatureLines/>
+      <Heading id="priorities" title="I cut the AI score because it hid the real data">Weekly reports, the dashboard and the setup flow were cut too. Real numbers, linked sources and connected tools stayed.</Heading>
+      <details className="zevian-more"><summary>See all 11 features</summary><div className="zevian-more-body">
+        <p>A cross marks where I cut a feature.</p>
+        <FeatureLines/>
+      </div></details>
     </section>
     <section aria-labelledby="message">
-      <Heading id="message" title="Finding the right message">I tested six value propositions through outreach. Replies rose from 0.3% to 6% across 400 messages.</Heading>
-      <Showcase src="/showcase/zevian-ask-editor-full.webp" alt="Zevian Ask editor asking what you want to know about your team, above a question box and four suggested questions" caption="The editor leads with the manager’s question."/>
+      <Heading id="message" title="Replies rose from 0.3% to 6% as I refined the message">I tested six value propositions across 400 outreach messages.</Heading>
+      <Showcase src="/showcase/zevian-landing.webp" alt="Zevian landing page with the headline Know where your company needs you above a question box" caption="The landing page leads with the manager’s question."/>
     </section>
     <section aria-labelledby="system">
-      <Heading id="system" title="Design system">A small Figma system keeps every finding consistent.</Heading>
+      <Heading id="system" title="One design system keeps every finding consistent"/>
       <div className="zevian-system-images">
         <ExpandableImage src="/showcase/zevian-tokens.webp" className="showcase-expand" alt="Zevian primitive colour tokens above the semantic background, text and border tokens that use them"/>
         <ExpandableImage src="/showcase/zevian-components.webp" className="showcase-expand" alt="Zevian buttons in four states and several sizes, badges in five tones and text links in their states"/>
@@ -82,7 +93,7 @@ export default function Zevian() {
       <dl className="zevian-system">{system.map(([name, text]) => <div key={name}><dt>{name}</dt><dd>{text}</dd></div>)}</dl>
     </section>
     <section aria-labelledby="reflection">
-      <Heading id="reflection" title="Reflection"/>
+      <Heading id="reflection" title="Next time I would demo before I polish"/>
       <CaseReflection project="zevian"/>
     </section>
     <NextProject name="Orderific" href="/orderific"/>

@@ -10,27 +10,29 @@ function Reasons({ problem, decision, tradeOff }) {
   </dl>;
 }
 
-// Score and Ask are about product decisions, so the reasoning leads and the screen is supporting evidence.
-function Decision({ skill, title, images, ...reasons }) {
-  return <li className="zevian-decision">
-    <div><p className="zevian-skill">{skill}</p><h4>{title}</h4><Reasons {...reasons}/></div>
-    <div className="zevian-decision-images">{images.map(([src, alt, label]) => <figure key={src}>
-      <ExpandableImage src={src} alt={alt} className="showcase-expand"/>{label && <figcaption>{label}</figcaption>}
-    </figure>)}</div>
-  </li>;
-}
-
-// Investigate is about interface design, so the screen leads.
-function DesignProblem({ skill, title, image, alt, children, ...reasons }) {
-  return <article className="zevian-design">
+// The two strongest decisions in each stage get a full width screen. The rest are one line each and open on request.
+function Decision({ skill, title, image, alt, children, ...reasons }) {
+  return <article className="zevian-decision">
     <header><p className="zevian-skill">{skill}</p><h4>{title}</h4></header>
     {children || <ExpandableImage src={image} alt={alt} className="showcase-expand"/>}
     <Reasons {...reasons}/>
   </article>;
 }
 
-function More({ summary, children }) {
-  return <details className="zevian-more"><summary>{summary}</summary><div className="zevian-more-body">{children}</div></details>;
+function More({ summary, skill, children }) {
+  return <details className="zevian-more">
+    <summary><span>{summary}</span>{skill && <span className="zevian-skill">{skill}</span>}</summary>
+    <div className="zevian-more-body">{children}</div>
+  </details>;
+}
+
+function DecisionRow({ skill, title, images, ...reasons }) {
+  return <More summary={title} skill={skill}>
+    <div className={images.length > 1 ? 'zevian-row-images is-pair' : 'zevian-row-images'}>{images.map(([src, alt, label]) => <figure key={src}>
+      <ExpandableImage src={src} alt={alt} className="showcase-expand"/>{label && <figcaption>{label}</figcaption>}
+    </figure>)}</div>
+    <Reasons {...reasons}/>
+  </More>;
 }
 
 const fields = [
@@ -45,73 +47,69 @@ function ScoreStage() {
     <section className="zevian-data">
       <div>
         <p className="zevian-skill">Data understanding</p>
-        <h4>I learned the data before I designed the screens</h4>
-        <p>Each field’s type told me what a screen could show, edit or compare.</p>
+        <h4>The data told me what each screen could do</h4>
+        <p>I learned each field and its type before I designed the screens.</p>
       </div>
       <table>
         <thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">What it changed in the design</th></tr></thead>
         <tbody>{fields.map(([field, type, effect]) => <tr key={field}><th scope="row"><code>{field}</code></th><td>{type}</td><td>{effect}</td></tr>)}</tbody>
       </table>
     </section>
-    <ol className="zevian-decisions">
-      <Decision skill="AI behaviour" title="Check numbers without AI"
-        images={[['/showcase/zevian-numbers.webp', 'Report with number criteria compared to targets above judgment criteria with quotes']]}
-        problem="A manager wanted to see real numbers beside the scores."
-        decision="Fixed rules check numbers. AI only reviews written work."
-        tradeOff="Managers keep targets up to date."/>
-      <Decision skill="AI safety" title="Ask for proof behind every claim"
+    <Decision skill="AI behaviour" title="AI reviews the writing, never the numbers"
+      image="/showcase/zevian-numbers.webp" alt="Report with number criteria compared to targets above judgment criteria with quotes"
+      problem="A manager wanted to see real numbers beside the scores."
+      decision="Fixed rules compare each number with its target."
+      tradeOff="Managers keep targets up to date."/>
+    <Decision skill="Human control" title="Managers can overrule the AI"
+      image="/showcase/zevian-override.webp" alt="Score override window with a new score and a required reason"
+      problem="Managers will not trust a score they cannot change."
+      decision="Managers can change any score and must give a reason."
+      tradeOff="Each change takes extra effort."/>
+    <div className="zevian-rows">
+      <DecisionRow skill="AI safety" title="Every claim needs proof"
         images={[['/showcase/zevian-proof.webp', 'One scored criterion with a quote from the report as evidence and a coaching note below']]}
         problem="People could win points with polished writing."
         decision="Each score points to a quote. Vague claims score less."
         tradeOff="Good work with little detail scores lower."/>
-      <Decision skill="Human control" title="Let managers overrule the AI"
-        images={[['/showcase/zevian-override.webp', 'Score override window with a new score and a required reason']]}
-        problem="Managers will not trust a score they cannot change."
-        decision="Managers can change any score and must give a reason."
-        tradeOff="Each change takes extra effort."/>
-    </ol>
-    <More summary="Show 5 more decisions">
-      <ol className="zevian-decisions">
-        <Decision skill="Interaction design" title="Ask for one choice at a time"
-          images={[['/showcase/zevian-kpi-flow.webp', 'KPI setup before and after: one long form, then a two-step flow with presets and an AI builder']]}
-          problem="One long form asked for goals, rules and percentages."
-          decision="Two steps, with presets and importance levels."
-          tradeOff="Managers lost exact control of the weights."/>
-        <Decision skill="Visual hierarchy" title="Give the dashboard one starting point"
-          images={[['/showcase/zevian-dashboard-before.webp', 'Earlier dashboard with four equal metric cards and a flag on every row', 'Before'], ['/showcase/zevian-dashboard-after.webp', 'Later dashboard with one main team score, one reporting bar and a team summary', 'After']]}
-          problem="Four similar cards gave no clue what to check first."
-          decision="One team score leads the page."
-          tradeOff="Detail moved one click away."/>
-        <Decision skill="Information architecture" title="Merge three AI fields into one"
-          images={[['/showcase/zevian-memory.webp', 'Project Memory: one text box holding everything the AI reads, with an update button']]}
-          problem="Managers asked which of three fields changed the score."
-          decision="One text box holds everything the AI reads."
-          tradeOff="The AI gets less structure."/>
-        <Decision skill="Status design" title="Keep badges for exceptions"
-          images={[['/showcase/zevian-badges-before.webp', 'People list where every row has the same two green badges', 'Before'], ['/showcase/zevian-badges-after.webp', 'People list where only two people who need attention have a badge', 'After']]}
-          problem="Every row had the same two green badges."
-          decision="Badges appear only for exceptions."
-          tradeOff="No badge has to mean no problem."/>
-        <Decision skill="Employee trust" title="Show people how they are scored"
-          images={[['/showcase/zevian-submit.webp', 'Report form with the criteria and weights listed above the writing area']]}
-          problem="People resist a score when they cannot see how it works."
-          decision="Employees see the criteria first and can score a draft."
-          tradeOff="People may write to the criteria."/>
-      </ol>
-    </More>
-    <More summary="Technical setup">
-      <dl className="zevian-tech">
-        <div><dt>Data</dt><dd>SQL on Supabase, with three access levels.</dd></div>
-        <div><dt>API keys</dt><dd>Resend for invitation emails and Gemini for scoring.</dd></div>
-        <div><dt>Build</dt><dd>Next.js and React, built with Claude Code and Codex.</dd></div>
-      </dl>
-    </More>
+      <DecisionRow skill="Interaction design" title="Setup asks for one choice at a time"
+        images={[['/showcase/zevian-kpi-flow.webp', 'KPI setup before and after: one long form, then a two-step flow with presets and an AI builder']]}
+        problem="One long form asked for goals, rules and percentages."
+        decision="Two steps, with presets and importance levels."
+        tradeOff="Managers lost exact control of the weights."/>
+      <DecisionRow skill="Visual hierarchy" title="The dashboard has one starting point"
+        images={[['/showcase/zevian-dashboard-before.webp', 'Earlier dashboard with four equal metric cards and a flag on every row', 'Before'], ['/showcase/zevian-dashboard-after.webp', 'Later dashboard with one main team score, one reporting bar and a team summary', 'After']]}
+        problem="Four similar cards gave no clue what to check first."
+        decision="One team score leads the page."
+        tradeOff="Detail moved one click away."/>
+      <DecisionRow skill="Information architecture" title="One text box holds everything the AI reads"
+        images={[['/showcase/zevian-memory.webp', 'Project Memory: one text box holding everything the AI reads, with an update button']]}
+        problem="Managers asked which of three fields changed the score."
+        decision="The manager reads and updates it in one place."
+        tradeOff="The AI gets less structure."/>
+      <DecisionRow skill="Status design" title="Badges appear only for exceptions"
+        images={[['/showcase/zevian-badges-before.webp', 'People list where every row has the same two green badges', 'Before'], ['/showcase/zevian-badges-after.webp', 'People list where only two people who need attention have a badge', 'After']]}
+        problem="Every row had the same two green badges."
+        decision="A filled badge is a status. An outlined badge is a trend."
+        tradeOff="No badge has to mean no problem."/>
+      <DecisionRow skill="Employee trust" title="People see how they are scored"
+        images={[['/showcase/zevian-submit.webp', 'Report form with the criteria and weights listed above the writing area']]}
+        problem="People resist a score when they cannot see how it works."
+        decision="Employees see the criteria first and can score a draft."
+        tradeOff="People may write to the criteria."/>
+      <More summary="Technical setup">
+        <dl className="zevian-tech">
+          <div><dt>Data</dt><dd>SQL on Supabase, with three access levels.</dd></div>
+          <div><dt>API keys</dt><dd>Resend for invitation emails and Gemini for scoring.</dd></div>
+          <div><dt>Build</dt><dd>Next.js and React, built with Claude Code and Codex.</dd></div>
+        </dl>
+      </More>
+    </div>
   </>;
 }
 
 function InvestigateStage() {
   return <>
-    <DesignProblem skill="Evidence design" title="Separate the change from its cause"
+    <Decision skill="Evidence design" title="Four rounds separated the change from its cause"
       problem="Managers could see a drop. They could not see where or why."
       decision="Each finding shows what changed, where, why and what to do next.">
       <EvidenceSlider label="Four rounds of the Zevian finding" slideLabels={['Round 1', 'Round 2', 'Round 3', 'Final']}>
@@ -132,27 +130,29 @@ function InvestigateStage() {
           <figcaption><strong>Show where the change happened</strong><span>Heard: alerts are not enough. The finding shows where conversion broke.</span></figcaption>
         </figure>
       </EvidenceSlider>
-    </DesignProblem>
-    <DesignProblem skill="Interaction states" title="Design for missing and unfinished information"
-      image="/showcase/zevian-states.webp" alt="Two states of the finding drawer: one lists several possible causes, the other shows the source messages behind one cause"
-      problem="A finding can have many causes or none. Managers also leave notes unfinished."
-      decision="One drawer covers every case, shows missing records and keeps unsaved notes."/>
-    <DesignProblem skill="Flow design" title="Cut the setup work"
+    </Decision>
+    <Decision skill="Flow design" title="I cut two setup steps because teams wanted integrations"
       image="/showcase/zevian-setup-flow.webp" alt="Setup flow cut from four manual steps to findings that arrive on their own"
       problem="Teams wanted integrations and more business context."
-      decision="I cut two setup steps and designed for connected tools."/>
-    <DesignProblem skill="Edge cases" title="Ask only about unclear matches"
-      image="/showcase/zevian-match.webp" alt="Zevian asks which person J Rahman should be linked to, with two possible matches and a skip option"
-      problem="Two people can share a name."
-      decision="Clear matches are automatic. The manager confirms the rest."/>
+      decision="The design takes findings from connected tools. The manager starts at the review."/>
     <p className="zevian-system-link"><a href="#system">See the design system behind this version</a></p>
-    <More summary="Technical setup">
-      <dl className="zevian-tech">
-        <div><dt>Figma MCP</dt><dd>Gave Claude Code and Codex my tokens, components and screens.</dd></div>
-        <div><dt>References</dt><dd>Notion for the drawer, Attio for the rows.</dd></div>
-        <div><dt>Prototype</dt><dd>Front end only, on sample data.</dd></div>
-      </dl>
-    </More>
+    <div className="zevian-rows">
+      <DecisionRow skill="Interaction states" title="One drawer handles missing and unfinished information"
+        images={[['/showcase/zevian-states.webp', 'Two states of the finding drawer: one lists several possible causes, the other shows the source messages behind one cause']]}
+        problem="A finding can have many causes or none. Managers also leave notes unfinished."
+        decision="One drawer covers every case, shows missing records and keeps unsaved notes."/>
+      <DecisionRow skill="Edge cases" title="Managers confirm only unclear matches"
+        images={[['/showcase/zevian-match.webp', 'Zevian asks which person J Rahman should be linked to, with two possible matches and a skip option']]}
+        problem="Two people can share a name."
+        decision="Clear matches are automatic. The manager confirms the rest."/>
+      <More summary="Technical setup">
+        <dl className="zevian-tech">
+          <div><dt>Figma MCP</dt><dd>Gave Claude Code and Codex my tokens, components and screens.</dd></div>
+          <div><dt>References</dt><dd>Notion for the drawer, Attio for the rows.</dd></div>
+          <div><dt>Prototype</dt><dd>Front end only, on sample data.</dd></div>
+        </dl>
+      </More>
+    </div>
   </>;
 }
 
@@ -166,41 +166,41 @@ const answerSteps = [
 
 function AskStage() {
   return <>
-    <ol className="zevian-decisions">
-      <Decision skill="AI trust" title="Make every answer traceable"
-        images={[['/showcase/zevian-ask-answer.webp', 'Zevian Ask answering a question about a wrong refund period, with the source call record open below']]}
-        problem="A wrong answer can lead to a wrong decision about a person."
-        decision="Every answer links to its call, email or meeting."
-        tradeOff="Answers without a source are not shown."/>
-      <Decision skill="Failure states" title="Stop when there is no evidence"
-        images={[['/showcase/zevian-ask-declined.webp', 'Zevian Ask declines a salary question because the connected tools hold nothing on it']]}
-        problem="AI chats often answer without evidence."
-        decision="Ask says it found nothing and suggests other questions."
-        tradeOff="More questions go unanswered."/>
-      <Decision skill="Product scope" title="Use the tools teams already have"
+    <Decision skill="AI trust" title="Every answer links to its source"
+      image="/showcase/zevian-ask-answer.webp" alt="Zevian Ask answering a question about a wrong refund period, with the source call record open below"
+      problem="A wrong answer can lead to a wrong decision about a person."
+      decision="The call, email or meeting opens under the answer."
+      tradeOff="Answers without a source are not shown."/>
+    <Decision skill="Failure states" title="Ask stops when it has no evidence"
+      image="/showcase/zevian-ask-declined.webp" alt="Zevian Ask declines a salary question because the connected tools hold nothing on it"
+      problem="AI chats often answer without evidence."
+      decision="Ask says it found nothing and suggests other questions."
+      tradeOff="More questions go unanswered."/>
+    <div className="zevian-rows">
+      <DecisionRow skill="Product scope" title="Ask fits the tools teams already have"
         images={[['/showcase/zevian-ask-tools.webp', 'Connected tools: HubSpot, Gmail and Google Calendar, each with a switch']]}
         problem="Managers did not want another place to enter data."
         decision="Ask is designed around HubSpot, Gmail and Google Calendar. The demo uses sample connections."
         tradeOff="Answers depend on what those tools record."/>
-      <Decision skill="Notification design" title="Send the week’s changes on Monday"
+      <DecisionRow skill="Notification design" title="A Monday email shows the week’s changes"
         images={[['/showcase/zevian-ask-digest.webp', 'Monday digest with calls closed, close rate, missed call backs and changes for two people']]}
         problem="Managers did not need another dashboard."
-        decision="A Monday email shows what changed and who needs attention."
+        decision="The email shows what changed and who needs attention."
         tradeOff="There is less to browse."/>
-      <Decision skill="Responsible AI" title="Describe strengths without a score"
+      <DecisionRow skill="Responsible AI" title="Profiles describe strengths without a score"
         images={[['/showcase/zevian-ask-profile.webp', 'Profile of a sample agent with strengths, each linked to the records behind it']]}
         problem="Version 1 reduced a person to a number."
         decision="A profile lists up to three strengths, each backed by two records."
         tradeOff="Managers cannot rank people."/>
-    </ol>
-    <More summary="Technical setup">
-      <h5>How each answer is checked</h5>
-      <ol className="zevian-steps">{answerSteps.map(([name, text]) => <li key={name}><strong>{name}</strong><span>{text}</span></li>)}</ol>
-      <dl className="zevian-tech">
-        <div><dt>Build</dt><dd>React and Cloudflare Workers AI, built with AI agents.</dd></div>
-        <div><dt>Data</dt><dd>Invented sample data. No database or email.</dd></div>
-      </dl>
-    </More>
+      <More summary="Technical setup">
+        <h5>How each answer is checked</h5>
+        <ol className="zevian-steps">{answerSteps.map(([name, text]) => <li key={name}><strong>{name}</strong><span>{text}</span></li>)}</ol>
+        <dl className="zevian-tech">
+          <div><dt>Build</dt><dd>React and Cloudflare Workers AI, built with AI agents.</dd></div>
+          <div><dt>Data</dt><dd>Invented sample data. No database or email.</dd></div>
+        </dl>
+      </More>
+    </div>
   </>;
 }
 
@@ -263,8 +263,8 @@ export default function ZevianStages() {
 
   return <section className="zevian-stages" ref={section} aria-labelledby="stages">
     <div className="zevian-heading">
-      <h2 id="stages" tabIndex={-1}>Choose a product stage</h2>
-      <p>Open a version to see its decisions.</p>
+      <h2 id="stages" tabIndex={-1}>Each version taught me what to build next</h2>
+      <p>Choose a version to see its decisions.</p>
     </div>
     <div className="zevian-timeline" role="tablist" aria-label="Product stages" onKeyDown={onKeyDown}>
       {stages.map((stage, i) => <button key={stage.id} ref={node => { tabs.current[i] = node; }} type="button" role="tab" id={`tab-${stage.id}`}

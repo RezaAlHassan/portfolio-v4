@@ -23,12 +23,13 @@ This repository contains Reza Al Hasan's product-design portfolio. Preserve fact
 - Score and Ask lead with product decisions, because their visuals are weaker. Investigate leads with interface design. Keep Problem, Decision and Trade-off as the labels.
 - Score was vibe coded with SQL on Supabase. API keys connected the application with Resend. Keep this in a closed "Technical setup" accordion. The visible point is that Reza understood the data types and table fields, and this shaped the design. Field names come from `schema.sql` in the public `zevian-ai` repository.
 - Interviews (Reza, 27 December 2026; this replaces every "10+" note below): five in total. Version 1 started from Reza's assumption, then three interviews tested it: head of sales, outbound agency owner, startup founder. Two interviews were about version 2: growth partnerships manager, sales team lead. Use roles only. Never publish names or companies.
+- Readability pass approved by Reza (28 December 2026). `/zevian` uses six text sizes: 48, 36, 28, 22, 18 (body) and 16 (labels). It opens with one large Ask image. Each stage shows its two strongest decisions with full width screens. The others are one line rows that open. Section and decision headings state the takeaway. The feature chart sits behind "See all 11 features".
 - Use few tables and boards on `/zevian` (Reza, 27 December 2026). Two maps in `src/figma/ZevianMaps.jsx` carry the story. `ProcessMap`: assumptions, Score, Investigate, then Ask, which combines what both versions taught. No finding went straight into Ask. `FeatureLines`: what was cut, kept and added. The only table is the Score data fields. The interview board image is no longer on the page.
 - "Managers do not trust AI" and "the Ask AI feature was liked" come from Reza, not from the five interview files. Keep them without a role or a name until Reza says who said them.
 - Keep copy short: one sentence per problem, decision and trade-off. Method line: "iterative concept testing". Do not call it usability testing.
 - Do not list SQL, API keys or Resend under Ask. The public Ask demo has no database, API key or email.
 - Design system figures (39 base colours, 66 roles) and images come from the "Design System" page of the Zevian v4 Figma file.
-- `zevian-ask-editor.webp` is the Zevian cover on the homepage. `zevian-ask-editor-crop.webp` and `zevian-ask-editor-full.webp` are the same supplied screenshot on `/zevian`.
+- `zevian-ask-editor.webp` is the Zevian cover on the homepage. `zevian-ask-editor-crop.webp` is the same supplied screenshot and opens `/zevian`. The positioning section shows the landing page.
 - `public/showcase/zevian-ask-*.webp` are captures of the live demo on the flat backdrop.
 
 ## Visual and audit update (25 December 2026): these override everything below

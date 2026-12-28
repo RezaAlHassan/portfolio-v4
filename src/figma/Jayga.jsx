@@ -1095,18 +1095,6 @@ export default function Jayga(){return <div className="new-portfolio"><Portfolio
         </div>
         <div data-node-id="52:833" data-flow="row" className="fd-679">
           <ResponsiveArtifact width={548} height={647}><div data-node-id="52:772" data-name="A4 - 29" className="fd-680">
-            <p data-node-id="52:773" className="fd-681">
-              01 | Management
-            </p>
-            <div data-node-id="52:774" className="fd-682">
-              <p data-node-id="52:775" className="fd-683">
-                Management style
-              </p>
-              <div data-node-id="52:776" className="fd-684">
-                <p className="fd-685">{`Interfaces were used as source of truth and collaboration. `}</p>
-                <p className="fd-686">{`Logic and workflow first, build and iterate `}</p>
-              </div>
-            </div>
             <div data-node-id="52:777" className="fd-687">
               <p data-node-id="52:778" className="fd-688">
                 Develop

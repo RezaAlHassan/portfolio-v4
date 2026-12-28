@@ -108,10 +108,10 @@ function ProjectTooltip({ name, children }) {
 }
 
 const projects = [
-  { name: 'Zevian', description: 'An AI assistant for managers, with sources', metric: '5 interviews · 3 versions · Live demo', image: '/showcase/zevian-investigate-cover.webp', className: 'zevian', href: '/zevian', alt: 'Zevian Investigate finding: positive replies are unchanged and meetings are down 40 percent, on a blue background' },
-  { name: 'Orderific', description: 'Scaled a global multi-product restaurant management SaaS design system', metric: 'Six connected apps · Designer onboarding from 4 weeks to 2', image: '/showcase/orderific-cover.webp', className: 'orderific', href: '/orderific', alt: 'Orderific restaurant dashboard on an orange background' },
-  { name: 'Jayga', description: 'Led product design for warehouse storage, billing and delivery', metric: 'Shipped in 4 months against a 6-month deadline · UNDP first client', image: '/showcase/jayga-invoice-cover.webp', className: 'jayga', href: '/jayga', alt: 'Jayga invoice preview with storage dates, space used and amounts, on a green background' },
-  { name: 'Purno', description: 'Founding designer for a retail POS product ecosystem', metric: 'Funded by Antler + Orange Corners', image: '/showcase/purno-cover.webp', className: 'purno', href: '/purno', alt: 'Purno point of sale payment screen' },
+  { name: 'Zevian', tags: ['AI sales tool', 'Discovery', 'Product strategy'], metric: '5 interviews · 3 versions · Live demo', image: '/showcase/zevian-investigate-cover.webp', className: 'zevian', href: '/zevian', alt: 'Zevian version 2 finding: positive replies are unchanged and meetings are down 40 percent, on a blue background' },
+  { name: 'Orderific', tags: ['Restaurant SaaS', 'Design systems', 'Leadership'], metric: 'Six connected apps · Designer onboarding from 4 weeks to 2', image: '/showcase/orderific-cover.webp', className: 'orderific', href: '/orderific', alt: 'Orderific restaurant dashboard on an orange background' },
+  { name: 'Jayga', tags: ['Warehouse platform', 'Product strategy', 'Field research'], metric: 'Shipped in 4 months against a 6-month deadline · UNDP first client', image: '/showcase/jayga-invoice-cover.webp', className: 'jayga', href: '/jayga', alt: 'Jayga invoice preview with storage dates, space used and amounts, on a green background' },
+  { name: 'Purno', tags: ['Retail POS', 'Interface', 'Usability testing'], metric: 'Funded by Antler + Orange Corners', image: '/showcase/purno-cover.webp', className: 'purno', href: '/purno', alt: 'Purno point of sale payment screen' },
 ];
 
 export default function PortfolioHome() {
@@ -133,7 +133,7 @@ export default function PortfolioHome() {
           </div>
           <div className="portfolio-project-copy">
             <h2><a className="portfolio-project-link" href={project.href}>{project.name}</a></h2>
-            <p>{project.description}</p><p className="project-metric">{project.metric}</p>
+            <p className="portfolio-project-tags">{project.tags.map((tag, i) => <React.Fragment key={tag}>{i > 0 && ' '}<span>{tag}{i < project.tags.length - 1 && ' ·'}</span></React.Fragment>)}</p><p className="project-metric">{project.metric}</p>
           </div>
           </ProjectTooltip>
         </article>)}

@@ -24,18 +24,19 @@ const rounds = [
   { name: 'Round 3', src: 'round-3', ratio: '681/460', mark: [3, 16.5, 93.5, 18.3], title: 'Say when a cause is unconfirmed',
     alt: 'Round 3 finding: the cause is marked as unconfirmed, with two dated emails below it as evidence',
     heard: 'Managers do not trust AI.', changed: 'The cause states its doubt and shows its records.' },
-  { name: 'Final', src: 'round-4', ratio: '1500/1011', mark: [3.5, 55, 93.5, 26.5], title: 'Show the drop before any text',
-    alt: 'Final finding: replies stayed at 200 while meetings fell from 40 to 24, shown as two pairs of bars',
-    heard: 'Alerts are not enough. The sales team lead already had the numbers in a CRM and wanted the cause.', changed: 'Numbers and bars come first. Grey is before and blue is now.' },
+  { name: 'Final', src: 'round-4', ratio: '1500/1011', mark: [3.5, 42, 93.5, 39.5], title: 'Split the drop the way managers do',
+    alt: 'Final finding: replies stayed at 200 while meetings fell from 40 to 24, shown as two pairs of bars under three tabs: Funnel Stage, Audience and Responses',
+    heard: 'The sales team lead had the numbers in a CRM and wanted the cause. The growth partnerships manager looks for it in three places: sequencing, audience (ICP) and messages.',
+    changed: 'Three tabs follow that split: Funnel Stage, Audience and Responses. In the bars, grey is before and blue is now.' },
 ];
 
 export default function ZevianInvestigate() {
   return <Page nav={nav}>
     <VersionNav current="investigate"/>
-    <Intro title="Investigate: show managers what changed and why" version="investigate"
+    <Intro title="Version 2: show managers what changed and why" version="investigate"
       media={<Clip src="/zevian/investigate/demo.mp4" poster={image('demo-poster')} label="A manager opens a finding, checks the evidence and marks it reviewed"/>}
       facts={[['Focus', 'Craft and design decisions'], ['Time', 'Sep to Nov 2026'], ['Tools', 'Figma, Figma MCP, Claude Code, Codex'], ['Status', 'Interactive prototype, sample data']]}>
-      Version 2 shows where a drop started and what to do next.
+      It shows where a drop started and what to do next.
     </Intro>
     <Section id="rounds" title="Interviews shaped each design round" lead="I demoed the Figma prototype to a growth partnerships manager and a sales team lead. The outline marks what is new.">
       <ol className="zevian-rounds">{rounds.map(({ name, src, ratio, mark, title, alt, heard, changed }) => <li key={name}>
@@ -48,18 +49,18 @@ export default function ZevianInvestigate() {
       </li>)}</ol>
     </Section>
     <Section id="flow" title="The manager starts at the finding" lead="Zevian does the comparison first.">
-      <Diagram name="investigate-user-flow" note="Mapped from the finished prototype. Connected tools are designed only." alt="Investigate user flow. Zevian compares weekly numbers and outreach with past weeks. With enough history it creates a finding. The manager opens it and checks the evidence. A clear cause is marked reviewed and the decision is saved. An irrelevant finding is dismissed. An unclear cause needs context from the manager or the employee, then the manager checks again."/>
+      <Diagram name="investigate-user-flow" note="Mapped from the finished prototype. Connected tools are designed only." alt="Version 2 user flow. Zevian compares weekly numbers and outreach with past weeks. With enough history it creates a finding. The manager opens it and checks the evidence. A clear cause is marked reviewed and the decision is saved. An irrelevant finding is dismissed. An unclear cause needs context from the manager or the employee, then the manager checks again."/>
     </Section>
     <Section id="structure" title="Each level answers one question" lead="The manager never leaves the page.">
-      <Diagram name="investigate-structure" alt="Investigate structure. The weekly review has three levels. Findings list: what changed, next step, last update. Finding: numbers, evidence, possible cause, suggestion. On request: added context, source records, decision."/>
+      <Diagram name="investigate-structure" alt="Version 2 structure. The weekly review has three levels. Findings list: what changed, next step, last update. Finding: numbers, evidence, possible cause, suggestion. On request: added context, source records, decision."/>
     </Section>
     <Section id="finding" title="The finding follows the order managers think in">
-      <Annotated src={image('finding')} ratio="1500/1818" alt="A Zevian finding: a plain title, three numbers, a chart, a possible cause with its confidence and one suggestion"
+      <Annotated src={image('finding')} ratio="1500/1813" alt="A Zevian finding: a plain title, three numbers, a chart, a possible cause and one suggestion"
         notes={[
           [8, 'What happened?', 'One plain sentence, the impact and the dates.'],
           [22, 'How big is it?', 'Three numbers, each beside its past value.'],
           [38, 'Where did it happen?', 'Tabs for the stage, the audience and the replies.'],
-          [67, 'How sure is Zevian?', 'Confidence comes before the possible cause.'],
+          [67, 'What might explain it?', 'A possible cause and what is not confirmed.'],
           [85, 'What now?', 'One suggestion, then the manager’s choice.'],
         ]}/>
     </Section>
@@ -71,9 +72,12 @@ export default function ZevianInvestigate() {
           <p><span>After</span>People still reply with interest, but fewer book a meeting</p>
         </div>
       </Choice>
-      <Choice skill="AI trust" title="Confidence sits beside the claim" problem="A possible cause can read like a fact."
-        decision="A label shows how sure Zevian is. The line below says what is missing." tradeOff="Some findings end without a clear cause.">
-        <Frame src={image('confidence-low')} ratio="1500/400" mark={[1.2, 4, 97.6, 33]} alt="Low confidence: the new campaign does worse, but the data does not show why" caption="Low confidence: the change is real, the cause is unknown."/>
+      <Choice skill="AI trust" title="I tried a confidence level, then removed it" problem="A possible cause can read like a fact."
+        decision="Round 1 gave the finding a confidence level. By round 3, the cause says in words what is not confirmed."
+        why="I had not settled what makes confidence high. I was weighing two signals: clear evidence in one part of the problem, or the same evidence across several weeks."
+        tradeOff="Managers read a sentence where a label would be quicker.">
+        <Frame src={image('confidence-round-1')} ratio="1960/560" mark={[3.3, 76, 53, 13.5]} alt="Round 1 finding header with the line: low confidence, employee context requested" caption="Round 1: a confidence level."/>
+        <Frame src={image('confidence-round-3')} ratio="1960/560" mark={[3.3, 41.5, 92, 39.5]} alt="Round 3 finding: the cause says its impact on meetings booked is unconfirmed, with no confidence level" caption="Round 3: the doubt in words."/>
       </Choice>
       <Choice skill="Interaction states" title="The drawer opens short and grows on request" problem="A finding can hold several causes, emails and notes."
         decision="Causes, context and records open separately and stay as the manager left them." tradeOff="Some evidence stays closed until the manager opens it.">
@@ -88,7 +92,7 @@ export default function ZevianInvestigate() {
       </Choice>
       <Choice skill="Edge cases" title="Managers confirm only unclear matches" problem="Two people can share a name in uploaded data."
         decision="Clear matches are automatic. The manager confirms the rest or skips them." tradeOff="Skipped rows stay out of the findings.">
-        <Frame src={image('match')} ratio="1434/576" alt="Zevian asks which person J Rahman should be linked to, with two possible matches and a skip option"/>
+        <Frame src={image('match')} ratio="2100/842" alt="Zevian asks which person J Rahman should be linked to, with two possible matches and a skip option"/>
       </Choice>
     </Section>
     <Section id="states" title="I wrote rules for the cases a mockup hides" lead="These rules guided the prototype and the backend plan.">
@@ -107,7 +111,7 @@ export default function ZevianInvestigate() {
       <div className="zevian-phone"><Frame src={image('mobile')} ratio="1170/2322" alt="The same finding on a phone, using the full width of the screen"/></div>
     </Section>
     <Section id="system" title="One design system keeps every finding consistent" lead="I structured it in a three day sprint, then used it for every screen.">
-      <Shot src="/showcase/zevian-tokens.webp" alt="Zevian primitive colour tokens above the semantic background, text and border tokens that use them" caption="39 base colours feed 66 named roles, such as confidence and evidence."/>
+      <Shot src="/showcase/zevian-tokens.webp" alt="Zevian primitive colour tokens above the semantic background, text and border tokens that use them" caption="39 base colours feed 66 named roles."/>
     </Section>
     <Section id="components" title="Every control covers its states">
       <Shot src="/showcase/zevian-components.webp" alt="Zevian buttons in four states and several sizes, badges in five tones and text links in their states" caption="Buttons cover four states. Badges use five tones."/>

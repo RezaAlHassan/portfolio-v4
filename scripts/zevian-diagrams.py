@@ -119,8 +119,8 @@ def tree(key,title,root,areas,start=5):
       y=296+j*66;d.node(f'a{i}{j}',x+20,y,'sys',t,bw-40,50);last=y
       d.line([(rail,250+6),(rail,y),(x+20-(bw-40)/2-6,y)],arrow=False)
 tree('5-investigate-structure','Investigate structure','Weekly review',[('Findings list','What needs attention?',['What changed','Next step','Last update']),('Finding','What happened, and why?',['Numbers','Evidence','Possible cause','Suggestion']),('On request','What else do I need?',['Added context','Source records','Decision'])])
-tree('6-ask-structure','Ask structure','Zevian Ask',[('Ask','Get an answer',['Question box','People and weeks','Answer','Sources']),('Digest','See the week',['What changed','Needs attention','What is stuck']),('Activity','Look at a person',['Calls and emails','Meetings','Profile','Strengths']),('Tools','Control the data',['HubSpot','Gmail','Google Calendar'])])
-tree('7-score-structure','Score structure','Zevian Score',[('Entry','Join a team',['Sign up','Accept an invite','Onboarding']),('Manager','Review the team',['Dashboard','Reports','Projects','KPIs','People','Ask']),('Employee','Report and improve',['My dashboard','My KPIs','My reports','Submit a report']),('Settings','Control access',['Organisation','Account','Invitations'])])
+tree('6-ask-structure','Ask structure','Version 3',[('Ask','Get an answer',['Question box','People and weeks','Answer','Sources']),('Digest','See the week',['What changed','Needs attention','What is stuck']),('Activity','Look at a person',['Calls and emails','Meetings','Profile','Strengths']),('Tools','Control the data',['HubSpot','Gmail','Google Calendar'])])
+tree('7-score-structure','Score structure','Version 1',[('Entry','Join a team',['Sign up','Accept an invite','Onboarding']),('Manager','Review the team',['Dashboard','Reports','Projects','KPIs','People','Ask']),('Employee','Report and improve',['My dashboard','My KPIs','My reports','Submit a report']),('Settings','Control access',['Organisation','Account','Invitations'])])
 # 8 data
 d=out['8-score-data-structure']=D(1200,168,'Score data structure','Organisation, people, projects, KPIs, reports, criterion scores.')
 for i,t in enumerate(['Organisation','People','Projects','KPIs','Reports','Criterion\nscores']):
@@ -187,8 +187,8 @@ def talltree(key,root,areas):
       z=y+66+j*56;d.node(f'a{i}{j}',262,z,'sys',t,300,44);d.line([(88,y+39),(88,z),(106,z)],arrow=False)
     y+=76+len(items)*56+30
 T={'5-investigate-structure':('Weekly review',[('Findings list','What needs attention?',['What changed','Next step','Last update']),('Finding','What happened, and why?',['Numbers','Evidence','Possible cause','Suggestion']),('On request','What else do I need?',['Added context','Source records','Decision'])]),
-'6-ask-structure':('Zevian Ask',[('Ask','Get an answer',['Question box','People and weeks','Answer','Sources']),('Digest','See the week',['What changed','Needs attention','What is stuck']),('Activity','Look at a person',['Calls and emails','Meetings','Profile','Strengths']),('Tools','Control the data',['HubSpot','Gmail','Google Calendar'])]),
-'7-score-structure':('Zevian Score',[('Entry','Join a team',['Sign up','Accept an invite','Onboarding']),('Manager','Review the team',['Dashboard','Reports','Projects','KPIs','People','Ask']),('Employee','Report and improve',['My dashboard','My KPIs','My reports','Submit a report']),('Settings','Control access',['Organisation','Account','Invitations'])])}
+'6-ask-structure':('Version 3',[('Ask','Get an answer',['Question box','People and weeks','Answer','Sources']),('Digest','See the week',['What changed','Needs attention','What is stuck']),('Activity','Look at a person',['Calls and emails','Meetings','Profile','Strengths']),('Tools','Control the data',['HubSpot','Gmail','Google Calendar'])]),
+'7-score-structure':('Version 1',[('Entry','Join a team',['Sign up','Accept an invite','Onboarding']),('Manager','Review the team',['Dashboard','Reports','Projects','KPIs','People','Ask']),('Employee','Report and improve',['My dashboard','My KPIs','My reports','Submit a report']),('Settings','Control access',['Organisation','Account','Invitations'])])}
 for k,a in T.items():talltree(k,*a)
 d,n=tall('8-score-data-structure',0)
 ks=['Organisation','People','Projects','KPIs','Reports','Criterion scores'];d.h=50+5*94+50

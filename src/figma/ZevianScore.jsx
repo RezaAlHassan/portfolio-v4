@@ -25,10 +25,10 @@ const fields = [
 export default function ZevianScore() {
   return <Page nav={nav}>
     <VersionNav current="score"/>
-    <Intro title="Score: test if AI could review weekly reports" version="score"
-      media={<Shot src="/showcase/zevian-dashboard-after.webp" alt="Zevian Score dashboard with one main team score, one reporting bar and a team summary"/>}
+    <Intro title="Version 1: test if AI could review weekly reports" version="score"
+      media={<Shot src="/showcase/zevian-dashboard-after.webp" alt="Zevian version 1 dashboard with one main team score, one reporting bar and a team summary"/>}
       facts={[['Focus', 'Vibe coding and technical'], ['Time', 'Feb to Aug 2026'], ['Build', 'Next.js, React, Supabase'], ['Status', 'Working demo, sample data']]}>
-      Version 1 came first. Managers write the goals, employees send a weekly report and AI scores it.
+      Managers write the goals, employees send a weekly report and AI scores it.
     </Intro>
     <Section id="start" title="I started with a full HR system" lead="The first plan covered attendance, leave, tasks, calendars, approvals and work policies.">
       <Shot src="/showcase/zevian-hr-schema.webp" alt="Supabase tables for the first plan: activities, employees, roles and departments, with their fields and types" caption="Supabase tables for the first plan."/>
@@ -54,7 +54,7 @@ export default function ZevianScore() {
       </div>
     </Section>
     <Section id="data" title="The data told me what each screen could do" lead="I learned each field and its type before I designed the screens.">
-      <Diagram name="score-data-structure" alt="Score data structure: organisation, people, projects, KPIs, reports, then criterion scores."/>
+      <Diagram name="score-data-structure" alt="Version 1 data structure: organisation, people, projects, KPIs, reports, then criterion scores."/>
       <p>Each criterion has its own row, so a manager can follow one skill over time.</p>
     </Section>
     <Section id="fields" title="Four fields shaped the design">
@@ -64,10 +64,10 @@ export default function ZevianScore() {
       </table></div>
     </Section>
     <Section id="structure" title="Managers and employees get separate spaces" lead="They need different information, so each role has its own navigation.">
-      <Diagram name="score-structure" note="Mapped from the routes in the finished product." alt="Zevian Score structure. Entry: sign up, accept an invite, onboarding. Manager: dashboard, reports, projects, KPIs, people, Ask. Employee: my dashboard, my KPIs, my reports, submit a report. Settings: organisation, account, invitations."/>
+      <Diagram name="score-structure" note="Mapped from the routes in the finished product." alt="Zevian version 1 structure. Entry: sign up, accept an invite, onboarding. Manager: dashboard, reports, projects, KPIs, people, Ask. Employee: my dashboard, my KPIs, my reports, submit a report. Settings: organisation, account, invitations."/>
     </Section>
     <Section id="flow" title="One report moves through three hands">
-      <Diagram name="score-user-flow" alt="Score user flow. The employee opens a KPI, writes the report and scores the draft, fixes any gaps and submits. Rules check the numbers and AI scores the writing. Repeated or vague reports get a flag. The manager opens the report, marks it reviewed or changes the score with a reason, and feedback is shared."/>
+      <Diagram name="score-user-flow" alt="Version 1 user flow. The employee opens a KPI, writes the report and scores the draft, fixes any gaps and submits. Rules check the numbers and AI scores the writing. Repeated or vague reports get a flag. The manager opens the report, marks it reviewed or changes the score with a reason, and feedback is shared."/>
     </Section>
     <Section id="scoring" title="The score had to be proven">
       <Choice skill="AI behaviour" title="AI reviews the writing, never the numbers"
@@ -152,7 +152,7 @@ export default function ZevianScore() {
         ['AI output', 'The first prompt answered “Fine.” I rewrote it to explain each gap in two or three sentences.'],
       ]}/></Technical>
     </Section>
-    <Section id="failed" title="Three interviews corrected my assumptions" lead="I demoed Score to a head of sales, an outbound agency owner and a startup founder.">
+    <Section id="failed" title="Three interviews corrected my assumptions" lead="I demoed version 1 to a head of sales, an outbound agency owner and a startup founder.">
       <ol className="zevian-story">
         {[['Reports show real work', 'Employees describe their week honestly.', 'Self reports are biased.'],
           ['A score is a fair start', 'Managers see a neutral number before they judge.', 'A score hides the real data.'],

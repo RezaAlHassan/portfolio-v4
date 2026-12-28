@@ -291,7 +291,7 @@ function ProductOrderificCase() {
           <h2>Properties and names for handoff.</h2>
           <p className="lead narrow">Standard frame names and written rules helped engineers and automated tools identify the right interface across the app suite.</p>
           <ComparisonGrid className="product-decision-list"><article><span>Identification</span><h3>Unique frame names</h3><p>Use one naming pattern so automated tools and people can find the same screen.</p></article><article><span>Components</span><h3>Reusable input states</h3><p>Keep input type, helper text, content and state inside component properties.</p></article><article><span>Governance</span><h3>Rules before handoff</h3><p>Document token layers, component states, RTL behaviour and review checks.</p></article></ComparisonGrid>
-          <EvidenceGrid className="product-other-proof"><figure><ExpandableImage src="/orderific/component-playground.png" alt="Orderific input component playground showing type, state, helper and variable mode properties" caption="The component playground exposes input properties and states used across screens."/><figcaption>Reusable component properties</figcaption></figure><figure><ExpandableImage src="/orderific/governance.png" alt="Orderific documentation page about token structure and naming conventions" caption="Documentation for token layers and naming rules."/><figcaption>Documentation and naming rules</figcaption></figure></EvidenceGrid>
+          <EvidenceGrid className="product-other-proof"><figure><ExpandableImage src="/orderific/component-playground.png" alt="Orderific input component playground showing type, state, helper and variable mode properties" caption="The component playground exposes input properties and states used across screens."/><figcaption>Reusable component properties</figcaption></figure></EvidenceGrid>
         </div>
       </section>
 
@@ -420,7 +420,7 @@ function ZevianCase({ portfolio = 'design' }) {
           <div><dt>Role</dt><dd>Product designer</dd></div>
           <div><dt>Scope</dt><dd>Strategy · UX · UI</dd></div>
           <div><dt>Research</dt><dd>Interviews · Prototype feedback</dd></div>
-          <div><dt>Status</dt><dd>Prototype, stopped<br/>Followed by Zevian Ask</dd></div>
+          <div><dt>Status</dt><dd>Prototype, stopped<br/>Followed by version 3</dd></div>
         </dl>
         <a className="zevian-sidebar-next" href={portfolio === 'product' ? '/product/orderific' : '/orderific'}>Next project <ArrowUpRight/></a>
       </aside>
@@ -432,7 +432,7 @@ function ZevianCase({ portfolio = 'design' }) {
 
       {portfolio === 'product' && <section className="case-section case-wrap product-outcome case-story-section" id="outcome">
         <div className="case-index">Outcome / current stage</div>
-        <div className="case-content"><h2>A new direction, then a stop.</h2><p className="lead narrow">Discovery moved Zevian away from employee scoring toward manager-led investigation. After five interviews showed that managers already had the numbers and needed the cause, I stopped building this version. {modern && 'The next version, Zevian Ask, answers questions from tools the team already uses. '}Zevian has no paying customers.</p></div>
+        <div className="case-content"><h2>A new direction, then a stop.</h2><p className="lead narrow">Discovery moved Zevian away from employee scoring toward manager-led investigation. After five interviews showed that managers already had the numbers and needed the cause, I stopped building this version. {modern && 'Version 3 answers questions from tools the team already uses. '}Zevian has no paying customers.</p></div>
       </section>}
 
       <section className="case-section case-wrap overview case-story-section" id="overview">
@@ -732,7 +732,6 @@ function OrderificCase() {
           <h2>Names and checks for design, QA and engineering.</h2>
           <div className="governance-grid case-story-stack">
             <div><p className="lead">I hired and mentored two junior designers, trained QA, and documented naming and handoff rules so files were ready for engineers and automated development.</p><ul><li>Standard names for files, frames and components</li><li>Three levels of design tokens</li><li>One clear source for every component</li><li>Checks for states, content, RTL and dark mode</li></ul></div>
-            <OrderificImage src="/orderific/governance.png" alt="A page from the Orderific design rules document" caption="Guide page with component and handoff checks."/>
           </div>
         </div>
       </section>
@@ -1052,7 +1051,7 @@ function JaygaCase({ portfolio = 'design' }) {
 function AboutMe() {
   const modern = React.useContext(PortfolioDesignContext);
   const experience = [
-    { company: 'Zevian', role: 'Product designer · My product/startup', duration: 'Feb 2026 – Present', summary: 'Designed an AI tool that helps managers understand their team, in three versions, one after the other.', outcome: 'Three managers used the latest version, Zevian Ask, and all three liked it.' },
+    { company: 'Zevian', role: 'Product designer · My product/startup', duration: 'Feb 2026 – Present', summary: 'Designed an AI tool that helps managers understand their team, in three versions, one after the other.', outcome: 'Three managers used version 3 and all three liked it.' },
     { company: 'AutomatedPros · Orderific', role: 'Product designer', duration: 'Jun 2025 – Aug 2026', summary: 'Built a design system across six connected restaurant apps.', outcome: 'Reduced component detachment and cut designer onboarding from 4 weeks to 2.' },
     { company: 'Jayga', role: 'Product lead · Design', duration: 'Nov 2023 – Aug 2025', summary: 'Designed storage, billing and delivery workflows with four engineers and the founder.', outcome: 'Delivered the 2024 storage release in 4 months against a 6-month deadline.' },
     { company: 'Purno', role: 'Product designer · Contract', duration: 'May 2024 – May 2025', summary: 'Designed a retail POS connecting checkout, inventory and reporting.', outcome: 'The design prototype supported $10K seed funding from Orange Corners.' },

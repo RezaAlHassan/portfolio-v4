@@ -5,14 +5,14 @@ const signs = { add: '+', cut: '−', optional: '○' };
 const words = { add: 'Add', cut: 'Cut', optional: 'Make optional' };
 
 const rounds = [
-  { name: '1. Score', summary: 'AI scores weekly reports', count: '3 interviews', people: 'Head of sales, outbound agency owner, startup founder', learned: [
+  { name: 'Version 1', summary: 'AI scores weekly reports', count: '3 interviews', people: 'Head of sales, outbound agency owner, startup founder', learned: [
     ['Self reports are biased', [['cut', 'Weekly reports']]],
     ['A score hides the real data', [['cut', 'AI score'], ['add', 'Real numbers']]],
     ['Managers do not trust AI', [['add', 'Sources']]],
     ['Teams want integrations', [['add', 'Connected tools']]],
-    ['The Ask AI feature was liked', [['add', 'Ask']]],
+    ['The Ask AI feature was liked', [['add', 'Ask AI']]],
   ] },
-  { name: '2. Investigate', summary: 'Shows what changed and why', count: '2 interviews', people: 'Growth partnerships manager, sales team lead', learned: [
+  { name: 'Version 2', summary: 'Shows what changed and why', count: '2 interviews', people: 'Growth partnerships manager, sales team lead', learned: [
     ['The first signal is a change from normal', [['add', 'Pattern analysis']]],
     ['After a drop, listen to calls or talk to the rep', [['add', 'Call transcripts'], ['optional', 'Employee context']]],
     ['Alerts are not enough. Find the cause', [['add', 'Possible causes']]],
@@ -42,7 +42,7 @@ export function ProcessMap() {
       </div>
       <Learned learned={learned}/>
     </div>)}
-    <div className="zevian-map-result"><h3>3. Ask</h3><p>Designed last: plain questions, real numbers, linked sources, patterns, connected tools and call records.</p></div>
+    <div className="zevian-map-result"><h3>Version 3</h3><p>Designed last: plain questions, real numbers, linked sources, patterns, connected tools and call records.</p></div>
   </div>;
 }
 
@@ -54,7 +54,7 @@ const features = [
   ['Setup flow', ['on', 'cut', '']],
   ['Employee context (optional)', ['', 'optional', '']],
   ['Links to sources', ['on', 'on', 'on']],
-  ['Ask feature', ['on', 'skip', 'on']],
+  ['Ask AI feature', ['on', 'skip', 'on']],
   ['Real numbers', ['', 'on', 'on']],
   ['Pattern analysis', ['', 'on', 'on']],
   ['Connected tools', ['', 'on', 'on']],
@@ -66,7 +66,7 @@ export function FeatureLines() {
   return <div className="zevian-lines" role="table" aria-label="Features in each version">
     <div className="zevian-line is-head" role="row">
       <span role="columnheader"><span className="zevian-sr">Feature</span></span>
-      {['Score', 'Investigate', 'Ask'].map(name => <span role="columnheader" key={name}>{name}</span>)}
+      {['Version 1', 'Version 2', 'Version 3'].map(name => <span role="columnheader" key={name}>{name}</span>)}
     </div>
     {features.map(([name, cells]) => <div className={`zevian-line${cells.includes('cut') ? ' is-cut' : ''}`} role="row" key={name}>
       <span className="zevian-line-name" role="rowheader"><strong>{name}</strong></span>

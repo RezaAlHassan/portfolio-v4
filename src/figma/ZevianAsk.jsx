@@ -13,29 +13,21 @@ const nav = [
   { href: '#results', label: 'Results' },
 ];
 
-const answerSteps = [
-  ['Limit the search', 'Only the chosen people, dates and tools are read.'],
-  ['Count in code', 'Call totals and rates are calculated, never guessed by the AI.'],
-  ['Check coverage', 'If the records do not cover the question, Ask stops here.'],
-  ['Find the records', 'Keyword and meaning search run together. Weak matches are cut.'],
-  ['Answer with sources', 'An answer with a missing or invented source is thrown away.'],
-];
-
 export default function ZevianAsk() {
   return <Page nav={nav}>
     <VersionNav current="ask"/>
-    <Intro title="Ask: answer managers’ questions with sources" name="Ask" url="https://zevian-ask.rezahasan1198.workers.dev/#ask"
+    <Intro title="Ask: answer managers’ questions with sources" version="ask"
       media={<Shot src="/showcase/zevian-ask-editor-crop.webp" alt="Zevian Ask editor with a question box and four suggested questions about a team"/>}
       facts={[['Focus', 'Discovery to product'], ['Time', 'Dec 2026'], ['Build', 'Vibe coded in React'], ['Status', 'Live demo, sample data']]}>
-      Version 3 came last, after I iterated versions 1 and 2. A manager asks about the team in plain language, and Ask links each answer to its source.
+      Version 3 lets a manager ask about the team in plain language.
     </Intro>
-    <Section id="discovery" title="Five interviews turned my assumptions into Ask" lead="I used iterative concept testing. I designed and iterated version 1, then version 2, and finally designed version 3.">
+    <Section id="discovery" title="Five interviews turned my assumptions into Ask" lead="My method was iterative concept testing.">
       <ProcessMap/>
     </Section>
-    <Section id="features" title="I cut the AI score because it hid the real data" lead="Each line is a feature. A cross marks where I cut it.">
+    <Section id="features" title="I cut four features and carried six into Ask" lead="Each line is a feature. A cross marks where I cut it.">
       <FeatureLines/>
     </Section>
-    <Section id="first" title="The first Ask was a small feature inside Score" lead="It answered from weekly reports only. It was liked in interviews, so I kept the idea and rebuilt it after both rounds.">
+    <Section id="first" title="The first Ask was a small feature inside Score" lead="I kept the idea and rebuilt it as its own product.">
       <Pair images={[
         ['/showcase/zevian-ask-first-empty.webp', 'First Ask screen with a question box and four suggested questions', 'It suggested questions it could answer.'],
         ['/showcase/zevian-ask-first-reading.webp', 'First Ask screen reading reports after a question', 'It showed the search step.'],
@@ -45,20 +37,20 @@ export default function ZevianAsk() {
         problem="A call centre manager pasted team numbers into ChatGPT. The answer was confident and sometimes wrong."
         decision="Ask read only the chosen people and weeks, and named the reports it used."
         why="A general AI answers anything. A limited one can show where each answer came from."
-        tradeOff="Reports are biased, so the answers were too. Ask now reads calls, emails and meetings."/>
+        tradeOff="It could not see calls, emails or meetings."/>
     </Section>
     <Section id="flow" title="Every question ends in evidence or a clear stop">
       <Diagram name="ask-user-flow" note="Mapped from the live demo." alt="Ask user flow. The manager chooses people and weeks and asks a question. Ask searches the chosen tools. If the records do not cover it, Ask stops and suggests other questions. If they do, it writes an answer. An answer without a real source is discarded. The manager reads the answer, opens the call, email or meeting, then asks again or finishes."/>
     </Section>
     <Section id="structure" title="Four pages, with the question first" lead="Ask opens by default. The other pages support the answer.">
-      <Diagram name="ask-structure" note="Mapped from the live demo." alt="Zevian Ask structure. Ask: question box, people and weeks, answer, sources. Digest: what changed, who needs attention, what is stuck. Activity: calls and emails, meetings, profile, strengths. Tools: HubSpot, Gmail, Google Calendar."/>
+      <Diagram name="ask-structure" alt="Zevian Ask structure. Ask: question box, people and weeks, answer, sources. Digest: what changed, who needs attention, what is stuck. Activity: calls and emails, meetings, profile, strengths. Tools: HubSpot, Gmail, Google Calendar."/>
     </Section>
     <Section id="decisions" title="I decided when AI should answer and when it should stop">
       <Choice skill="AI trust" title="Every answer links to its source"
         image="/showcase/zevian-ask-answer.webp" alt="Zevian Ask answering a question about a wrong refund period, with the source call record open below"
         problem="A wrong answer can lead to a wrong decision about a person."
         decision="The call, email or meeting opens under the answer."
-        why="Managers told me they do not trust AI. The source lets them check it."
+        why="The manager can check the claim without leaving the page."
         tradeOff="Answers without a source are not shown."/>
       <Choice skill="Failure states" title="Ask stops when it has no evidence"
         image="/showcase/zevian-ask-declined.webp" alt="Zevian Ask declines a salary question because the connected tools hold nothing on it"
@@ -70,7 +62,6 @@ export default function ZevianAsk() {
         image="/showcase/zevian-ask-tools.webp" alt="Connected tools: HubSpot, Gmail and Google Calendar, each with a switch"
         problem="Managers did not want another place to enter data."
         decision="Ask is designed around HubSpot, Gmail and Google Calendar. The demo uses sample connections."
-        why="Interviewees asked for integrations in both rounds."
         tradeOff="Answers depend on what those tools record."/>
       <Choice skill="Notification design" title="A Monday email shows the week’s changes"
         image="/showcase/zevian-ask-digest.webp" alt="Monday digest with calls closed, close rate, missed call backs and changes for two people"
@@ -85,16 +76,13 @@ export default function ZevianAsk() {
         why="Records that disagree can remove a strength."
         tradeOff="Managers cannot rank people."/>
       <Technical>
-        <h3>How each answer is checked</h3>
-        <ol className="zevian-steps">{answerSteps.map(([name, text]) => <li key={name}><strong>{name}</strong><span>{text}</span></li>)}</ol>
-        <Tech items={[['Build', 'React and Cloudflare Workers AI, built with AI agents.'], ['Data', 'Invented sample data. No database or email.']]}/>
+        <Tech items={[['Search', 'Keyword and meaning search run together. Weak matches are cut.'], ['Numbers', 'Call totals and rates are calculated in code, never guessed by the AI.'], ['Build', 'Cloudflare Workers AI, with no database or email.']]}/>
       </Technical>
     </Section>
-    <Section id="message" title="Replies rose from 0.3% to 6% as I refined the message" lead="I tested six value propositions across 400 outreach messages.">
+    <Section id="message" title="I tested six value propositions" lead="I refined the wording as I sent 400 outreach messages.">
       <Shot src="/showcase/zevian-landing.webp" alt="Zevian landing page with the headline Know where your company needs you above a question box" caption="The landing page leads with the manager’s question."/>
     </Section>
-    <Section id="results" title="All three managers who used Ask liked it"
-      lead="One said it is really helpful even with a 4 person team. Next, I will build the most requested connections from the early access form, then launch."/>
-    <NextVersion id="score" text="Go back to where it started"/>
+    <Section id="results" title="One manager found it really helpful, even with a 4 person team"/>
+    <NextVersion id="score" text="See where it started"/>
   </Page>;
 }

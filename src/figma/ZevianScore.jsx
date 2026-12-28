@@ -1,10 +1,8 @@
 import React from 'react';
-import { RoundMap } from './ZevianMaps';
 import { Choice, Diagram, Intro, NextVersion, Notes, Page, Pair, Section, Shot, Tech, Technical, VersionNav } from './ZevianParts';
 
 const nav = [
   { href: '#start', label: 'First plan' },
-  { href: '#assumptions', label: 'Assumptions' },
   { href: '#scope', label: 'Planned features' },
   { href: '#data', label: 'Data' },
   { href: '#structure', label: 'Structure' },
@@ -27,10 +25,10 @@ const fields = [
 export default function ZevianScore() {
   return <Page nav={nav}>
     <VersionNav current="score"/>
-    <Intro title="Score: test if AI could review weekly reports" name="Score" url="https://demo.zevian.co/dashboard"
-      media={<Shot src="/showcase/zevian-dashboard-after.webp" alt="Zevian Score dashboard with one main team score, one reporting bar and a team summary" caption="One team score, one reporting bar and a short team summary."/>}
+    <Intro title="Score: test if AI could review weekly reports" version="score"
+      media={<Shot src="/showcase/zevian-dashboard-after.webp" alt="Zevian Score dashboard with one main team score, one reporting bar and a team summary"/>}
       facts={[['Focus', 'Vibe coding and technical'], ['Time', 'Feb to Aug 2026'], ['Build', 'Next.js, React, Supabase'], ['Status', 'Working demo, sample data']]}>
-      Version 1 came first. Managers write the goals. Employees send a weekly report. AI scores the report and quotes the line behind each score.
+      Version 1 came first. Managers write the goals, employees send a weekly report and AI scores it.
     </Intro>
     <Section id="start" title="I started with a full HR system" lead="The first plan covered attendance, leave, tasks, calendars, approvals and work policies.">
       <Shot src="/showcase/zevian-hr-schema.webp" alt="Supabase tables for the first plan: activities, employees, roles and departments, with their fields and types" caption="Supabase tables for the first plan."/>
@@ -41,21 +39,11 @@ export default function ZevianScore() {
         ['/showcase/zevian-survey-features.webp', 'Survey chart: task and project management 7 of 12, attendance, leave, communication, roles and reports 5 each, employee directory 4', 'Most important features, 12 responses.'],
       ]}/>
     </Section>
-    <Section id="assumptions" title="Score was built on three assumptions" lead="The interviews came later and proved each one wrong or incomplete.">
-      <ol className="zevian-story">
-        {[['Reports show real work', 'Employees describe their week honestly.', 'Self reports are biased.'],
-          ['A score is a fair start', 'Managers see a neutral number before they judge.', 'A score hides the real data.'],
-          ['Managers will accept AI', 'A quote behind each score is enough proof.', 'Managers do not trust AI. They want the source.']].map(([name, belief, heard]) => <li key={name}>
-          <h3>{name}</h3><dl><div><dt>I assumed</dt><dd>{belief}</dd></div><div><dt>I heard</dt><dd>{heard}</dd></div></dl>
-        </li>)}
-      </ol>
-    </Section>
     <Section id="scope" title="I built the scoring loop first and left the rest" lead="A short survey of managers also shaped the scope before the build. Four of five said they would try it at $8 per user a month.">
       <div className="zevian-scope">
         <div><h3>Built</h3><ul>
           <li><strong>AI score with a quote</strong> A finance manager worried that employees could manipulate results.</li>
           <li><strong>Manager override</strong> A call centre manager asked for a manual review before the final score.</li>
-          <li><strong>Number targets</strong> Managers wanted real numbers beside the scores.</li>
           <li><strong>Access levels and invitations</strong> Managers see only their own teams.</li>
         </ul></div>
         <div><h3>Left for later</h3><ul>
@@ -79,7 +67,7 @@ export default function ZevianScore() {
       <Diagram name="score-structure" note="Mapped from the routes in the finished product." alt="Zevian Score structure. Entry: sign up, accept an invite, onboarding. Manager: dashboard, reports, projects, KPIs, people, Ask. Employee: my dashboard, my KPIs, my reports, submit a report. Settings: organisation, account, invitations."/>
     </Section>
     <Section id="flow" title="One report moves through three hands">
-      <Diagram name="score-user-flow" note="Mapped from the finished product." alt="Score user flow. The employee opens a KPI, writes the report and scores the draft, fixes any gaps and submits. Rules check the numbers and AI scores the writing. Repeated or vague reports get a flag. The manager opens the report, marks it reviewed or changes the score with a reason, and feedback is shared."/>
+      <Diagram name="score-user-flow" alt="Score user flow. The employee opens a KPI, writes the report and scores the draft, fixes any gaps and submits. Rules check the numbers and AI scores the writing. Repeated or vague reports get a flag. The manager opens the report, marks it reviewed or changes the score with a reason, and feedback is shared."/>
     </Section>
     <Section id="scoring" title="The score had to be proven">
       <Choice skill="AI behaviour" title="AI reviews the writing, never the numbers"
@@ -91,14 +79,13 @@ export default function ZevianScore() {
       <Choice skill="AI safety" title="Every claim needs proof"
         image="/showcase/zevian-proof.webp" alt="One scored criterion with a quote from the report as evidence and a coaching note below"
         problem="People could win points with polished writing."
-        decision="Each score points to a quote. Vague claims score less."
+        decision="Each score points to a quote from the report."
         why="A score with a quote holds up in a review."
         tradeOff="Good work with little detail scores lower."/>
       <Choice skill="Human control" title="Managers can overrule the AI"
         image="/showcase/zevian-override.webp" alt="Score override window with a new score and a required reason"
         problem="Managers will not trust a score they cannot change."
         decision="Managers can change any score and must give a reason."
-        why="Both scores stay on record, so patterns show over time."
         tradeOff="Each change takes extra effort."/>
     </Section>
     <Section id="rules" title="Rules catch weak or gamed reports">
@@ -160,14 +147,19 @@ export default function ZevianScore() {
         ['3. Build and correct', 'Claude Code and Codex wrote most of the code. I tested the output and corrected the logic.'],
       ]}/>
       <Technical><Tech items={[
-        ['Data', 'SQL on Supabase, with three access levels. Each organisation sees only its own rows.'],
+        ['Data', 'Three access levels. Each organisation sees only its own rows.'],
         ['API keys', 'Resend for invitation emails and Gemini for scoring.'],
-        ['Build', 'Next.js and React, built with Claude Code and Codex.'],
         ['AI output', 'The first prompt answered “Fine.” I rewrote it to explain each gap in two or three sentences.'],
       ]}/></Technical>
     </Section>
-    <Section id="failed" title="Three interviews showed what to cut" lead="I demoed Score to a head of sales, an outbound agency owner and a startup founder.">
-      <RoundMap index={0}/>
+    <Section id="failed" title="Three interviews corrected my assumptions" lead="I demoed Score to a head of sales, an outbound agency owner and a startup founder.">
+      <ol className="zevian-story">
+        {[['Reports show real work', 'Employees describe their week honestly.', 'Self reports are biased.'],
+          ['A score is a fair start', 'Managers see a neutral number before they judge.', 'A score hides the real data.'],
+          ['Managers will accept AI', 'A quote behind each score is enough proof.', 'Managers do not trust AI. They want the source.']].map(([name, belief, heard]) => <li key={name}>
+          <h3>{name}</h3><dl><div><dt>I assumed</dt><dd>{belief}</dd></div><div><dt>I heard</dt><dd>{heard}</dd></div></dl>
+        </li>)}
+      </ol>
     </Section>
     <NextVersion id="investigate" text="Next, I designed version 2"/>
   </Page>;

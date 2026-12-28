@@ -984,7 +984,7 @@ export default function Jayga(){return <div className="new-portfolio"><Portfolio
         </div></ResponsiveArtifact>
         <div data-node-id="43:605" className="fd-623">
           <h2 id="jayga-grid-assignment" tabIndex={-1} className="fd-387">Grid assignment</h2>
-          <p className="fd-388 case-lead">Batch assignment did not fit uneven or partly filled spaces. I kept quantity splits on one item card and used individual grid confirmations. The trade-off was more confirmations, with each placement visible before the next.</p>
+          <p className="fd-388 case-lead">The trade-off was more confirmations, with each placement visible before the next.</p>
           <Showcase tone="green" src={imgAssignGrids1} alt="Jayga admin screen for splitting items across warehouse grids, with design callouts"/>
           <p data-node-id="43:603" className="fd-627 case-caption">
             The Assigned tag tracks placed units while the backend occupancy count catches up.
@@ -1091,7 +1091,7 @@ export default function Jayga(){return <div className="new-portfolio"><Portfolio
           <h2 id="jayga-collaboration" tabIndex={-1} data-node-id="32:173" className="fd-677">
             Collaboration
           </h2>
-          <p data-node-id="32:174" className="fd-678 case-lead">{`I owned the roadmap and backlog; the founder set the product vision and made final decisions. I combined lean prioritisation with agile sprints as scope expanded, and interfaces served as the team's shared source of truth.`}</p>
+          <p data-node-id="32:174" className="fd-678 case-lead">{`I owned the roadmap and backlog; the founder set the product vision and made final decisions. I combined lean prioritisation with agile sprints as scope expanded.`}</p>
         </div>
         <div data-node-id="52:833" data-flow="row" className="fd-679">
           <ResponsiveArtifact width={548} height={647}><div data-node-id="52:772" data-name="A4 - 29" className="fd-680">

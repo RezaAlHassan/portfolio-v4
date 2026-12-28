@@ -32,11 +32,6 @@ function Learned({ learned }) {
   </div>;
 }
 
-// One round on its own, for the page of that version.
-export function RoundMap({ index }) {
-  return <Learned learned={rounds[index].learned}/>;
-}
-
 export function ProcessMap() {
   return <div className="zevian-map">
     <p className="zevian-map-start">Start: my own assumptions</p>
@@ -47,23 +42,23 @@ export function ProcessMap() {
       </div>
       <Learned learned={learned}/>
     </div>)}
-    <div className="zevian-map-result"><h3>3. Ask</h3><p>Designed last, from what versions 1 and 2 taught me: plain questions, real numbers, linked sources, patterns, connected tools and call records.</p></div>
+    <div className="zevian-map-result"><h3>3. Ask</h3><p>Designed last: plain questions, real numbers, linked sources, patterns, connected tools and call records.</p></div>
   </div>;
 }
 
 // One entry per version: on, cut (stops here), skip (left out, then returned) or empty.
 const features = [
-  ['Weekly reports', 'Self reports are biased', ['cut', '', '']],
-  ['AI score', 'Hides real data', ['cut', '', '']],
-  ['Dashboard', 'Numbers were unclear', ['cut', '', '']],
-  ['Setup flow', 'Connected tools replace it', ['on', 'cut', '']],
-  ['Employee context', 'Optional', ['', 'optional', '']],
-  ['Links to sources', 'Managers check answers', ['on', 'on', 'on']],
-  ['Ask feature', 'Became the product', ['on', 'skip', 'on']],
-  ['Real numbers', 'Replaced the score', ['', 'on', 'on']],
-  ['Pattern analysis', 'Compares with normal', ['', 'on', 'on']],
-  ['Connected tools', 'Sample connections today', ['', 'on', 'on']],
-  ['Call records', 'Show what was said', ['', 'on', 'on']],
+  ['Weekly reports', ['cut', '', '']],
+  ['AI score', ['cut', '', '']],
+  ['Dashboard', ['cut', '', '']],
+  ['Setup flow', ['on', 'cut', '']],
+  ['Employee context (optional)', ['', 'optional', '']],
+  ['Links to sources', ['on', 'on', 'on']],
+  ['Ask feature', ['on', 'skip', 'on']],
+  ['Real numbers', ['', 'on', 'on']],
+  ['Pattern analysis', ['', 'on', 'on']],
+  ['Connected tools', ['', 'on', 'on']],
+  ['Call records', ['', 'on', 'on']],
 ];
 const states = { on: 'Included', cut: 'Included, then cut', skip: 'Left out', optional: 'Optional', '': 'Not included' };
 
@@ -73,8 +68,8 @@ export function FeatureLines() {
       <span role="columnheader"><span className="zevian-sr">Feature</span></span>
       {['Score', 'Investigate', 'Ask'].map(name => <span role="columnheader" key={name}>{name}</span>)}
     </div>
-    {features.map(([name, why, cells]) => <div className={`zevian-line${cells.includes('cut') ? ' is-cut' : ''}`} role="row" key={name}>
-      <span className="zevian-line-name" role="rowheader"><strong>{name}</strong><small>{why}</small></span>
+    {features.map(([name, cells]) => <div className={`zevian-line${cells.includes('cut') ? ' is-cut' : ''}`} role="row" key={name}>
+      <span className="zevian-line-name" role="rowheader"><strong>{name}</strong></span>
       {cells.map((state, i) => <span role="cell" key={i}
         className={`zevian-cell is-${state || 'none'}${state && cells[i - 1] ? ' has-before' : ''}${state && cells[i + 1] ? ' has-after' : ''}${cells.includes('skip') ? ' is-dashed' : ''}`}>
         <span className="zevian-sr">{states[state]}</span>

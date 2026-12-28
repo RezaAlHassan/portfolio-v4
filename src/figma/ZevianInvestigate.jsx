@@ -1,17 +1,14 @@
 import React from 'react';
-import { RoundMap } from './ZevianMaps';
 import { Annotated, Choice, Clip, Diagram, Frame, Intro, NextVersion, Notes, Page, Section, Shot, Tech, Technical, VersionNav } from './ZevianParts';
 
 const nav = [
-  { href: '#findings', label: 'Interview findings' },
+  { href: '#rounds', label: 'Interviews and rounds' },
   { href: '#flow', label: 'User flow' },
   { href: '#structure', label: 'Structure' },
   { href: '#finding', label: 'The finding' },
-  { href: '#rounds', label: 'Design rounds' },
   { href: '#decisions', label: 'Decisions' },
   { href: '#states', label: 'States and rules' },
   { href: '#system', label: 'Design system' },
-  { href: '#learned', label: 'What I learned' },
 ];
 
 const image = name => `/zevian/investigate/${name}.webp`;
@@ -27,27 +24,34 @@ const rounds = [
   { name: 'Round 3', src: 'round-3', ratio: '681/460', mark: [3, 16.5, 93.5, 18.3], title: 'Say when a cause is unconfirmed',
     alt: 'Round 3 finding: the cause is marked as unconfirmed, with two dated emails below it as evidence',
     heard: 'Managers do not trust AI.', changed: 'The cause states its doubt and shows its records.' },
-  { name: 'Final', src: 'round-4', ratio: '1500/1011', mark: [3.5, 55, 93.5, 26.5], title: 'Show where the change happened',
+  { name: 'Final', src: 'round-4', ratio: '1500/1011', mark: [3.5, 55, 93.5, 26.5], title: 'Show the drop before any text',
     alt: 'Final finding: replies stayed at 200 while meetings fell from 40 to 24, shown as two pairs of bars',
-    heard: 'Alerts are not enough. Find the cause.', changed: 'Bars show the step where results dropped.' },
+    heard: 'Alerts are not enough. The sales team lead already had the numbers in a CRM and wanted the cause.', changed: 'Numbers and bars come first. Grey is before and blue is now.' },
 ];
 
 export default function ZevianInvestigate() {
   return <Page nav={nav}>
     <VersionNav current="investigate"/>
-    <Intro title="Investigate: show managers what changed and why" name="Investigate" url="https://zevian-v3.netlify.app/"
+    <Intro title="Investigate: show managers what changed and why" version="investigate"
       media={<Clip src="/zevian/investigate/demo.mp4" poster={image('demo-poster')} label="A manager opens a finding, checks the evidence and marks it reviewed"/>}
       facts={[['Focus', 'Craft and design decisions'], ['Time', 'Sep to Nov 2026'], ['Tools', 'Figma, Figma MCP, Claude Code, Codex'], ['Status', 'Interactive prototype, sample data']]}>
-      After iterating version 1, I designed version 2. It shows managers where a drop started and what to do next.
+      Version 2 shows where a drop started and what to do next.
     </Intro>
-    <Section id="findings" title="Two interviews set the direction" lead="I demoed the Figma prototype to a growth partnerships manager and a sales team lead. Each finding added or cut a feature.">
-      <RoundMap index={1}/>
+    <Section id="rounds" title="Interviews shaped each design round" lead="I demoed the Figma prototype to a growth partnerships manager and a sales team lead. The outline marks what is new.">
+      <ol className="zevian-rounds">{rounds.map(({ name, src, ratio, mark, title, alt, heard, changed }) => <li key={name}>
+        <div>
+          <p className="zevian-skill">{name}</p>
+          <h3>{title}</h3>
+          <dl><div><dt>Heard</dt><dd>{heard}</dd></div><div><dt>Changed</dt><dd>{changed}</dd></div></dl>
+        </div>
+        <Frame src={image(src)} ratio={ratio} alt={alt} mark={mark}/>
+      </li>)}</ol>
     </Section>
-    <Section id="flow" title="The manager starts at the finding" lead="Zevian does the comparison first. The manager reads the evidence, adds context and decides.">
-      <Diagram name="investigate-user-flow" note="Mapped from the finished prototype. Connected tools are designed, and the prototype runs on sample data." alt="Investigate user flow. Zevian compares weekly numbers and outreach with past weeks. With enough history it creates a finding. The manager opens it and checks the evidence. A clear cause is marked reviewed and the decision is saved. An irrelevant finding is dismissed. An unclear cause needs context from the manager or the employee, then the manager checks again."/>
+    <Section id="flow" title="The manager starts at the finding" lead="Zevian does the comparison first.">
+      <Diagram name="investigate-user-flow" note="Mapped from the finished prototype. Connected tools are designed only." alt="Investigate user flow. Zevian compares weekly numbers and outreach with past weeks. With enough history it creates a finding. The manager opens it and checks the evidence. A clear cause is marked reviewed and the decision is saved. An irrelevant finding is dismissed. An unclear cause needs context from the manager or the employee, then the manager checks again."/>
     </Section>
-    <Section id="structure" title="Each level answers one question" lead="The list shows what needs attention. The finding explains it. Everything else opens on request, so the manager never leaves the page.">
-      <Diagram name="investigate-structure" note="Mapped from the finished prototype." alt="Investigate structure. The weekly review has three levels. Findings list: what changed, next step, last update. Finding: numbers, evidence, possible cause, suggestion. On request: added context, source records, decision."/>
+    <Section id="structure" title="Each level answers one question" lead="The manager never leaves the page.">
+      <Diagram name="investigate-structure" alt="Investigate structure. The weekly review has three levels. Findings list: what changed, next step, last update. Finding: numbers, evidence, possible cause, suggestion. On request: added context, source records, decision."/>
     </Section>
     <Section id="finding" title="The finding follows the order managers think in">
       <Annotated src={image('finding')} ratio="1500/1818" alt="A Zevian finding: a plain title, three numbers, a chart, a possible cause with its confidence and one suggestion"
@@ -59,21 +63,7 @@ export default function ZevianInvestigate() {
           [85, 'What now?', 'One suggestion, then the manager’s choice.'],
         ]}/>
     </Section>
-    <Section id="rounds" title="Four rounds separated the change from its cause" lead="Each round answered something I heard in an interview. The outline marks what is new.">
-      <ol className="zevian-rounds">{rounds.map(({ name, src, ratio, mark, title, alt, heard, changed }) => <li key={name}>
-        <div>
-          <p className="zevian-skill">{name}</p>
-          <h3>{title}</h3>
-          <dl><div><dt>Heard</dt><dd>{heard}</dd></div><div><dt>Changed</dt><dd>{changed}</dd></div></dl>
-        </div>
-        <Frame src={image(src)} ratio={ratio} alt={alt} mark={mark}/>
-      </li>)}</ol>
-    </Section>
-    <Section id="decisions" title="Six decisions shaped the interface">
-      <Choice skill="Visual hierarchy" title="The drop is visible before any text" problem="Round 3 explained the change in sentences. Managers had to read all of it to find the drop."
-        decision="Numbers and bars come first. Grey is before and blue is now." tradeOff="Tabs hide two of the three views.">
-        <Frame src={image('where')} ratio="1500/665" alt="Funnel Stage tab: replies stayed at 200 while meetings fell from 40 to 24" caption="Replies held at 200. Meetings fell from 40 to 24."/>
-      </Choice>
+    <Section id="decisions" title="Five decisions shaped the interface">
       <Choice skill="Interface writing" title="Findings read like a colleague wrote them" problem="The first wording used sales terms and long sentences."
         decision="I rewrote each finding in plain words and turned each suggestion into a task." tradeOff="Plain sentences take more space.">
         <div className="zevian-wording">
@@ -124,10 +114,8 @@ export default function ZevianInvestigate() {
       <Technical><Tech items={[
         ['Figma MCP', 'Gave Claude Code and Codex my tokens, components and screens.'],
         ['References', 'Notion for the drawer, Attio for the rows.'],
-        ['Prototype', 'Front end only, on sample data.'],
       ]}/></Technical>
     </Section>
-    <Section id="learned" title="Alerts were not enough" lead="The sales team lead already had the numbers in a CRM and wanted the cause. I iterated version 2, then moved on to version 3."/>
     <NextVersion id="ask" text="Finally, I designed version 3"/>
   </Page>;
 }

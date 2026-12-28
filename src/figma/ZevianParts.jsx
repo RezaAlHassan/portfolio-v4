@@ -7,16 +7,19 @@ import { PortfolioHeader, CaseStudyLayout } from '../PortfolioShared';
 // In the order they were designed. Each one started after the one before it was demoed and iterated.
 export const versions = [
   { id: 'score', number: 1, name: 'Score', label: 'Vibe coding and technical', date: 'Feb to Aug 2026',
-    text: 'Scores weekly reports against a manager’s goals.',
-    inside: ['First assumptions and planned features', 'Data structure in Supabase', 'Scoring rules', 'What failed'],
+    text: 'AI scores weekly reports against a manager’s goals.',
+    learned: 'Interviews showed that a score hides the real data.',
+    demo: 'Score demo', url: 'https://demo.zevian.co/dashboard',
     image: '/showcase/zevian-dashboard-after.webp', alt: 'Zevian Score dashboard with one main team score' },
   { id: 'investigate', number: 2, name: 'Investigate', label: 'Craft and design decisions', date: 'Sep to Nov 2026', start: true,
-    text: 'Shows managers what changed, where and why.',
-    inside: ['User flow and information architecture', 'Four design rounds', 'States and edge cases', 'Design system'],
+    text: 'Shows managers what changed in their team, where and why.',
+    learned: 'Interviews showed that it needs more business context.',
+    demo: 'Investigate prototype', url: 'https://zevian-v3.netlify.app/',
     image: '/showcase/zevian-investigate.webp', alt: 'Zevian finding that shows where meetings dropped' },
   { id: 'ask', number: 3, name: 'Ask', label: 'Discovery to product', tag: 'Vibe coded', date: 'Dec 2026',
-    text: 'Answers questions about a team, with sources.',
-    inside: ['Five interviews and what they changed', 'Features I cut and kept', 'AI behaviour', 'Results so far'],
+    text: 'Answers questions about a team and links to the source.',
+    learned: 'I designed it last, from what the first two taught me.',
+    demo: 'Ask demo', url: 'https://zevian-ask.rezahasan1198.workers.dev/#ask',
     image: '/showcase/zevian-ask-editor-crop.webp', alt: 'Zevian Ask editor with a question box and four suggested questions about a team' },
 ];
 
@@ -31,7 +34,8 @@ export function VersionNav({ current }) {
   </nav>;
 }
 
-export function Intro({ title, children, facts, url, name, media }) {
+export function Intro({ title, children, facts, version, media }) {
+  const { url, name } = versions.find(({ id }) => id === version) || {};
   return <header className="zevian-intro">
     <h1>{title}</h1>
     <p>{children}</p>
